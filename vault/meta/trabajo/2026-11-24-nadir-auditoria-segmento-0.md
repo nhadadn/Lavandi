@@ -30,4 +30,8 @@ toca: evidencias/auditoria/, meta/indice.md
 publicado como artefacto privado (https://claude.ai/artifact/J7cbBSYGFZSRTtHn8PxReg), con su fuente en
 `evidencias/auditoria/tablero/auditoria-pr-4.html`. Falta el consolidado. El PR de la auditoría es nhadadn/Lavandi#5.
 
+**2026-12-01.** Revisión del PR #7 (`bb1180f`, que contiene al #6) contra la DoD:
+[[revision-pr-7-tablero-y-administracion-en-la-app-2026-12-01]]. Dictamen: pide cambios. Publicada como comentario en
+nhadadn/Lavandi#7 (https://github.com/nhadadn/Lavandi/pull/7#issuecomment-7303573337).
+
 **Al terminar.** `situacion: terminada`, con el enlace al pull request. En las sesiones de Nadir, el push lo hace el cierre (CLAUDE.md §0-bis).
