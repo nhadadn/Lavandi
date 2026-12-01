@@ -34,4 +34,7 @@ publicado como artefacto privado (https://claude.ai/artifact/J7cbBSYGFZSRTtHn8Px
 [[revision-pr-7-tablero-y-administracion-en-la-app-2026-12-01]]. Dictamen: pide cambios. Publicada como comentario en
 nhadadn/Lavandi#7 (https://github.com/nhadadn/Lavandi/pull/7#issuecomment-7303573337).
 
+**2026-12-01.** Tablero de decisiones con lo pendiente de Nadir, de EL CLIENTE y de Arthur, y la foto de lo
+implementado: [[tablero-de-decisiones-2026-12-01]].
+
 **Al terminar.** `situacion: terminada`, con el enlace al pull request. En las sesiones de Nadir, el push lo hace el cierre (CLAUDE.md §0-bis).
