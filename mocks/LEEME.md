@@ -36,6 +36,8 @@ guarda en el navegador de quien mira. "Reiniciar los datos del mock", al pie del
 | `usuario/` | Una página por pantalla del módulo A (20 pantallas para las 17 funciones) |
 | `LEEME.md` | Este archivo |
 | `Lavandi - Propuesta 0X/` | Imágenes y prompts de propuestas visuales de Arthur. No son parte de estos mocks navegables ni las genera su código |
+| `Lavandi - Propuesta 06 - Administracion/` | Propuesta 6 · Administración en la app: el Módulo D y los indicadores del A.5 en el teléfono (C-247), versión final del concilio (C-248). 55 pantallas en HTML navegable y PNG, con `index.html` y `NOTAS.md` (citas, injertos, fallas corregidas y lo que queda abierto). Es también la sección «PROPUESTA 6» del lienzo de Claude Design «Lavandi» |
+| `Lavandi - Propuesta 07 - Administracion tablero/` | Propuesta 7 · El inicio de la administración como tablero (C-249), versión convergida del concilio: el tablero en cinco estados y las pantallas que ganan jerarquía (lavanderías, ficha, repartidores, ingresos y monitoreo). 10 pantallas en HTML y PNG (`P7-NN-…`), con `index.html` y `NOTAS.md` (qué cambia frente a la Propuesta 6, de qué ruta sale cada cifra, las piezas nuevas y lo que queda abierto). Las pantallas de la Propuesta 6 que no cambian siguen en su carpeta |
 
 ## Reglas
 
