@@ -20,5 +20,8 @@ tecnología y que percibe desinterés (C-254 a C-258).
 y [[acta-2026-12-03-presentacion-para-lavanderias]]. La pieza 12 del kit, presentación completa con las pantallas de la app
 (C-259): `herramientas/kit-de-prospeccion/presentacion_completa.py` y sus tres archivos en `cliente/kit-de-prospeccion/`.
 
+**Pull request.** https://github.com/nhadadn/Lavandi/pull/8 (abierto el 2026-12-03; sin revisor asignado porque
+Arthur no es colaborador del repositorio de Nadir).
+
 **Al terminar.** Después de la reunión, lo que conteste el cliente va en un acta nueva y la tarea pasa a
 `terminada` con el enlace al pull request.
