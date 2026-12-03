@@ -25,12 +25,16 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-preparacion-de-l
   material. Revisé el kit y no veo tal cual diapositivas."
 - C-254 (Nadir Hadad Navarrete). "Quisiera dejar en claro que nuestra principal tarea es el desarrollo de la
   aplicación, que hemos hecho un ahorro en las cuentas ya que aún no las ha pagado y ya tenemos un gran avance."
+- C-255 (Nadir Hadad Navarrete). Al ver las 9 láminas de la pieza 4: "Prepares una versión mucho más completa en
+  base a nuestro avance con la app". Pasa el límite de la cortesía del kit (12 piezas y una ronda de cambios, C-119,
+  C-127): Nadir lo decide como cortesía adicional. No entra al contrato (`obligaciones-ejecutivas.md`, sección C).
 
 ## Decisiones tomadas en la sesión
 | # | Decisión | Opciones consideradas | Quién decide | ADR / nota resultante |
 |---|---|---|---|---|
 | 1 | Arthur lleva el contenido de la reunión; Nadir abre, cierra y atiende la cuenta | — | Nadir (C-250) | [[2026-12-03-guia-de-la-reunion-de-seguimiento]] |
 | 2 | Las diapositivas que pide el cliente son la pieza 4 del kit, que ya existe; se le mandan sueltas, en PDF y PowerPoint, con el aviso de que los campos «Por definir» los llena él | Hacer una presentación nueva | Nadir aprobó preparar el mensaje ("Si, hazlo") | [[2026-12-03-envio-de-la-presentacion-para-lavanderias]] |
+| 3 | Pieza 12 del kit: presentación completa de 17 láminas con las pantallas de la app, notas para quien presenta y un pendiente nuevo (cada cuánto se le paga a la lavandería). Es la que se le manda al cliente | Mandar solo la pieza 4 | Nadir (C-255) | [[encargo-kit-de-prospeccion]], [[2026-12-03-envio-de-la-presentacion-para-lavanderias]] |
 
 ## Preguntas abiertas que salieron de la sesión
 | # | Pregunta | Bloquea | Dónde vive |
@@ -38,3 +42,4 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-preparacion-de-l
 | 1 | ¿El interlocutor es Alfredo Molina o Alfredo Navarrete? | El nombre en la minuta y en el acta de la reunión | [[2026-12-03-guia-de-la-reunion-de-seguimiento]] |
 | 2 | ¿Stripe, Mercado Pago o Conekta? Los dos documentos de Arthur no dicen lo mismo | La hoja del cambio que se le pide firmar al cliente | DD-079 |
 | 3 | ¿Se le prometió al cliente la cortesía de contenido (C-71)? El acuerdo no se envió | Qué se le contesta si reclama contenido | [[2026-09-19-acuerdo-de-apoyo-con-contenido]] |
+| 4 | ¿Se cambian las pantallas de diseño de la pieza 12 por capturas de la app compilada? Las pide Arthur | Que la presentación muestre la app tal como es hoy | [[encargo-kit-de-prospeccion]] |

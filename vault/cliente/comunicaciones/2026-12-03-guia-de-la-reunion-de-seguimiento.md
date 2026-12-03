@@ -25,7 +25,8 @@ relación con la cuenta.
    Decidir un solo nombre. La hoja del cambio es Orden de Cambio: la presenta Nadir.
 2. **Nombre del cliente.** Nadir lo nombró "Alfredo Molina" en sesión; el vault lo registra como Alfredo Navarrete.
    `SIN RESPUESTA — bloquea: el nombre en la minuta y en el acta`.
-3. **Las diapositivas ya existen**: pieza 4 del kit. Se mandan sueltas el mismo día
+3. **Las diapositivas**: la pieza 4 del kit (9 láminas) se quedó corta; Nadir pidió una completa (C-255). Es la
+   pieza 12, de 17 láminas con las pantallas de la app, y se manda el mismo día
    ([[2026-12-03-envio-de-la-presentacion-para-lavanderias]]).
 4. **Cortesía de contenido** (5 publicaciones por semana hasta el 27 de diciembre, C-71): el acuerdo
    ([[2026-09-19-acuerdo-de-apoyo-con-contenido]]) no se envió. Si el cliente cree que se le prometió, puede ser parte
@@ -53,8 +54,9 @@ relación con la cuenta.
 2. **Lo que ya funciona (Arthur, 10 min).** El video del pedido de principio a fin. Una frase: "el local está
    construido y las máquinas funcionan; falta lo que solo pone el dueño". Basta con "7 de cada 10".
 3. **Diapositivas y contenido (Nadir, 5 min).** "La tarea principal, la que firmamos, es la app, y tiene fecha. Si
-   dejamos de construirla para hacer presentaciones, la fecha se cae. Las diapositivas para visitar lavanderías ya
-   están hechas y te las mando hoy; les faltan tus precios y tu comisión, las mismas respuestas que necesita la app."
+   dejamos de construirla para hacer presentaciones, la fecha se cae. Aun así te preparamos la presentación para
+   visitar lavanderías, con las pantallas de la app, y te la mando hoy; le faltan tus precios y tu comisión, las
+   mismas respuestas que necesita la app."
    Si pide más: "eso está fuera del contrato"; va en documento aparte, con precio y plazo. No se promete en la llamada.
 4. **Las cuentas (Nadir, 5 min).** "Mientras construíamos no te hicimos pagar cuentas ni servidor que todavía no se
    usaban. Ahora sí toca abrirlas para llegar a las tiendas a tiempo." Ofrecer abrirlas juntos en una videollamada:

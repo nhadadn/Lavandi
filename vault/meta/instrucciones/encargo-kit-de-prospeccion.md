@@ -99,3 +99,25 @@ presenta como "lo que ya quedó claro", y el kit vuelve a él para revisión. Lo
 Esto reemplaza la regla 3: los datos pendientes ahora son la comisión, la tabla de precios, quién recoge y entrega,
 cuánto menor es la comisión de las fundadoras, el contacto y el aviso de privacidad. La propuesta del kit
 (`herramientas/propuesta-kit-socios/`) no se toca: es lo que se le mandó al cliente y queda como registro.
+
+## Ajuste del 2026-12-03: la presentación completa (pieza 12)
+
+Nadir pidió "una versión mucho más completa en base a nuestro avance con la app" (C-255), porque el cliente quiere
+diapositivas para prospectar y material. Es **cortesía adicional**: pasa el límite de C-119 y C-127, y no entra al
+contrato.
+
+| # | Pieza | Para quién | Formato |
+|---|---|---|---|
+| 12 | Presentación completa: 17 láminas (15 y 2 opcionales) con las pantallas de la app, y notas para quien presenta | Lavanderías, en persona; el cliente, como material | PDF, PowerPoint (una imagen por lámina y las notas del orador) y PDF de notas |
+
+| Qué | Cómo |
+|---|---|
+| Generador | `herramientas/kit-de-prospeccion/presentacion_completa.py`, aparte de `construir_kit.py` para no rehacer las otras piezas |
+| Pantallas | Diseño de `mocks/Lavandi - Propuesta 04` (lavandería y cliente), recortadas para dejar fuera las anotaciones internas. **No son capturas de la app compilada**: cada lámina lo dice. Cambiarlas por capturas reales queda abierto (pregunta 4 del acta del 2026-12-03) |
+| "La aplicación ya funciona en pruebas" (lámina 4) | El documento de Arthur del 2026-12-03, "Avance y pendientes": un pedido de prueba de principio a fin. Es declaración de Arthur, no evidencia grado B |
+| Lo que hace la lavandería en la app | Lo que obliga el contrato para el Módulo B (O-14): registro, aceptar o rechazar con motivo, estados, historial, estadísticas y ventanas de disponibilidad |
+| Pendiente nuevo | `pago_socio`: cada cuánto se le paga a la lavandería. En el formulario del 5 de noviembre el cliente anotó "cada semana", sin confirmar por escrito |
+| PowerPoint | Una imagen por lámina, para que se vea igual en cualquier computadora: Nunito y Source Sans 3 no suelen estar instaladas. Se edita en el generador, no en PowerPoint |
+
+Las reglas 1 a 7 siguen: nada de volumen prometido, lo pendiente en amarillo y sin salir a una lavandería mientras
+falte, solo la marca Lavandi.

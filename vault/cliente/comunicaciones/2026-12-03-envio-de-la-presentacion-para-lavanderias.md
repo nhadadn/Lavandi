@@ -1,7 +1,7 @@
 ---
 estado: borrador
 grado: C
-fuente: pedido de Nadir del 2026-12-03 en sesión ("él quiere diapositivas para prospectar lavanderías y tener material"); encargo-kit-de-prospeccion.md (C-117 a C-119, C-127); plantilla-nota-ejecutiva-cliente.md
+fuente: pedido de Nadir del 2026-12-03 en sesión (C-253, C-255); encargo-kit-de-prospeccion.md (C-117 a C-119, C-127 y ajuste del 2026-12-03); plantilla-nota-ejecutiva-cliente.md
 fecha: 2026-12-03
 dueño: Nadir Hadad Navarrete
 ---
@@ -12,43 +12,45 @@ dueño: Nadir Hadad Navarrete
 
 ## Por qué existe (no se envía)
 
-EL CLIENTE pide "diapositivas para prospectar lavanderías y tener material". Ya existen: son la pieza 4 del kit,
-"Presentación para la visita", 9 láminas en PowerPoint y PDF (7 base y 2 opcionales, para cadenas y para
-tintorerías), generadas por `herramientas/kit-de-prospeccion/presentacion.py`. Van dentro de
-`cliente/envios/Lavandi - Kit actualizado.zip`, en la carpeta "3 En persona". Dentro de un zip con 15 archivos no se
-ven: por eso se mandan sueltas.
+EL CLIENTE pide "diapositivas para prospectar lavanderías y tener material" (C-253). La pieza 4 del kit, de 9
+láminas, se quedó corta. Nadir pidió una versión mucho más completa con el avance de la app (C-255): es la pieza 12,
+de 17 láminas con las pantallas de la app y notas para quien presenta. Es cortesía adicional, fuera del contrato y
+del límite de la cortesía del kit (C-119, C-127). Cómo se hizo y qué la sostiene:
+[[encargo-kit-de-prospeccion]], "Ajuste del 2026-12-03".
 
-El kit es cortesía con límite escrito: las 12 piezas y una ronda de cambios (C-119, C-127). No forma parte del
-contrato (`obligaciones-ejecutivas.md`, sección C). Una presentación nueva o una segunda ronda de cambios se platica
-aparte.
+Las láminas 12 ("Lo que cuesta"), 13 (preguntas), 14 ("Sea lavandería fundadora") y 15 (cierre) llevan campos
+«Por definir»: comisión, tabla de precios, quién recoge y entrega, cada cuánto se le paga a la lavandería, ventaja de
+las fundadoras y contacto (`herramientas/kit-de-prospeccion/pendientes.json`). Con esos campos la presentación no sale
+a una lavandería (regla 3 del encargo). Son los mismos datos que le faltan a la app: una respuesta destraba las dos
+cosas.
 
-La lámina 6 ("Lo que cuesta, con claridad") y la 7 ("Sea lavandería fundadora") llevan campos «Por definir»:
-comisión, tabla de precios, quién recoge y entrega, ventaja de las fundadoras y contacto
-(`herramientas/kit-de-prospeccion/pendientes.json`). Con esos campos la presentación no sale a una lavandería
-(regla 3 del encargo). Son los mismos datos que le faltan a la app: una respuesta destraba las dos cosas.
+Las pantallas son del diseño de la app, no capturas de la app compilada; cada lámina lo dice. Si Arthur pasa
+capturas reales, se cambian en el generador.
 
 ## Qué se manda
 
 | Archivo | Para qué |
 |---|---|
-| `cliente/kit-de-prospeccion/04-presentacion-para-la-visita.pdf` | Lo abre en el celular y lo enseña en la visita |
-| `cliente/kit-de-prospeccion/04-presentacion-para-la-visita.pptx` | Para proyectarlo o cambiar algo en PowerPoint |
+| `cliente/kit-de-prospeccion/12-presentacion-completa.pdf` | Lo abre en el celular y lo enseña en la visita |
+| `cliente/kit-de-prospeccion/12-presentacion-completa.pptx` | Para proyectarlo; las notas de cada lámina dicen qué decir |
+| `cliente/kit-de-prospeccion/12-notas-para-presentar.pdf` | Qué decir en cada lámina, para leerlo antes de la visita |
 
 ## Mensaje (esto es lo que se copia y se envía)
 
 Hola Alfredo,
 
-Te mando las diapositivas para visitar lavanderías. Son 9: qué es Lavandi, cómo le llega un pedido a la lavandería,
-lo que gana, cómo se ve su parte de la app y cómo hacerse lavandería fundadora. Las dos últimas son por si visitas
-una cadena o una tintorería.
+Te mando la presentación para visitar lavanderías, ya con las pantallas de la app. Son 17 láminas: qué es Lavandi,
+cómo pide el cliente, cómo le llega el pedido a la lavandería, cómo avisa en qué va, su horario, sus números, lo que
+gana, las preguntas que te van a hacer y cómo hacerse lavandería fundadora. Las dos últimas son por si visitas una
+cadena o una tintorería.
 
-Van en dos archivos. El PDF lo abres directo en tu celular para enseñarlo en la visita. El PowerPoint es por si lo
-quieres proyectar o cambiarle algo.
+Van tres archivos. El PDF lo abres directo en tu celular para enseñarlo en la visita. El PowerPoint es por si lo
+quieres proyectar. Y las notas te dicen qué decir en cada lámina: léelas antes de tu primera visita.
 
 Lo que aparece en amarillo como «Por definir» son los datos que solo tú puedes poner: cuánto se queda Lavandi de cada
-pedido, la tabla de precios, quién recoge y entrega la ropa, qué reciben las primeras lavanderías y a quién le
-hablan. Por eso todavía no se las enseñes a ninguna lavandería. En cuanto me los des, te las regreso listas para usar,
-y con esos mismos datos avanza también la app.
+pedido, la tabla de precios, quién recoge y entrega la ropa, cada cuánto se le paga a la lavandería, qué reciben las
+primeras lavanderías y a quién le hablan. Por eso todavía no se la enseñes a ninguna lavandería. En cuanto me los des,
+te la regreso lista para usar, y con esos mismos datos avanza también la app.
 
 Saludos,
 Nadir

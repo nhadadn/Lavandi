@@ -15,6 +15,7 @@ Después, abrir y guardar `10-libro-de-resultados.xlsx` en Excel (o recalcular) 
 | `base.py` | Colores y letras de Lavandi, logotipo oficial, campos pendientes y armazón de página carta |
 | `piezas.py` | Texto y composición de las piezas en PDF (0 a 3, 5 a 9 y 11) y de la imagen de WhatsApp. Los cinco tipos de lavandería y sus cifras están en `GUIA_TIPOS` y `CUANTAS`; las cifras salen de la lista del cliente |
 | `presentacion.py` | La presentación para la visita: la misma lista de láminas sale en PDF y en PowerPoint |
+| `presentacion_completa.py` | La pieza 12, presentación completa con las pantallas de la app (C-255). Se corre aparte: `python herramientas/kit-de-prospeccion/presentacion_completa.py`. Saca el PDF, el PowerPoint (una imagen por lámina, con notas del orador) y el PDF de notas |
 | `libro.py` | El libro de resultados en Excel, con el resumen en fórmulas |
 | `construir_kit.py` | Corre todo: HTML a PDF e imagen con Chrome en modo silencioso (como el manual), PowerPoint y Excel |
 | `armar_paquete.py` | Junta la lista del cliente y el kit en `vault/cliente/envios/Lavandi - Kit actualizado.zip`. No toca el paquete del primer envío |
