@@ -1,7 +1,7 @@
 ---
 estado: borrador
 grado: C
-fuente: pedido de Nadir del 2026-12-03 en sesión (C-253, C-255); encargo-kit-de-prospeccion.md (C-117 a C-119, C-127 y ajuste del 2026-12-03); plantilla-nota-ejecutiva-cliente.md
+fuente: pedido de Nadir del 2026-12-03 en sesión (C-257, C-259); encargo-kit-de-prospeccion.md (C-117 a C-119, C-127 y ajuste del 2026-12-03); plantilla-nota-ejecutiva-cliente.md
 fecha: 2026-12-03
 dueño: Nadir Hadad Navarrete
 ---
@@ -12,8 +12,8 @@ dueño: Nadir Hadad Navarrete
 
 ## Por qué existe (no se envía)
 
-EL CLIENTE pide "diapositivas para prospectar lavanderías y tener material" (C-253). La pieza 4 del kit, de 9
-láminas, se quedó corta. Nadir pidió una versión mucho más completa con el avance de la app (C-255): es la pieza 12,
+EL CLIENTE pide "diapositivas para prospectar lavanderías y tener material" (C-257). La pieza 4 del kit, de 9
+láminas, se quedó corta. Nadir pidió una versión mucho más completa con el avance de la app (C-259): es la pieza 12,
 de 17 láminas con las pantallas de la app y notas para quien presenta. Es cortesía adicional, fuera del contrato y
 del límite de la cortesía del kit (C-119, C-127). Cómo se hizo y qué la sostiene:
 [[encargo-kit-de-prospeccion]], "Ajuste del 2026-12-03".

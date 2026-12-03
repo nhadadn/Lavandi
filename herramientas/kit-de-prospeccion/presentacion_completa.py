@@ -10,7 +10,7 @@ Sale en tres archivos dentro de vault/cliente/kit-de-prospeccion/:
   computadora aunque no tenga las letras de la marca. Lo que se dice en cada lámina va en las notas del orador.
 - 12-notas-para-presentar.pdf: las mismas notas en papel, para quien presenta.
 
-Lo pidió Nadir el 2026-12-03 (C-255). Las pantallas son el diseño de la app (mocks/Lavandi - Propuesta 04), no
+Lo pidió Nadir el 2026-12-03 (C-259). Las pantallas son el diseño de la app (mocks/Lavandi - Propuesta 04), no
 capturas de la app compilada: cada lámina con pantallas lo dice. Los datos que decide EL CLIENTE salen de
 pendientes.json; mientras falten, se ven en amarillo y la presentación no sale a una lavandería (regla 3 del encargo).
 """
@@ -85,15 +85,16 @@ def laminas():
               'La idea central: Lavandi no compite con la lavandería ni lava ropa. La lavandería sigue siendo la que lava; '
               'Lavandi le lleva pedidos de gente que quiere el servicio a domicilio.'))
 
-    L.append(('<h1>La aplicación ya está hecha y funciona en pruebas</h1>'
+    L.append(('<h1>La aplicación va avanzada y ya completó un pedido de prueba</h1>'
               '<p class="texto">Ya hicimos un pedido de prueba completo, de principio a fin:</p>'
               '<div class="linea-tiempo">%s</div>'
               '<p class="texto chico">Una sola aplicación, para iPhone y para Android. Las lavanderías que se suman ahora son las fundadoras.</p>'
               % ''.join('<div class="hito"><span class="palomita">&#10003;</span><span>%s</span></div>' % e(h) for h in [
-                  'Alguien pidió', 'Pagó en la aplicación', 'La lavandería lavó', 'El repartidor entregó', 'Quien pidió calificó']),
+                  'Alguien pidió', 'Pagó (pago de prueba)', 'La lavandería lavó', 'El repartidor entregó', 'Quien pidió calificó']),
               '',
-              'Esto no es una idea en papel: la aplicación ya existe y ya funciona en pruebas. Si la persona pregunta cuándo '
-              'abre, diga que está en sus últimas pruebas y que le avisará en cuanto abra en su ciudad. No dé una fecha.'))
+              'Esto no es una idea en papel: la aplicación va avanzada y ya completó un pedido de prueba, con un pago de '
+              'prueba. Todavía no está abierta al público. Si la persona pregunta cuándo abre, diga que le avisará en cuanto '
+              'abra en su ciudad. No dé una fecha.'))
 
     L.append(('<div class="cabeza-l"><h1>Así pide su cliente</h1><p class="texto">Desde su celular, en tres pasos.</p></div>%s<p class="nota-p">%s</p>' % (
         fila_pantallas([
@@ -105,7 +106,7 @@ def laminas():
         'aparece el nombre de cada lavandería: su lavandería se ve con su nombre.'))
 
     L.append(('<div class="dos-col"><div class="col-texto"><h1>Así le llega el pedido a usted</h1>'
-              '<p class="texto">El pedido llega a su celular con la dirección, el servicio, el peso y la hora de recolección.</p>'
+              '<p class="texto">El pedido llega a su celular con la dirección, el servicio y la hora de recolección.</p>'
               '<p class="texto"><strong>Usted decide:</strong> lo acepta, o lo rechaza y dice por qué.</p>'
               '<p class="nota-p">%s</p></div>%s</div>' % (e(NOTA_PANTALLAS), fila_pantallas([
                   ('Lavandería/android/b03-1.png', 1560, 'El detalle del pedido'),
@@ -125,8 +126,7 @@ def laminas():
               'solo botón y el cliente se entera solo.'))
 
     L.append(('<div class="dos-col"><div class="col-texto"><h1>Usted pone su horario</h1>'
-              '<p class="texto">Decide qué días y en qué horas recibe pedidos. Si una hora se llena, aparece sin cupo y '
-              'nadie puede pedir en ella.</p><p class="nota-p">%s</p></div>%s</div>' % (
+              '<p class="texto">Decide qué días y en qué horas recibe pedidos.</p><p class="nota-p">%s</p></div>%s</div>' % (
                   e(NOTA_PANTALLAS), fila_pantallas([('Lavandería/android/b06-perfil.png', 1400, 'Perfil y horarios')])),
               'con-pantallas',
               'A los dueños les preocupa que les lleguen pedidos que no pueden atender. Aquí se ve que ellos controlan '

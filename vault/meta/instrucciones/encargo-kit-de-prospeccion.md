@@ -102,9 +102,12 @@ cuánto menor es la comisión de las fundadoras, el contacto y el aviso de priva
 
 ## Ajuste del 2026-12-03: la presentación completa (pieza 12)
 
-Nadir pidió "una versión mucho más completa en base a nuestro avance con la app" (C-255), porque el cliente quiere
+Nadir pidió "una versión mucho más completa en base a nuestro avance con la app" (C-259), porque el cliente quiere
 diapositivas para prospectar y material. Es **cortesía adicional**: pasa el límite de C-119 y C-127, y no entra al
 contrato.
+
+Numeración: la decisión 7 del acta del 2026-10-26 llamó "pieza 12" a "Cómo hablarle a cada lavandería", que es la
+pieza 11 en la tabla de arriba. Desde el 2026-12-03, "pieza 12" es la presentación completa.
 
 | # | Pieza | Para quién | Formato |
 |---|---|---|---|
@@ -114,7 +117,9 @@ contrato.
 |---|---|
 | Generador | `herramientas/kit-de-prospeccion/presentacion_completa.py`, aparte de `construir_kit.py` para no rehacer las otras piezas |
 | Pantallas | Diseño de `mocks/Lavandi - Propuesta 04` (lavandería y cliente), recortadas para dejar fuera las anotaciones internas. **No son capturas de la app compilada**: cada lámina lo dice. Cambiarlas por capturas reales queda abierto (pregunta 4 del acta del 2026-12-03) |
-| "La aplicación ya funciona en pruebas" (lámina 4) | El documento de Arthur del 2026-12-03, "Avance y pendientes": un pedido de prueba de principio a fin. Es declaración de Arthur, no evidencia grado B |
+| "La aplicación va avanzada y ya completó un pedido de prueba" (lámina 4) | Documentos de Arthur del 2026-12-03 en la rama `reporte-cliente/lavandi`: `vault/cliente/comunicaciones/2026-12-03-lo-que-nos-falta.md:15` ("hicimos un pedido de prueba de principio a fin") y `2026-12-03-reporte-de-avance-y-pendientes.md:35`. **NO VERIFICABLE** en `main` hasta que se una ese PR; no es evidencia grado B. El pago fue de prueba: la integración de la pasarela sigue abierta (DD-079). Por eso la lámina no dice "ya está hecha" |
+| Lo que la lámina 8 no dice | Que una hora "se llena" y queda sin cupo: el contrato no lo pide y DD-099 sigue abierta. La lámina dice solo lo de O-14 |
+| Lo que la lámina 6 no dice | El peso: el Módulo B (O-14) no lo menciona y el ajuste al pesar no está confirmado (DD-125) |
 | Lo que hace la lavandería en la app | Lo que obliga el contrato para el Módulo B (O-14): registro, aceptar o rechazar con motivo, estados, historial, estadísticas y ventanas de disponibilidad |
 | Pendiente nuevo | `pago_socio`: cada cuánto se le paga a la lavandería. En el formulario del 5 de noviembre el cliente anotó "cada semana", sin confirmar por escrito |
 | PowerPoint | Una imagen por lámina, para que se vea igual en cualquier computadora: Nunito y Source Sans 3 no suelen estar instaladas. Se edita en el generador, no en PowerPoint |

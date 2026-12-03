@@ -1,7 +1,7 @@
 ---
 estado: vigente
 grado: B
-fuente: sesión del 2026-12-03 de Nadir Hadad Navarrete (C-250 a C-255)
+fuente: sesión del 2026-12-03 de Nadir Hadad Navarrete (C-254 a C-259)
 fecha: 2026-12-03
 dueño: Nadir Hadad Navarrete
 rama: cliente/reunion-2026-12-03
@@ -11,14 +11,14 @@ toca: cliente/comunicaciones/, cliente/kit-de-prospeccion/, meta/actas/, meta/in
 # Preparación de la reunión de seguimiento con el cliente del 2026-12-03
 
 **Para qué.** Que Arthur lleve la reunión y Nadir atienda la cuenta, con un guion para un cliente que no es de
-tecnología y que percibe desinterés (C-250 a C-254).
+tecnología y que percibe desinterés (C-254 a C-258).
 
 **Toca.** `cliente/comunicaciones/`, el acta del día, una línea de `meta/indice.md`, y el kit de prospección
 (generador, pieza 12 y su encargo). No toca `movil/`, `servidor/`, `openspec/` ni `legal/`.
 
 **Produjo.** [[2026-12-03-guia-de-la-reunion-de-seguimiento]], [[2026-12-03-envio-de-la-presentacion-para-lavanderias]]
-y [[acta-2026-12-03-preparacion-de-la-reunion]]. La pieza 12 del kit, presentación completa con las pantallas de la app
-(C-255): `herramientas/kit-de-prospeccion/presentacion_completa.py` y sus tres archivos en `cliente/kit-de-prospeccion/`.
+y [[acta-2026-12-03-presentacion-para-lavanderias]]. La pieza 12 del kit, presentación completa con las pantallas de la app
+(C-259): `herramientas/kit-de-prospeccion/presentacion_completa.py` y sus tres archivos en `cliente/kit-de-prospeccion/`.
 
 **Al terminar.** Después de la reunión, lo que conteste el cliente va en un acta nueva y la tarea pasa a
 `terminada` con el enlace al pull request.
