@@ -25,8 +25,7 @@ relación con la cuenta.
    "Ya acordamos cambiar de Conekta a Stripe". En el vault, Conekta sigue siendo la del contrato hasta que se firme el
    cambio (DD-079; decisión 8 del `acta-2026-11-20-modelo-y-pasarela.md`, C-216); Stripe y Mercado Pago son candidatas
    (C-192). Decidir un solo nombre. La hoja del cambio es Orden de Cambio: la presenta Nadir.
-2. **Nombre del cliente.** Nadir lo nombró "Alfredo Molina" en sesión; el vault lo registra como Alfredo Navarrete.
-   `SIN RESPUESTA — bloquea: el nombre en la minuta y en el acta` (DD-143).
+2. **Nombre del cliente.** Es Alfredo Navarrete (C-261, cierra DD-143).
 3. **Las diapositivas**: la pieza 4 del kit (9 láminas) se quedó corta; Nadir pidió una completa (C-259). Es la
    pieza 12, de 17 láminas con las pantallas de la app, y se manda el mismo día
    ([[2026-12-03-envio-de-la-presentacion-para-lavanderias]]).

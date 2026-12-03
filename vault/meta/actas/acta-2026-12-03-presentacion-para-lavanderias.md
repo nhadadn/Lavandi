@@ -17,7 +17,7 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-presentacion-par
 
 - C-254 (Nadir Hadad Navarrete). "Tendremos una sesión de seguimiento con el cliente Alfredo Molina. Participará
   Arthur. [...] Quisiera que Arthur llevara la sesión, sin embargo yo estoy fungiendo como Key Account Manager."
-  El vault registra al interlocutor como Alfredo Navarrete: queda abierto en la guía de la reunión.
+  El vault registra al interlocutor como Alfredo Navarrete. Lo aclara C-261.
 - C-255 (Nadir Hadad Navarrete). "El usuario es una persona que no conoce de tecnologías, inclusive batalla para
   unirse a una llamada en Teams."
 - C-256 (Nadir Hadad Navarrete). "El cliente percibe desinterés de nuestra parte. Sin embargo, consideramos que
@@ -32,6 +32,8 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-presentacion-par
   C-127): Nadir lo decide como cortesía adicional. No entra al contrato (`obligaciones-ejecutivas.md`, sección C).
 - C-260 (Nadir Hadad Navarrete). Ante la propuesta de dejar listo el mensaje con las diapositivas para Alfredo:
   "Si, hazlo".
+- C-261 (Nadir Hadad Navarrete). "Es Alfredo Navarrete, cierra la DD-143". Corrige el nombre de C-254: el
+  interlocutor es Alfredo Navarrete, como lo registra el vault desde el 2026-09-07.
 
 ## Decisiones tomadas en la sesión
 | # | Decisión | Opciones consideradas | Quién decide | ADR / nota resultante |
@@ -43,7 +45,7 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-presentacion-par
 ## Preguntas abiertas que salieron de la sesión
 | # | Pregunta | Bloquea | Dónde vive |
 |---|---|---|---|
-| 1 | ¿El interlocutor es Alfredo Molina o Alfredo Navarrete? | El nombre en la minuta y en el acta de la reunión | DD-143 |
+| 1 | ¿El interlocutor es Alfredo Molina o Alfredo Navarrete? | Respondida: Alfredo Navarrete (C-261) | DD-143, cerrada |
 | 2 | ¿Stripe, Mercado Pago o Conekta? Los dos documentos de Arthur no dicen lo mismo | La hoja del cambio que se le pide firmar al cliente | DD-079 |
 | 3 | ¿Se le prometió al cliente la cortesía de contenido (C-71)? El acuerdo no se envió | No bloquea: lo responde Nadir en la llamada si sale | [[2026-09-19-acuerdo-de-apoyo-con-contenido]] |
 | 4 | ¿Se cambian las pantallas de diseño de la pieza 12 por capturas de la app compilada? Las pide Arthur | No bloquea: cada lámina dice que son pantallas de diseño | [[encargo-kit-de-prospeccion]] |
