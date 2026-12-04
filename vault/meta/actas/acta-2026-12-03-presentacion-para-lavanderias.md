@@ -33,7 +33,13 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-presentacion-par
 - C-260 (Nadir Hadad Navarrete). Ante la propuesta de dejar listo el mensaje con las diapositivas para Alfredo:
   "Si, hazlo".
 - C-261 (Nadir Hadad Navarrete). "Es Alfredo Navarrete, cierra la DD-143". Corrige el nombre de C-254: el
-  interlocutor es Alfredo Navarrete, como lo registra el vault desde el 2026-09-07.
+  interlocutor es Alfredo Navarrete, como lo registra el vault desde el 2026-09-07. El contrato lo nombra C. Alfredo
+  Navarrete Molina (`vault/contrato/nota-de-saneamiento.md:25`): "Molina" es su segundo apellido.
+- C-262 (Nadir Hadad Navarrete). "el cliente menciona que espera que los repartidores se eligan segun UBER,DIDI, la
+  lavendería misma, o un perfil que quiera entrar a trabajar como repartidor" (literal). Repite lo que marcó en el formulario
+  del 5 de noviembre (`2026-11-05-reporte-del-formulario.md:118`).
+- C-263 (Nadir Hadad Navarrete). Ante la propuesta de preparar la Orden de Cambio para conectar Uber y DiDi:
+  "Sí, prepáralo".
 
 ## Decisiones tomadas en la sesión
 | # | Decisión | Opciones consideradas | Quién decide | ADR / nota resultante |
@@ -41,6 +47,7 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-03-presentacion-par
 | 1 | Arthur lleva el contenido de la reunión; Nadir abre, cierra y atiende la cuenta | — | Nadir (C-254) | [[2026-12-03-guia-de-la-reunion-de-seguimiento]] |
 | 2 | Las diapositivas que pide el cliente son la pieza 4 del kit, que ya existe; se le mandan sueltas, en PDF y PowerPoint, con el aviso de que los campos «Por definir» los llena él | Hacer una presentación nueva | Nadir (C-260). **Reemplazada por la decisión 3** | [[2026-12-03-envio-de-la-presentacion-para-lavanderias]] |
 | 3 | Pieza 12 del kit: presentación completa de 17 láminas con las pantallas de la app, notas para quien presenta y un pendiente nuevo (cada cuánto se le paga a la lavandería). Es la que se le manda al cliente | Mandar solo la pieza 4 | Nadir (C-259) | [[encargo-kit-de-prospeccion]], [[2026-12-03-envio-de-la-presentacion-para-lavanderias]] |
+| 4 | Repartidores: el perfil que quiera trabajar como repartidor y la gente de la lavandería registrada como repartidor caben en el Módulo C sin costo (`NSV-2026-001-v8.pdf:18:ANEXO A, Sección A.3`), sujetos a DD-014 y DD-022. Uber y DiDi están fuera del contrato (C-129): se prepara un borrador de Orden de Cambio, sin enviar | Construirlo sin Orden de Cambio | Nadir (C-263) | [[2026-12-03-oc-borrador-reparto-con-uber-y-didi]], DD-144 |
 
 ## Preguntas abiertas que salieron de la sesión
 | # | Pregunta | Bloquea | Dónde vive |
