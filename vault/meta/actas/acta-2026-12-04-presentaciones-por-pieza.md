@@ -18,11 +18,17 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-04-presentaciones-p
   sea el 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, los que se consideren, se hagan diapositivas de lo mismo." (literal)
 - C-265 (Nadir Hadad Navarrete). A la pregunta de a qué puntos se refiere y cómo entregarlos, eligió: "Piezas, un deck
   por cada una": las piezas del kit para sumar lavanderías, cada una como presentación aparte.
+- C-266 (Nadir Hadad Navarrete). "Me gustaría tratar de llenar todos los campos vacíos. [...] Como por ejemplo el
+  envío. Este mismo podrá ser como se requiere en el contrato, es decir, teniendo una flotilla propia de gente que se
+  sume al proyecto y lavanderías que ya cuentan con servicio de domicilio. El cliente quiere meter plataformas como
+  Uber,Didi" (literal). Responde DD-022: la lavandería que ya entrega a domicilio entrega con su gente. Uber y DiDi
+  siguen fuera del contrato hasta que se firme la Orden de Cambio ([[2026-12-03-oc-borrador-reparto-con-uber-y-didi]]).
 
 ## Decisiones tomadas en la sesión
 | # | Decisión | Opciones consideradas | Quién decide | ADR / nota resultante |
 |---|---|---|---|---|
 | 1 | Una presentación por cada pieza del kit que hoy es documento: 00 a 03, 05 a 09 y 11, en PDF y PowerPoint, con el mismo texto de la pieza. Sin presentación: la 04 y la 12, que ya lo son, y la 10, que es el Excel de resultados. Es cortesía adicional, fuera del contrato y del límite del kit (C-119, C-127) | Un solo deck con una sección por pieza; otra lista de puntos | Nadir (C-265); qué piezas, Claude, con "los que se consideren" de C-264 | [[encargo-kit-de-prospeccion]], "Ajuste del 2026-12-04" |
+| 2 | El campo «quién recoge y entrega la ropa» del kit se llena así: repartidores que se suman a Lavandi y, en las lavanderías que ya entregan a domicilio, su propia gente. Las piezas siguen diciendo que no se reparte con Rappi, DiDi ni Uber | Mencionar las plataformas como algo en camino | Nadir (C-266); la redacción, Claude | `herramientas/kit-de-prospeccion/pendientes.json` |
 
 ## Preguntas abiertas que salieron de la sesión
 | # | Pregunta | Bloquea | Dónde vive |
