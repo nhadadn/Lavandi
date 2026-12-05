@@ -35,6 +35,7 @@ ETIQUETA_PENDIENTE = {
     'ventaja_fundadoras': 'comisión de fundadoras y su plazo',
     'contacto': 'nombre y WhatsApp de quien atiende',
     'aviso_privacidad': 'aviso de privacidad',
+    'pago_socio': 'cada cuánto se le paga a la lavandería',
 }
 
 
