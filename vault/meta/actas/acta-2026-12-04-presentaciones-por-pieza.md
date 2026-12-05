@@ -23,12 +23,18 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-04-presentaciones-p
   sume al proyecto y lavanderías que ya cuentan con servicio de domicilio. El cliente quiere meter plataformas como
   Uber,Didi" (literal). Responde DD-022: la lavandería que ya entrega a domicilio entrega con su gente. Uber y DiDi
   siguen fuera del contrato hasta que se firme la Orden de Cambio ([[2026-12-03-oc-borrador-reparto-con-uber-y-didi]]).
+- C-267 (Nadir Hadad Navarrete). "También al cliente le interesa bastante tener el material necesario para poder
+  dirigirse a los diferentes públicos que tenemos, como lo son lavanderías de barrio, tintorerías, lavanderías más
+  grandes, etc." (literal)
+- C-268 (Nadir Hadad Navarrete). A la pregunta de qué material preparar por tipo de lavandería, eligió solo
+  "Presentación por tipo".
 
 ## Decisiones tomadas en la sesión
 | # | Decisión | Opciones consideradas | Quién decide | ADR / nota resultante |
 |---|---|---|---|---|
 | 1 | Una presentación por cada pieza del kit que hoy es documento: 00 a 03, 05 a 09 y 11, en PDF y PowerPoint, con el mismo texto de la pieza. Sin presentación: la 04 y la 12, que ya lo son, y la 10, que es el Excel de resultados. Es cortesía adicional, fuera del contrato y del límite del kit (C-119, C-127) | Un solo deck con una sección por pieza; otra lista de puntos | Nadir (C-265); qué piezas, Claude, con "los que se consideren" de C-264 | [[encargo-kit-de-prospeccion]], "Ajuste del 2026-12-04" |
 | 2 | El campo «quién recoge y entrega la ropa» del kit se llena así: repartidores que se suman a Lavandi y, en las lavanderías que ya entregan a domicilio, su propia gente. Las piezas siguen diciendo que no se reparte con Rappi, DiDi ni Uber | Mencionar las plataformas como algo en camino | Nadir (C-266); la redacción, Claude | `herramientas/kit-de-prospeccion/pendientes.json` |
+| 3 | Pieza 13 del kit: una presentación para cada tipo de lavandería (de barrio, establecida, nueva, cadena, tintorería o planchaduría), con láminas de la presentación completa y una lámina con lo que a ese tipo le importa, tomada de la pieza 11. Cortesía adicional fuera del contrato | Hoja de una página por tipo; mensajes de WhatsApp por tipo | Nadir (C-268) | [[encargo-kit-de-prospeccion]], "Ajuste del 2026-12-04, pieza 13" |
 
 ## Preguntas abiertas que salieron de la sesión
 | # | Pregunta | Bloquea | Dónde vive |

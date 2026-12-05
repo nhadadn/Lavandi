@@ -140,3 +140,16 @@ Es **cortesía adicional**, fuera del contrato y del límite de C-119 y C-127.
 | Salida | `cliente/kit-de-prospeccion/diapositivas/`, un PDF y un PowerPoint por pieza (una imagen por lámina) |
 | Texto | El mismo de `piezas.py`, pasado a láminas. **Si cambia el texto de una pieza, se cambia en los dos archivos.** Las únicas frases nuevas son las que nombran la pieza 12 junto a la 4 |
 | Reglas | Las de siempre: lo pendiente en amarillo, sin volumen prometido, Nazmelia solo firma la guía (pieza 00) |
+
+## Ajuste del 2026-12-04, pieza 13: una presentación por tipo de lavandería
+
+EL CLIENTE quiere material para cada público (C-267); Nadir eligió una presentación por tipo (C-268). Cortesía
+adicional, fuera del contrato y del límite de C-119 y C-127.
+
+| Qué | Cómo |
+|---|---|
+| Tipos | Los cinco de C-126: de barrio, establecida, nueva, cadena, tintorería o planchaduría |
+| Generador | `herramientas/kit-de-prospeccion/presentaciones_por_tipo.py`. Salida: `cliente/kit-de-prospeccion/por-tipo/13-presentacion-<tipo>.pdf` y `.pptx` |
+| Qué lleva | Láminas de la presentación completa (pieza 12), elegidas por tipo, más una portada y una lámina "lo que le importa" por tipo. Las notas del orador suman quién decide, qué no decirle y por dónde entrar |
+| De dónde sale lo propio de cada tipo | `GUIA_TIPOS` de `piezas.py` (pieza 11) y lo que la app hace para la lavandería por contrato (O-14). Lo que la pieza 11 dice que le importa y que no se puede prometer, se deja fuera: llenar las máquinas (nueva), que nadie le compita (cadena), qué pasa si se daña una prenda (tintorería: se dice que quedará por escrito) |
+| Si cambia la pieza 12 o la 11 | Se vuelve a correr este generador: toma sus láminas y sus textos |

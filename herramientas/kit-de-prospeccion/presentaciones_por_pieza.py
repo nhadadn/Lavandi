@@ -412,10 +412,11 @@ def html(lams, titulo_doc, solo=None):
     return documento('Lavandi · ' + titulo_doc, secciones, CSS)
 
 
-def construir(nombre, titulo_doc, lams, temporal):
+def construir(nombre, titulo_doc, lams, temporal, carpeta=None):
+    carpeta = carpeta or SALIDA
     from pptx import Presentation
     from pptx.util import Inches
-    chrome('--print-to-pdf=' + os.path.join(SALIDA, nombre + '.pdf'), escribir(temporal, nombre + '.html', html(lams, titulo_doc)))
+    chrome('--print-to-pdf=' + os.path.join(carpeta, nombre + '.pdf'), escribir(temporal, nombre + '.html', html(lams, titulo_doc)))
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     for i, (_c, _cl, notas) in enumerate(lams, 1):
@@ -428,7 +429,7 @@ def construir(nombre, titulo_doc, lams, temporal):
             s.notes_slide.notes_text_frame.text = notas
     prs.core_properties.title = 'Lavandi · ' + titulo_doc
     prs.core_properties.author = 'Lavandi'
-    prs.save(os.path.join(SALIDA, nombre + '.pptx'))
+    prs.save(os.path.join(carpeta, nombre + '.pptx'))
     print('PDF y PPTX', nombre, '(%d láminas)' % len(lams))
 
 
