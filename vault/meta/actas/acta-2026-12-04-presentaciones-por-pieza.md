@@ -28,6 +28,19 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-04-presentaciones-p
   grandes, etc." (literal)
 - C-268 (Nadir Hadad Navarrete). A la pregunta de qué material preparar por tipo de lavandería, eligió solo
   "Presentación por tipo".
+- C-269 (Nadir Hadad Navarrete). Cada cuánto se le paga a la lavandería: "Cadas emana." (literal; se lee "cada
+  semana"). Confirma lo que el cliente marcó el 2026-11-05.
+- C-270 (Nadir Hadad Navarrete). Comisión de Lavandi: "El quiere ganar el 20% de cada pedido." (literal)
+- C-271 (Nadir Hadad Navarrete). A si se cobra a $40 por kilo: "Casi todos, pero no todos, esa distinción es
+  importante." (literal)
+- C-272 (Nadir Hadad Navarrete). Lavanderías fundadoras: "Distintivo y comisión menor. Con una comisión del 10% por
+  tres años. Esto debería de ser configurable por compañia. Debe de aparecer dentro de la app como una insignia."
+  (literal)
+- C-273 (Nadir Hadad Navarrete). Contacto para las lavanderías: "El de el personal 6181381506 Alfredo Navarrete."
+  (literal)
+- C-274 (Nadir Hadad Navarrete). Aviso de privacidad: "Ya pronto." (literal; sin fecha)
+- C-275 (Nadir Hadad Navarrete). Base de la comisión: "Se calcula solo sobre el lavado para no cargar parte del
+  envío cuando sea por plataformas. Cuando sea por otro medio, sí es sobre el total con envío." (literal)
 
 ## Decisiones tomadas en la sesión
 | # | Decisión | Opciones consideradas | Quién decide | ADR / nota resultante |
@@ -36,6 +49,11 @@ Cada renglón es citable como `vault/meta/actas/acta-2026-12-04-presentaciones-p
 | 2 | El campo «quién recoge y entrega la ropa» del kit se llena así: repartidores que se suman a Lavandi y, en las lavanderías que ya entregan a domicilio, su propia gente. Las piezas siguen diciendo que no se reparte con Rappi, DiDi ni Uber | Mencionar las plataformas como algo en camino | Nadir (C-266); la redacción, Claude | `herramientas/kit-de-prospeccion/pendientes.json` |
 | 3 | Pieza 13 del kit: una presentación para cada tipo de lavandería (de barrio, establecida, nueva, cadena, tintorería o planchaduría), con láminas de la presentación completa y una lámina con lo que a ese tipo le importa, tomada de la pieza 11. Cortesía adicional fuera del contrato | Hoja de una página por tipo; mensajes de WhatsApp por tipo | Nadir (C-268) | [[encargo-kit-de-prospeccion]], "Ajuste del 2026-12-04, pieza 13" |
 
+| 4 | Se llenan los datos del kit: pago a la lavandería cada semana (C-269); comisión de Lavandi del 20 % (C-270); tabla: $40 por kilo en casi todas las prendas, no en todas (C-271); fundadoras: distintivo y 10 % durante tres años en lugar del 20 % (C-272); contacto: Alfredo Navarrete, su WhatsApp personal (C-273). El aviso de privacidad sigue pendiente (C-274) | — | Nadir | `herramientas/kit-de-prospeccion/pendientes.json` |
+| 5 | La comisión por lavandería es configurable: ya lo pide el contrato ("porcentaje de comisión por socio o global", `NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3`, F-D05). Que suba sola del 10 % al 20 % a los tres años no lo dice: con lo mínimo, la administración la cambia a mano | Programar el cambio automático | Claude, por CLAUDE.md §2-bis punto 4 | DD-020 |
+| 6 | La insignia de fundadora dentro de la app **está fuera del contrato**: no aparece en ningún módulo (`:16-19:A.3`). Se anota como posible Orden de Cambio; mientras no se firme, el distintivo es físico (calcomanía o diploma) o no se ofrece | Construirla sin Orden de Cambio | Nadir decide si la negocia | DD-145 |
+
+| 7 | La comisión se calcula sobre el total con envío cuando reparten los repartidores de Lavandi o la gente de la lavandería, que es lo que cubre el contrato. Sobre el lavado solamente cuando reparte una plataforma: esa regla solo aplica si se firma la Orden de Cambio de Uber y DiDi | — | Nadir (C-275) | DD-020; [[2026-12-03-oc-borrador-reparto-con-uber-y-didi]] |
 ## Preguntas abiertas que salieron de la sesión
 | # | Pregunta | Bloquea | Dónde vive |
 |---|---|---|---|

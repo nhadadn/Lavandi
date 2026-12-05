@@ -1,7 +1,7 @@
 ---
 estado: borrador
 grado: mixto
-fuente: pedido de Nadir del 2026-12-03 (C-262, C-263); NSV-2026-001-v8.pdf:8:Cláusula IV y :18:ANEXO A, Sección A.3, Módulo C (A); acta-2026-11-05-resultados-de-la-recalibracion.md:43 (C-129); 2026-11-05-reporte-del-formulario.md:118 y :139; búsqueda de Claude del 2026-12-03 sobre Uber y DiDi (E, SIN VERIFICAR); plantilla-orden-de-cambio.md
+fuente: pedido de Nadir del 2026-12-03 (C-262, C-263) y base de la comisión (C-275); NSV-2026-001-v8.pdf:8:Cláusula IV y :18:ANEXO A, Sección A.3, Módulo C (A); acta-2026-11-05-resultados-de-la-recalibracion.md:43 (C-129); 2026-11-05-reporte-del-formulario.md:118 y :139; búsqueda de Claude del 2026-12-03 sobre Uber y DiDi (E, SIN VERIFICAR); plantilla-orden-de-cambio.md
 fecha: 2026-12-03
 dueño: Nadir Hadad Navarrete
 ---
@@ -35,7 +35,8 @@ envíos externa, además de los repartidores registrados en la app.
 4. **Si el viaje falla o se cancela,** el pedido vuelve a quedar sin asignar y la administración recibe aviso para
    asignarlo de nuevo.
 5. **El costo de cada viaje** queda registrado en el pedido y aparece en los reportes de la administración.
-6. **Pruebas** en el ambiente de pruebas de cada plataforma, antes de usarla con pedidos reales.
+6. **La comisión de Lavandi** de un pedido repartido por una plataforma se calcula solo sobre el lavado, sin el envío.
+7. **Pruebas** en el ambiente de pruebas de cada plataforma, antes de usarla con pedidos reales.
 
 **No incluye:** Rappi u otras plataformas; elegir la plataforma automáticamente o la más barata; asignación
 automática de pedidos; mapa con la posición del repartidor de la plataforma; propinas, pagos o liquidaciones a los
@@ -98,6 +99,7 @@ Si una plataforma no da acceso dentro de [plazo] desde la firma, esa parte se ca
 | 2 | El monto por plataforma, la forma de pago y el plazo para cancelar sin costo | Nadir | DD-144 |
 | 3 | El número de la Orden de Cambio. No hay ninguna en el vault; la hoja del cambio de pasarela (DD-079) podría tomar la primera | Nadir | — |
 | 4 | Quién asigna los pedidos (DD-014) y si la lavandería puede entregar con su gente (DD-022). El punto 1 del documento depende de DD-014 | EL CLIENTE | DD-014, DD-022 |
+| 6 | La base de la comisión con plataformas ya está decidida (C-275): solo el lavado. Queda en el punto 1.6 del documento | — | — |
 | 5 | Que el cliente sepa, antes de firmar, que puede no recibir acceso a las plataformas (abajo) y cuánto le costaría cada pedido | Nadir | Mensaje de envío |
 
 ## Lo que encontró Claude sobre las plataformas (grado E, SIN VERIFICAR, consultado el 2026-12-03)

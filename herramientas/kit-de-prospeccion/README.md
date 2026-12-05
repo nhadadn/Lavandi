@@ -20,7 +20,7 @@ Después, abrir y guardar `10-libro-de-resultados.xlsx` en Excel (o recalcular) 
 | `presentacion_completa.py` | La pieza 12, presentación completa con las pantallas de la app (C-259). Se corre aparte: `python herramientas/kit-de-prospeccion/presentacion_completa.py`. Saca el PDF, el PowerPoint (una imagen por lámina, con notas del orador) y el PDF de notas |
 | `libro.py` | El libro de resultados en Excel, con el resumen en fórmulas |
 | `construir_kit.py` | Corre todo: HTML a PDF e imagen con Chrome en modo silencioso (como el manual), PowerPoint y Excel |
-| `armar_paquete.py` | Junta la lista del cliente y el kit en `vault/cliente/envios/Lavandi - Kit actualizado.zip`. No toca el paquete del primer envío |
+| `armar_paquete.py` | Junta la lista del cliente y el kit en `vault/cliente/envios/Lavandi - Kit actualizado.zip`, y todo el material (piezas 12 y 13 y las diapositivas por pieza) en `Lavandi - Material completo.zip`, ordenado en cinco carpetas por uso. Se corre después de los cuatro generadores. No toca el paquete del primer envío |
 
 ## Lo que hay que saber
 

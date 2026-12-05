@@ -1,11 +1,11 @@
 {
   "_nota": "Datos que decide EL CLIENTE. Mientras valgan null, las piezas los muestran en amarillo como 'Por definir' y no pueden salir a una lavandería. Se llenan aquí y se vuelve a correr construir_kit.py.",
-  "comision": null,
+  "comision": "el 20 %",
   "precio": "Lo pone Lavandi, igual en todas las lavanderías socias, con el envío incluido.",
-  "tabulador": null,
+  "tabulador": "$40 por kilo en casi todas las prendas; algunas tienen su propio precio en la lista de Lavandi",
   "reparto": "Repartidores que se suman a Lavandi y, en las lavanderías que ya entregan a domicilio, su propia gente.",
-  "ventaja_fundadoras": null,
-  "contacto": null,
+  "ventaja_fundadoras": "el 10 % de cada pedido durante tres años, en lugar del 20 %",
+  "contacto": "Alfredo Navarrete, WhatsApp 618 138 1506",
   "aviso_privacidad": null,
-  "pago_socio": null
+  "pago_socio": "Cada semana."
 }
