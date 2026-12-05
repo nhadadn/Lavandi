@@ -126,3 +126,17 @@ pieza 11 en la tabla de arriba. Desde el 2026-12-03, "pieza 12" es la presentaci
 
 Las reglas 1 a 7 siguen: nada de volumen prometido, lo pendiente en amarillo y sin salir a una lavandería mientras
 falte, solo la marca Lavandi.
+
+## Ajuste del 2026-12-04: una presentación por pieza
+
+EL CLIENTE quiere mostrar cada pieza del kit en diapositivas (C-264); Nadir eligió una presentación por pieza (C-265).
+Es **cortesía adicional**, fuera del contrato y del límite de C-119 y C-127.
+
+| Qué | Cómo |
+|---|---|
+| Piezas con presentación | 00 Guía del kit, 01 Hoja de presentación, 02 Guion de llamada, 03 Mensajes de WhatsApp, 05 Carta de interés, 06 Hoja de visita, 07 Formato de registro, 08 Entrevista a personas, 09 Conversación con personas que lavan en casa, 11 Cómo hablarle a cada lavandería |
+| Sin presentación | 04 y 12, que ya son presentaciones; 10, el Excel de resultados |
+| Generador | `herramientas/kit-de-prospeccion/presentaciones_por_pieza.py`. Usa el diseño y el armado de `presentacion_completa.py` |
+| Salida | `cliente/kit-de-prospeccion/diapositivas/`, un PDF y un PowerPoint por pieza (una imagen por lámina) |
+| Texto | El mismo de `piezas.py`, pasado a láminas. **Si cambia el texto de una pieza, se cambia en los dos archivos.** Las únicas frases nuevas son las que nombran la pieza 12 junto a la 4 |
+| Reglas | Las de siempre: lo pendiente en amarillo, sin volumen prometido, Nazmelia solo firma la guía (pieza 00) |

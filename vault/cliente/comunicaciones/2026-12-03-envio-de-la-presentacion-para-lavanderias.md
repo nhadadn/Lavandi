@@ -55,6 +55,24 @@ te la regreso lista para usar, y con esos mismos datos avanza también la app.
 Saludos,
 Nadir
 
+## Segundo mensaje: una presentación por pieza (2026-12-04, C-265)
+
+Se manda después del primero, con los PDF de `cliente/kit-de-prospeccion/diapositivas/`. Los PowerPoint van si los pide.
+
+Hola Alfredo,
+
+Como querías, te preparé cada parte del kit también en diapositivas, para que la puedas mostrar: la guía del kit, la
+hoja de presentación, el guion para llamar, los mensajes de WhatsApp, la carta de interés, la hoja de visita, el
+formato de registro, la entrevista a personas, la conversación con personas que lavan en casa y cómo hablarle a cada
+lavandería. Son diez presentaciones cortas, de cinco a ocho láminas cada una.
+
+Las que usa tu equipo (guion, hoja de visita, entrevistas y cómo hablarle a cada lavandería) sirven para explicarles
+cómo hacerlo. Lo que sigue en amarillo es lo mismo de la presentación completa: en cuanto me des esos datos, te
+regreso todo listo.
+
+Saludos,
+Nadir
+
 ## Control interno (no se envía)
 
 | Campo | Valor |

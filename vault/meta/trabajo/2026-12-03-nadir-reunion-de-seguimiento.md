@@ -1,7 +1,7 @@
 ---
 estado: vigente
 grado: B
-fuente: sesión del 2026-12-03 de Nadir Hadad Navarrete (C-254 a C-259)
+fuente: sesiones del 2026-12-03 y 2026-12-04 de Nadir Hadad Navarrete (C-254 a C-265)
 fecha: 2026-12-03
 dueño: Nadir Hadad Navarrete
 rama: cliente/reunion-2026-12-03
@@ -19,6 +19,9 @@ tecnología y que percibe desinterés (C-254 a C-258).
 **Produjo.** [[2026-12-03-guia-de-la-reunion-de-seguimiento]], [[2026-12-03-envio-de-la-presentacion-para-lavanderias]]
 y [[acta-2026-12-03-presentacion-para-lavanderias]]. La pieza 12 del kit, presentación completa con las pantallas de la app
 (C-259): `herramientas/kit-de-prospeccion/presentacion_completa.py` y sus tres archivos en `cliente/kit-de-prospeccion/`.
+
+Una presentación por cada pieza del kit (C-265): `herramientas/kit-de-prospeccion/presentaciones_por_pieza.py` y
+`cliente/kit-de-prospeccion/diapositivas/`; acta [[acta-2026-12-04-presentaciones-por-pieza]].
 
 **Pull request.** https://github.com/nhadadn/Lavandi/pull/8 (abierto el 2026-12-03; sin revisor asignado porque
 Arthur no es colaborador del repositorio de Nadir).
