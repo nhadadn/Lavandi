@@ -5,7 +5,7 @@ fuente: sesión del 2026-12-08 de Nadir Hadad Navarrete; pedido de reauditar el 
 fecha: 2026-12-08
 dueño: Nadir Hadad Navarrete
 rama: auditoria/frontend-ux
-situacion: en-curso
+situacion: terminada
 toca: evidencias/auditoria/, meta/indice.md
 ---
 # Reauditoría del proyecto: primero frontend y UI/UX
@@ -21,3 +21,6 @@ aplique; esta sesión no edita código.
 
 **Al terminar.** `situacion: terminada`, enlace al pull request y a lo que produjo. La nota se queda como
 historial.
+
+**Produjo.** [[reauditoria-ui-ux-2026-12-08]], en el pull request https://github.com/nhadadn/Lavandi/pull/9 (base
+`auditoria/pr-4`, que depende de nhadadn/Lavandi#5).
