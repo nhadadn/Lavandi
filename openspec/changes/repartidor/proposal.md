@@ -9,10 +9,12 @@ El Módulo C, "en su versión operativa mínima", pide registro, pedidos asignad
 - El repartidor ve sus pedidos asignados, actualizados cada 30 s con la app abierta (F-C02, ADR-0007), y los acepta o rechaza con motivo.
 - Un pedido sin pago acreditado no se le ofrece al repartidor: no se recolecta lo que no está pagado (C-188). El orden lo sostiene el contrato: resumen (#9), pago (#10) y confirmación con folio (#11) (`NSV-2026-001-v8.pdf:16-17:ANEXO A, Sección A.3`).
 - Mueve el pedido que aceptó con "Recolectado → En tránsito → Entregado" (F-C03).
-- Al marcar Entregado puede tomar una foto como evidencia de entrega, que se guarda privada (`:20:A.3`, ADR-0006).
+- Al marcar Entregado toma una foto como evidencia de entrega, que se guarda privada (`:20:A.3`, ADR-0006); al marcar
+  Recolectado, una o varias de lo que recolecta. Las dos son obligatorias y solo con la cámara (C-257 y C-263, que
+  cierran DD-110).
 - Ve sus entregas completadas y cuántas lleva en el día y en la semana (F-C04 y F-C05).
 - El componente de autorización único suma las reglas del rol repartidor (`CLAUDE.md` §9.5): solo ve lo suyo y solo en su plaza.
-- Quedan bloqueados: quién asigna (DD-014), cómo entra cada rol (DD-053), el aviso con la app cerrada (DD-054), cómo se ven sus estados en la app del usuario (DD-022 y DD-011), cuánto gana (DD-019 y DD-013), su calificación recibida (DD-052) y cuándo es obligatoria la evidencia (BR-29, DD-110).
+- Quedan bloqueados: quién asigna (DD-014), cómo entra cada rol (DD-053), el aviso con la app cerrada (DD-054), cómo se ven sus estados en la app del usuario (DD-022 y DD-140), cuánto gana (DD-019 y DD-013), su calificación recibida (DD-052). Cuándo es obligatoria la evidencia (BR-29, DD-110) la respondieron C-257 y C-263.
 
 **Qué NO cambia**
 

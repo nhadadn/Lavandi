@@ -1,0 +1,69 @@
+{
+    "peticion": "POST /api/administracion/lavanderias/{lavanderia}/alta",
+    "estado": 200,
+    "cuerpo": {
+        "lavanderia": {
+            "id_publico": "01m9a4bh413arwheadhxpd0fmj",
+            "nombre": "Lavandería de prueba del contrato",
+            "descripcion": "Descripción de prueba del contrato.",
+            "direccion": {
+                "calle": "Calle de prueba",
+                "numero": "123",
+                "colonia": "Colonia de prueba",
+                "codigo_postal": "99000",
+                "municipio": {
+                    "codigo": "99001",
+                    "nombre": "Municipio de prueba",
+                    "estado": "Estado de prueba"
+                }
+            },
+            "foto": {
+                "url": "https://archivos.prueba.invalid/archivo?firma=prueba",
+                "vence_en": "2026-12-08T07:09:47Z"
+            },
+            "fotos": [
+                {
+                    "url": "https://archivos.prueba.invalid/archivo?firma=prueba",
+                    "vence_en": "2026-12-08T07:09:47Z"
+                },
+                {
+                    "url": "https://archivos.prueba.invalid/archivo?firma=prueba",
+                    "vence_en": "2026-12-08T07:09:47Z"
+                }
+            ],
+            "maximo_de_fotos": 5,
+            "servicios": [
+                {
+                    "tipo": "estandar",
+                    "nombre": "Lavado estándar",
+                    "precio": "18.50",
+                    "unidad": {
+                        "codigo": "kg",
+                        "nombre": "kilo"
+                    }
+                }
+            ],
+            "ventanas": [
+                {
+                    "dia_semana": 1,
+                    "hora_inicio": "10:00",
+                    "hora_fin": "11:00"
+                },
+                {
+                    "dia_semana": 4,
+                    "hora_inicio": "10:00",
+                    "hora_fin": "11:00"
+                }
+            ],
+            "estado": "activa",
+            "plaza": {
+                "nombre": "Plaza de prueba 1"
+            },
+            "transiciones": [
+                "suspender",
+                "dar_de_baja"
+            ],
+            "fotos_leidas": "eyJpdiI6ImR5MUVPZHp6VDdMemozUkZOSGhLNFE9PSIsInZhbHVlIjoiazJ1SkZ2cEkwUmRHSXExcmZ3T0taZkVLalE1UnFrSnNlSUxtRkR3Zi9kZGZiajl6bENWWTA1OXM3NTAzcUUvVlJNRXdodHZseVhJdk9rWnlveHhPbTgxNmk3VHNGMU5RdVY3UkZ4RDdqc2R1NUZhUXFRM3EvQTMzVVdFaVRoMGd3L1Nobm91ZnhxL1krMGdFYXZXV2NzdVZianZ6Sm1TSk50WER6NStsQUliVk96UW80R3FjTUYyQVN1aUpqOVFtU1pkazVuTHBoalVMYVZKay9ESFdmQT09IiwibWFjIjoiYzgyNDMwMzM3MjYzMDgwZTY1YzM5YTM3ZjcwNzMzNDVlNWY2NzEzZDI2NTg4MmE5MWZjYjg2OGUzM2VlZjk0NiIsInRhZyI6IiJ9"
+        }
+    }
+}

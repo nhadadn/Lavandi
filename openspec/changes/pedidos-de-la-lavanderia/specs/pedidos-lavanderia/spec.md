@@ -71,6 +71,14 @@ Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo B #2` ("Acept
 
 Criterio: A43-6
 
+#### Scenario: pedidos-lavanderia-E19 — Aceptar pide confirmación con el folio
+- **DADO** un pedido confirmado que espera la respuesta de la lavandería
+- **CUANDO** la lavandería toca Aceptar
+- **ENTONCES** la app pregunta "¿Aceptar el pedido <folio>?" y solo lo acepta si lo confirma
+- **Y** con "Cancelar" no manda nada y el pedido sigue esperando su respuesta
+
+Cita: B → `vault/evidencias/auditoria/auditoria-de-la-app-2026-12-07.md` (rama `reporte-cliente/lavandi`), hallazgo A2: "Aceptar" cambia el pedido al primer toque; C → C-263 (`vault/meta/actas/acta-2026-12-07-stripe-y-papeles.md`): "3. si fixea"
+
 #### Scenario: pedidos-lavanderia-E08 — Pedido ya respondido
 - **DADO** un pedido que la lavandería ya aceptó o ya rechazó
 - **CUANDO** intenta aceptarlo o rechazarlo otra vez

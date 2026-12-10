@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Administración · Ingresos</title>
+<meta name="description" content="El mismo rango de la tarjeta del tablero: el total, lo que todavía no entra y cada día con su barra y sus cifras.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+:root{
+ --fondo:#F7F4EF;--superficie:#FFFFFF;--hundida:#EDE9E2;--texto:#171C21;--suave:#515A64;--deshab:#6B7681;
+ --borde:#DCE0E5;--borde-fuerte:#6B7681;--accion:#297899;--accion-texto:#FFFFFF;
+ --exito:#1E6F45;--atencion:#8A5A00;--error:#A32222;--info:#1F5C8C;
+ --p-confirmado:#1F5C8C;--p-recolectado:#5A4B8A;--p-en-proceso:#8A5A00;--p-listo:#1E6F45;--p-entregado:#515A64;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer}
+html,body{width:390px;height:844px;overflow:hidden;background:var(--fondo)}
+html.completo,html.completo body{height:auto;overflow:visible}
+.tel{width:390px;height:844px;display:flex;flex-direction:column;background:var(--fondo);position:relative;overflow:hidden;font-family:'Source Sans 3',system-ui,sans-serif;color:var(--texto);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html.completo .tel{height:auto;overflow:visible}
+.cont{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+.cont::-webkit-scrollbar{display:none}
+html.completo .cont{overflow:visible}
+.cont > *{flex:none}
+.cont-enc{padding-top:12px}
+.num{font-variant-numeric:tabular-nums}
+.suave{color:var(--suave)}
+.menor{font-size:14px;line-height:1.45}
+.semi{font-weight:600}
+.nobr{white-space:nowrap}
+
+/* Encabezado de las pantallas hijas: el de la app, con la flecha «‹» */
+.enc{flex:none;display:flex;align-items:center;gap:4px;padding:4px 8px;background:var(--superficie);border-bottom:1px solid var(--borde)}
+.reg,.lado{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:999px}
+.reg{font:400 36px/1 'Source Sans 3',sans-serif;color:var(--texto);padding-bottom:4px}
+.enc-t{flex:1;min-width:0;font:700 18px/1.2 Nunito,sans-serif;letter-spacing:-.18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Títulos */
+.titulo{font:700 24px/1.2 Nunito,sans-serif;letter-spacing:-.24px}
+.tsec{font:700 20px/1.2 Nunito,sans-serif;letter-spacing:-.2px}
+.tgrupo{font:700 18px/1.3 Nunito,sans-serif;display:flex;align-items:center;gap:8px}
+.cuenta{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--hundida);font:700 14px/1 'Source Sans 3',sans-serif;color:var(--texto)}
+.sec-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:-4px}
+.enl{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--accion);font-weight:600;font-size:16px}
+.enl-t{text-decoration:underline;text-underline-offset:2px}
+.seccion{display:flex;flex-direction:column;gap:12px}
+.grupo{display:flex;flex-direction:column;gap:8px}
+
+/* EncabezadoDelTablero */
+.tab-cab{display:flex;flex-direction:column;gap:2px}
+.tab-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.al-dia{font-size:14px;color:var(--suave);line-height:1.4;display:flex;align-items:center;gap:8px}
+
+/* TarjetaDeCifra */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:12px 10px 14px 14px;display:flex;flex-direction:column;gap:2px;min-height:112px;min-width:0}
+.kpi-ancha{grid-column:1 / -1;min-height:0}
+.kpi-cab{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+.kpi-et{font-size:16px;font-weight:600;color:var(--texto);line-height:1.3}
+.kpi-v{font:700 30px/1.15 Nunito,sans-serif;letter-spacing:-.3px;margin-top:4px;white-space:nowrap}
+.kpi-sub{font-size:14px;color:var(--suave);line-height:1.4}
+.kpi-pie{margin-top:auto;padding-top:6px;font-size:14px;color:var(--suave);line-height:1.4}
+.comp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.comp-f{display:grid;grid-template-columns:30px 1fr 24px;align-items:center;gap:6px;font-size:14px;line-height:1.2}
+.comp-pista{height:10px;display:flex}
+.comp-b{height:10px;border-radius:0 4px 4px 0;background:var(--accion)}
+.comp-b-curso{background:var(--superficie);border:2px solid var(--accion);border-left-width:2px}
+.comp-n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* MarcaPorConfirmar: la de la app */
+.marca{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--atencion);border-radius:4px;color:var(--atencion);background:var(--superficie);font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap;flex:none}
+.renglon{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.renglon-et{flex:1;min-width:0;font-size:16px;color:var(--suave);line-height:1.35}
+
+/* ListaParaAtender y FilaParaAtender */
+.lista{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.fila{display:flex;gap:12px;align-items:flex-start;padding:14px 8px 14px 14px;min-height:64px}
+.fila + .fila,.subcab + .fila,.fila + .subcab{border-top:1px solid var(--borde)}
+.fila-sola{padding-left:16px}
+.pozo{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--accion);color:var(--accion-texto);font:700 20px/1 Nunito,sans-serif}
+.pozo-espera{background:var(--superficie);border:2px solid var(--atencion);color:var(--atencion)}
+.pozo-error{background:var(--superficie);border:2px solid var(--error);color:var(--error)}
+.pozo-nada{background:var(--hundida);color:var(--suave)}
+.fila-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fila-t{font:700 16px/1.3 Nunito,sans-serif}
+.fila-s{font-size:14px;color:var(--suave);line-height:1.4}
+.fila-l{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--suave);line-height:1.4;flex-wrap:wrap}
+.fila-marca{margin-top:6px;display:flex}
+.chev{width:24px;min-height:24px;flex:none;display:flex;align-items:center;justify-content:center;align-self:center;color:var(--suave);font:400 24px/1 'Source Sans 3',sans-serif;padding-bottom:3px}
+.subcab{padding:10px 14px;background:var(--fondo);font-size:14px;font-weight:600;color:var(--suave)}
+.enl-fila{display:inline-flex;align-items:center;min-height:44px;color:var(--accion);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:2px;margin:-6px 0 -10px;align-self:flex-start}
+.err-t{color:var(--error);font-size:14px;line-height:1.4}
+
+/* Tarjetas */
+.tarj{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tarj-t{font:700 18px/1.25 Nunito,sans-serif;letter-spacing:-.1px}
+.tarj-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.linea{height:1px;background:var(--borde)}
+.gran{font:700 36px/1.05 Nunito,sans-serif;letter-spacing:-.6px}
+.gran-fila{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gran-et{font:700 18px/1.2 Nunito,sans-serif}
+.dato-et{font-size:14px;font-weight:600;color:var(--suave)}
+
+/* BarrasHorizontales */
+.bh-lista{display:flex;flex-direction:column;gap:2px}
+.bh{display:grid;grid-template-columns:164px 1fr 26px;align-items:center;gap:10px;min-height:28px}
+.bh-et{font-size:16px;line-height:1.25}
+.bh-pista{height:12px;display:flex}
+.bh-b{height:12px;border-radius:0 4px 4px 0;background:var(--accion)}
+.bh-b-aparte{background:var(--borde-fuerte)}
+.bh-b-curso{background:var(--superficie);border:2px solid var(--accion)}
+.bh-cero{width:2px;height:12px;background:var(--borde-fuerte);border-radius:1px}
+.bh-n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bh-sep{height:1px;background:var(--borde);margin:6px 0}
+.bh-sub{font-size:14px;font-weight:600;color:var(--suave);margin-top:6px}
+/* la variante por día de Ingresos: periodo, barra, pagos e ingresos */
+.bd-cab,.bd{display:grid;grid-template-columns:112px 1fr 42px 70px;align-items:center;gap:8px}
+.bd-cab{font-size:14px;font-weight:600;color:var(--suave);padding-bottom:4px;border-bottom:1px solid var(--borde)}
+.bd{min-height:32px;font-size:14px;line-height:1.25}
+.bd + .bd{border-top:1px solid var(--borde)}
+.bd-hoy{padding:4px 0}
+.bd .bh-pista{height:10px}
+.bd .bh-b{height:10px}
+.bd .bh-cero{height:10px}
+.bd-n{text-align:right;font-variant-numeric:tabular-nums}
+.bd-ing{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.curso{display:block;font-size:14px;color:var(--suave);font-weight:400}
+
+/* MosaicoDeSecciones */
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mos{display:flex;align-items:center;gap:6px;min-height:76px;padding:10px 6px 10px 14px;border-radius:12px;background:var(--superficie);border:1px solid var(--borde);min-width:0}
+.mos-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mos-t{font:700 16px/1.25 Nunito,sans-serif}
+.mos-s{font-size:14px;line-height:1.3;color:var(--suave);display:flex;align-items:center;gap:6px}
+.mos-pend{color:var(--atencion);font-weight:600}
+.mos-info{color:var(--info);font-weight:600}
+
+/* Botones */
+.btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:8px;border:1px solid var(--accion);background:var(--accion);color:var(--accion-texto);font-weight:700;font-size:16px;text-align:center;line-height:1.25}
+.btn-sec{min-height:48px;background:var(--superficie);border-color:var(--borde-fuerte);color:var(--texto);font-weight:600}
+.btn-chico{min-height:44px;font-size:16px;padding:0 14px;flex:none}
+.btn-des{background:var(--hundida);border-color:var(--borde);color:var(--deshab)}
+.botones-fila{display:flex;gap:8px}
+.botones-fila > *{flex:1}
+.acc{flex:none;padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;background:var(--fondo);border-top:1px solid var(--borde)}
+
+/* InsigniaDeEstado */
+.ins{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid currentColor;border-radius:999px;background:var(--superficie);font-weight:600;font-size:14px;line-height:1.35;flex:none;white-space:nowrap}
+.ins-cuad{border-radius:4px}
+.ins b{font-weight:700;color:var(--texto)}
+.punto{width:8px;height:8px;border-radius:999px;background:currentColor;flex:none}
+
+/* ResumenPorEstado */
+.resumen{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.res-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.res-v{font:700 24px/1.15 Nunito,sans-serif;letter-spacing:-.2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Campos */
+.campo{display:flex;flex-direction:column;gap:4px}
+.eti{font-size:14px;font-weight:600}
+.entrada{min-height:48px;padding:8px 12px;border:1px solid var(--borde-fuerte);border-radius:8px;background:var(--superficie);font-size:16px;display:flex;align-items:center;color:var(--suave)}
+
+/* TarjetaDePendiente */
+.pendiente{background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--atencion);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+
+/* Tabla */
+.tabla{display:flex;flex-direction:column}
+.tr{display:flex;gap:8px;align-items:center;min-height:40px;padding:6px 0}
+.tr + .tr{border-top:1px solid var(--borde)}
+.c1{flex:1;min-width:0}
+.cn{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+
+/* FotoPrincipal y DiasDeLaSemana */
+.hero{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.foto{height:120px;position:relative;background:linear-gradient(135deg,#C9DEE6 0%,#E3E9E5 55%,#EFE7DA 100%)}
+.foto-chip{position:absolute;right:10px;bottom:10px;background:var(--superficie);color:var(--texto);border:1px solid var(--borde);font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px}
+.hero-txt{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.hero-t{font:700 20px/1.25 Nunito,sans-serif;letter-spacing:-.2px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--accion);color:var(--accion-texto)}
+.dia-no{background:var(--superficie);border:1px solid var(--borde-fuerte);color:var(--suave);font-weight:600}
+.miniaturas{display:flex;gap:8px}
+.mini{width:72px;height:56px;border-radius:8px;background:linear-gradient(135deg,#C9DEE6,#EFE7DA);border:1px solid var(--borde)}
+
+/* Monitoreo: mapa, FilaDelHorario y LineaDeAhora */
+.mapa{border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#E4EAE6;position:relative;flex:none}
+.horario{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.hor-fecha{padding:10px 14px;background:var(--fondo);font-size:14px;font-weight:700;color:var(--texto);border-bottom:1px solid var(--borde)}
+.hor{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 14px;min-height:64px}
+.hor + .hor{border-top:1px solid var(--borde)}
+.hor-h{font:700 18px/1.2 Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.hor-h span{display:block;font:400 14px/1.4 'Source Sans 3',sans-serif;color:var(--suave)}
+.hor-d{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hor-espera{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px}
+.hor-cab{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.folio{font:700 18px/1.25 Nunito,sans-serif;letter-spacing:.3px;white-space:nowrap}
+.ahora{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--fondo);font-size:14px;font-weight:700;color:var(--accion)}
+.ahora::after{content:"";flex:1;height:2px;background:var(--accion);border-radius:1px}
+
+/* Carga y error */
+.esq{background:var(--hundida);border-radius:6px;display:block}
+.giro{width:18px;height:18px;border-radius:999px;border:3px solid var(--borde);border-top-color:var(--accion);flex:none;display:inline-block}
+.viejo{font-size:14px;color:var(--atencion);font-weight:600;line-height:1.35}
+
+.nota-ej{font-size:14px;color:var(--suave)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="tel">
+<header class="enc"><a class="reg" href="P7-01-tablero.html" aria-label="Regresar">‹</a><h1 class="enc-t">Ingresos</h1><span class="lado"></span></header><div class="cont cont-enc"><div class="tarj" style="flex-direction:row;align-items:center;gap:12px;padding:12px 12px 12px 16px"><div style="flex:1;min-width:0"><p class="semi" style="line-height:1.35">Del 01/11/2026 al 26/11/2026, por día</p><p class="menor suave">Al día a las 10:42. Esta pantalla no se pone al día sola.</p></div><button class="enl"><span class="enl-t">Cambiar</span></button></div><div class="tarj" style="gap:4px"><p class="semi">Ingresos del periodo</p><span class="gran num">$7,750.00</span><p class="suave">31 pagos confirmados por la pasarela</p></div><div class="tarj" style="gap:10px"><p class="dato-et">Lo que todavía no entra en estas cifras</p><div class="renglon"><span class="renglon-et">Reembolsos y ajustes</span><span class="marca">Por confirmar · DD-012, DD-016</span></div><div class="linea"></div><div class="renglon"><span class="renglon-et">Comisiones del periodo</span><span class="marca">Por confirmar · DD-020</span></div></div><div class="tarj" style="gap:8px"><h3 class="tarj-t">Cada día</h3><p class="menor suave" style="margin-top:-6px">Del más reciente al más antiguo. La barra de hoy va sin relleno: el día sigue en curso.</p><div role="img" aria-label="Ingresos por día. jue. 26/11/2026: $250.00, 1 pago; mié. 25/11/2026: $250.00, 1 pago; mar. 24/11/2026: $500.00, 2 pagos; lun. 23/11/2026: $250.00, 1 pago; dom. 22/11/2026: $250.00, 1 pago; sáb. 21/11/2026: $500.00, 2 pagos; vie. 20/11/2026: $250.00, 1 pago; jue. 19/11/2026: $250.00, 1 pago; mié. 18/11/2026: $500.00, 2 pagos; mar. 17/11/2026: $250.00, 1 pago; lun. 16/11/2026: $500.00, 2 pagos; dom. 15/11/2026: $250.00, 1 pago; sáb. 14/11/2026: $500.00, 2 pagos; vie. 13/11/2026: $0.00, 0 pagos; jue. 12/11/2026: $250.00, 1 pago; mié. 11/11/2026: $250.00, 1 pago; mar. 10/11/2026: $500.00, 2 pagos; lun. 09/11/2026: $250.00, 1 pago; dom. 08/11/2026: $500.00, 2 pagos; sáb. 07/11/2026: $250.00, 1 pago; vie. 06/11/2026: $0.00, 0 pagos; jue. 05/11/2026: $250.00, 1 pago; mié. 04/11/2026: $500.00, 2 pagos; mar. 03/11/2026: $250.00, 1 pago; lun. 02/11/2026: $250.00, 1 pago; dom. 01/11/2026: $0.00, 0 pagos"><div class="bd-cab" aria-hidden="true"><span>Periodo</span><span></span><span class="bd-n">Pagos</span><span class="bd-ing" style="font-weight:600">Ingresos</span></div><div class="bd bd-hoy"><span>jue. 26/11/2026<span class="curso">hoy, en curso</span></span><span class="bh-pista"><span class="bh-b bh-b-curso" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>mié. 25/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>mar. 24/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>lun. 23/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>dom. 22/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>sáb. 21/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>vie. 20/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>jue. 19/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>mié. 18/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>mar. 17/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>lun. 16/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>dom. 15/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>sáb. 14/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>vie. 13/11/2026</span><span class="bh-pista"><span class="bh-cero"></span></span><span class="bd-n">0</span><span class="bd-ing">$0.00</span></div><div class="bd"><span>jue. 12/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>mié. 11/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>mar. 10/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>lun. 09/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>dom. 08/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>sáb. 07/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>vie. 06/11/2026</span><span class="bh-pista"><span class="bh-cero"></span></span><span class="bd-n">0</span><span class="bd-ing">$0.00</span></div><div class="bd"><span>jue. 05/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>mié. 04/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bd-n">2</span><span class="bd-ing">$500.00</span></div><div class="bd"><span>mar. 03/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>lun. 02/11/2026</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bd-n">1</span><span class="bd-ing">$250.00</span></div><div class="bd"><span>dom. 01/11/2026</span><span class="bh-pista"><span class="bh-cero"></span></span><span class="bd-n">0</span><span class="bd-ing">$0.00</span></div></div></div><a class="btn btn-sec" href="../Lavandi%20-%20Propuesta%2006%20-%20Administracion/51-descarga-pedir.html">Descargar</a><p class="nota-ej">Ejemplo para ilustrar · datos de prueba</p></div>
+</main>
+<script>
+(function(){
+var q=location.search;
+if(q.indexOf('completo')>=0){document.documentElement.classList.add('completo');}
+function revisar(){
+ var r=[];var c=document.querySelector('.cont');
+ document.querySelectorAll('.tel *').forEach(function(el){
+  if(el.closest('svg')||el.closest('.mapa'))return;
+  var b=el.getBoundingClientRect();
+  if(b.width>0&&(b.right>390.5||b.left<-0.5))r.push('FUERA '+el.className+': '+(el.textContent||'').trim().slice(0,30));
+  var cs=getComputedStyle(el);
+  if(el.clientWidth>0&&el.scrollWidth>el.clientWidth+1&&cs.overflow!=='hidden'&&cs.overflowX!=='hidden'&&!el.classList.contains('cont'))r.push('ANCHO '+el.className+': '+(el.textContent||'').trim().slice(0,30));
+  if(el.childNodes.length&&Array.prototype.some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();})&&[12,14,16,18,20,24,30,36].indexOf(Math.round(parseFloat(cs.fontSize)))<0)r.push('LETRA '+cs.fontSize+' '+(el.textContent||'').trim().slice(0,20));
+ });
+ var tokens={};var raiz=getComputedStyle(document.documentElement);
+ ['--fondo','--superficie','--hundida','--texto','--suave','--deshab','--borde','--borde-fuerte','--accion','--accion-texto','--exito','--atencion','--error','--info','--p-confirmado','--p-recolectado','--p-en-proceso','--p-listo','--p-entregado'].forEach(function(v){
+  var h=raiz.getPropertyValue(v).trim();var n=parseInt(h.slice(1),16);tokens['rgb('+(n>>16&255)+', '+(n>>8&255)+', '+(n&255)+')']=1;});
+ document.querySelectorAll('.tel, .tel *').forEach(function(el){
+  if(el.closest('svg')||el.closest('.mapa'))return;
+  var cs=getComputedStyle(el);var usados=[cs.color];
+  if(cs.backgroundColor!=='rgba(0, 0, 0, 0)')usados.push(cs.backgroundColor);
+  ['Top','Right','Bottom','Left'].forEach(function(l){if(parseFloat(cs['border'+l+'Width'])>0)usados.push(cs['border'+l+'Color']);});
+  usados.forEach(function(c){if(!tokens[c])r.push('COLOR '+c+' '+el.className);});
+ });
+ document.querySelectorAll('a,button').forEach(function(el){
+  var b=el.getBoundingClientRect();if(b.height>0&&b.height<44)r.push('CHICO '+(el.textContent||'').trim().slice(0,20)+' '+Math.round(b.height));
+  if(el.tagName==='A'&&!el.getAttribute('href'))r.push('SIN DESTINO '+(el.textContent||'').trim().slice(0,20));
+ });
+ var alto=document.documentElement.scrollHeight;
+ if(c&&!document.documentElement.classList.contains('completo')){alto=c.scrollHeight+(c.getBoundingClientRect().top);var acc=document.querySelector('.acc');if(acc)alto+=acc.getBoundingClientRect().height;}
+ document.body.setAttribute('data-revision',JSON.stringify({alto:alto,problemas:r}));
+}
+if(q.indexOf('revisar')>=0){
+ var luego=function(){setTimeout(revisar,80);};
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(luego);}else{window.addEventListener('load',luego);}
+}
+})();
+</script>
+</body>
+</html>

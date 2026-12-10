@@ -71,10 +71,13 @@ SIN RESPUESTA — bloquea: alta-lavanderias-E08 (DD-010; BR-46)
 ### Requirement: Plaza de la lavandería según su dirección
 El servidor DEBE (MUST) geocodificar una sola vez la dirección de la lavandería, asignarle la plaza de la zona de
 servicio que la contiene y rechazar una dirección que quede fuera de las zonas del territorio inicial o que no se pueda
-ubicar.
+ubicar. Una dirección nueva, editada desde la app o desde el panel, que caiga en la zona de servicio de otra plaza DEBE
+(MUST) rechazarse: la lavandería no cambia de plaza.
 
 Cita: A → `NSV-2026-001-v8.pdf:4:Cláusula I` (el alta de socios lavandería se desarrolla exclusivamente para el
-TERRITORIO INICIAL); D → `ADR-0004`; D → `ADR-0009` (una geocodificación por dirección)
+TERRITORIO INICIAL); A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo B #6`; A →
+`NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3, Módulo D #1`; D → `ADR-0004`; D → `ADR-0009` (una geocodificación por
+dirección); D → `ADR-0016` (la plaza viaja en las llaves compuestas de sus hijas, modelo-E06)
 
 #### Scenario: alta-lavanderias-E09 — Dirección dentro de una zona de servicio
 - **DADO** las zonas de servicio del territorio inicial cargadas
@@ -88,6 +91,14 @@ TERRITORIO INICIAL); D → `ADR-0004`; D → `ADR-0009` (una geocodificación po
 - **ENTONCES** el servidor rechaza el registro y lo indica en el campo de la dirección
 - **Y** no guarda nada
 
+#### Scenario: alta-lavanderias-E25 — Una dirección nueva en otra plaza no cambia la plaza
+- **DADO** una lavandería registrada en una plaza
+- **CUANDO** cambia su dirección, desde la app o desde el panel, a una que cae en una zona de servicio de otra plaza
+- **ENTONCES** el servidor rechaza la edición y lo indica en el campo de la dirección, con el motivo `en_otra_plaza`
+- **Y** la lavandería conserva su plaza, su dirección y su ubicación
+
+Criterio: A43-6
+
 ### Requirement: Alta de la lavandería desde el panel
 El panel web de administración DEBE (MUST) permitir dar de alta una lavandería, y solo una lavandería con alta DEBE
 (MUST) aparecer al usuario y recibir pedidos.
@@ -97,11 +108,12 @@ Cita: A → `NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3, Módulo D #1`; A →
 
 #### Scenario: alta-lavanderias-E11 — La administración da de alta una lavandería
 - **DADO** una lavandería que envió su registro completo desde la app
-- **CUANDO** la administración le da de alta en el panel
+- **CUANDO** la administración le da de alta en el panel, con su confirmación
 - **ENTONCES** la lavandería queda activa y puede recibir pedidos
+- **Y** guarda cuándo tuvo el alta: si después se suspende, al levantar la suspensión vuelve a activa
 
-SIN RESPUESTA — bloquea: alta-lavanderias-E11 (DD-053: si el registro espera la aprobación del Módulo D, o si el alta
-la captura la administración)
+Desbloqueado el 2026-12-07: la administración gestiona y aprueba a las lavanderías (C-256), y el alta se construye con
+el hallazgo A9 de la auditoría (C-263). Cómo obtiene su cuenta el socio sigue en DD-053.
 
 #### Scenario: alta-lavanderias-E12 — Lavandería registrada sin alta
 - **DADO** una lavandería registrada a la que la administración no ha dado de alta
@@ -109,12 +121,13 @@ la captura la administración)
 - **ENTONCES** la lavandería no aparece
 - **Y** el servidor no le crea pedidos
 
-SIN RESPUESTA — bloquea: alta-lavanderias-E12 (DD-053)
+Desbloqueado el 2026-12-07 con C-256 y el hallazgo A9 de la auditoría (C-263): el usuario solo ve las activas, y la
+revisión es del servidor (`Lavanderia::visiblesParaElUsuario()`), que también usa la creación del pedido.
 
 ### Requirement: Edición de la lavandería desde el panel
 El panel DEBE (MUST) mostrar las lavanderías con su estado y su plaza, y permitir a la administración editar los datos
-de registro de cualquiera de ellas —nombre, dirección, foto, servicios, precios y horario— con las mismas validaciones
-del registro.
+de cualquiera de ellas —nombre, dirección, foto, servicios, precios, horario, descripción y fotos— con las mismas
+validaciones del registro.
 
 Cita: A → `NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3, Módulo D #1` ("edición de socios"); A →
 `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo B #1`; D → `ADR-0003`
@@ -201,6 +214,63 @@ Criterio: A43-6
 
 Criterio: SEG-3
 
+### Requirement: Descripción y fotos del perfil de la lavandería
+La lavandería DEBE (MUST) poder escribir una descripción opcional y mantener varias fotos ordenadas de su perfil desde
+Perfil y horarios, y la administración DEBE (MUST) poder hacer lo mismo desde el panel con las mismas reglas. El
+registro sigue pidiendo una sola foto.
+
+Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #5` ("Fotos, descripción"); A →
+`NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo B #6` ("Edición de información de la lavandería"); A →
+`NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3, Módulo D #1` ("edición de socios"); D → `ADR-0006`
+
+#### Scenario: alta-lavanderias-E26 — La lavandería escribe su descripción
+- **DADO** una lavandería registrada sin descripción
+- **CUANDO** escribe su descripción en Perfil y horarios y guarda
+- **ENTONCES** el servidor la guarda
+- **Y** el perfil que ve el usuario la muestra (perfil-lavanderia-E01)
+- **Y** si la deja vacía, el perfil queda sin descripción
+
+Criterio: A43-6
+
+#### Scenario: alta-lavanderias-E27 — Agregar una foto
+- **DADO** una lavandería con menos fotos que el máximo de la configuración
+- **CUANDO** agrega una foto, tomada o elegida y comprimida como la del registro (E03), y guarda
+- **ENTONCES** la foto queda al final de su orden
+- **Y** el perfil del usuario la muestra en ese lugar
+
+Criterio: A43-6
+
+#### Scenario: alta-lavanderias-E28 — Quitar una foto
+- **DADO** una lavandería con dos fotos o más
+- **CUANDO** quita una y guarda
+- **ENTONCES** esa foto deja de estar en su perfil y su archivo se borra del almacenamiento
+- **Y** la última foto no se puede quitar, porque el registro pide una (Módulo B #1)
+
+Criterio: A43-6
+
+#### Scenario: alta-lavanderias-E29 — Cambiar el orden
+- **DADO** una lavandería con tres fotos
+- **CUANDO** pasa la tercera antes de la segunda y guarda
+- **ENTONCES** el perfil del usuario las muestra en el orden nuevo
+- **Y** la primera es la principal
+
+Criterio: A43-6
+
+#### Scenario: alta-lavanderias-E30 — El máximo de fotos
+- **DADO** una lavandería con el máximo de fotos de la configuración
+- **CUANDO** intenta agregar otra
+- **ENTONCES** la app no ofrece agregarla
+- **Y** el servidor rechaza una lista con más fotos que el máximo, con un mensaje que lo dice, y nada cambia
+
+Criterio: A43-6
+
+#### Scenario: alta-lavanderias-E31 — El panel edita la descripción y las fotos
+- **DADO** una lavandería
+- **CUANDO** la administración cambia su descripción o sus fotos desde el panel
+- **ENTONCES** se guardan con las reglas de E26 a E30
+
+Criterio: A43-6
+
 ### Requirement: Ventanas de disponibilidad
 La lavandería DEBE (MUST) poder definir, para cada día de la semana, las ventanas de una hora en que tiene
 disponibilidad, y el servidor DEBE (MUST) rechazar una ventana que no dure exactamente una hora.
@@ -212,6 +282,9 @@ Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo B #6` ("venta
 - **DADO** una lavandería registrada
 - **CUANDO** marca para los jueves las ventanas de 10:00 a 11:00 y de 11:00 a 12:00, y guarda
 - **ENTONCES** el servidor guarda esas dos ventanas para los jueves
+- **Y** en la app no las marca hora por hora: elige el jueves entre los siete días, que hay recolección y el rango
+  "Desde 10:00" "Hasta 12:00", con "Copiar a todos los días" para repetirlo; la app lo manda en esas dos ventanas de una
+  hora, como antes (C-263; hallazgo M15 de la auditoría del 2026-12-07)
 
 Criterio: A43-6
 

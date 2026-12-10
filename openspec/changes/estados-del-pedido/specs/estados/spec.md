@@ -20,6 +20,16 @@ Cita: A → `NSV-2026-001-v8.pdf:16-17:ANEXO A, Sección A.3` (Módulo A, numera
 - **ENTONCES** ve el estado actual con su nombre escrito, los anteriores como cumplidos y los siguientes como pendientes
 - **Y** no ve ningún nombre de estado fuera de los cinco
 
+#### Scenario: estados-E24 — Cada estado cumplido lleva su hora
+
+- **DADO** un pedido del usuario que ya pasó por uno o más de los cinco estados
+- **CUANDO** el usuario consulta el pedido o abre su seguimiento
+- **ENTONCES** cada estado cumplido, y el actual, trae la hora en que el pedido llegó a él, en la hora de la plaza
+- **Y** los estados pendientes no traen hora
+
+Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3`, Módulo A #12 · C → decisión 25 del acta del 2026-11-20 (DD-135,
+punto 4, por delegación C-236)
+
 ### Requirement: Los botones de la lavandería
 
 La app de la lavandería DEBE (MUST) ofrecer, sobre cada pedido que aceptó, los botones Recolectado, En proceso, Listo y En proceso de entrega, en ese orden. Solo se puede tocar el botón del paso siguiente, y la api DEBE (MUST) rechazar un cambio que salte un paso o que regrese a uno anterior.
@@ -51,6 +61,36 @@ Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3` (Módulo B, numerales
 - **DADO** un pedido aceptado, en En proceso, en la app de la lavandería
 - **CUANDO** la lavandería abre ese pedido
 - **ENTONCES** el único botón que puede tocar es "Listo"
+
+### Requirement: La lavandería toma fotos al marcar Recolectado
+Al marcar Recolectado, la lavandería DEBE (MUST) tomar al menos una foto de lo que recolecta, solo con la cámara, como el repartidor (repartidor-E32 a E36). El pedido DEBE (MUST) pasar a Recolectado solo cuando el servidor guardó esas fotos en almacenamiento privado, ligadas al pedido, en la misma operación; sin ellas, la API DEBE (MUST) rechazar el cambio.
+
+Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3` (Módulo B #3, el botón Recolectado) y `NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3` (Almacenamiento de imágenes, "las evidencias de entrega"); C → C-263 (Arthur, `vault/meta/actas/acta-2026-12-07-stripe-y-papeles.md`), que con C-257 cierra DD-110; D → `ADR-0006`
+
+El botón es del contrato; la foto, no: la regla es de Arthur (C-263), grado C. Es el hallazgo A1 de la auditoría de la app (`vault/evidencias/auditoria/auditoria-de-la-app-2026-12-07.md`, rama `reporte-cliente/lavandi`).
+
+#### Scenario: estados-E25 — La lavandería toma fotos y el pedido pasa a Recolectado
+- **DADO** un pedido que la lavandería aceptó, con Recolectado como paso siguiente
+- **CUANDO** toca "Marcar como recolectado", toma de una al máximo de fotos solo con la cámara y toca Terminar
+- **ENTONCES** la app sube las fotos, comprimidas, y el servidor las guarda en el almacenamiento privado, ligadas al pedido como evidencia de recolección, con quién las tomó y cuándo, y sin URL pública
+- **Y** en la misma operación el pedido pasa a Recolectado; si algo falla, el pedido no cambia y las fotos se quedan en la pantalla
+
+#### Scenario: estados-E26 — Sin una foto válida, el servidor no acepta el Recolectado de la lavandería
+- **DADO** un pedido que la lavandería aceptó, en Aceptado
+- **CUANDO** se manda Recolectado sin fotos, con más fotos que el máximo, o con un archivo que no es imagen o que pesa más que el máximo
+- **ENTONCES** la API lo rechaza con 422
+- **Y** el pedido sigue en Aceptado, sin evento nuevo, y no queda ningún archivo ni evidencia
+
+### Requirement: Los botones de la lavandería dicen la acción y piden confirmación
+En la tarjeta del pedido, los botones En proceso, Listo y En proceso de entrega DEBEN (MUST) decir la acción y pedir confirmación, con el folio del pedido, antes de mandar el cambio; con "Cancelar", el pedido no cambia. Recolectado no la pide aparte: abre la pantalla de sus fotos (estados-E25).
+
+Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3` (Módulo B #3); B → `vault/evidencias/auditoria/auditoria-de-la-app-2026-12-07.md` (rama `reporte-cliente/lavandi`), hallazgo A2: los botones cambian el pedido al primer toque, sin confirmación, y dicen el estado, no la acción; C → C-263 (`vault/meta/actas/acta-2026-12-07-stripe-y-papeles.md`): "3. si fixea"
+
+#### Scenario: estados-E27 — Los botones de la lavandería, con la acción y su confirmación
+- **DADO** un pedido aceptado de la lavandería, en En proceso
+- **CUANDO** toca "Marcar como listo"
+- **ENTONCES** la app pregunta "¿Marcar el pedido <folio> como listo?" y solo manda el cambio si lo confirma
+- **Y** con "Cancelar" no manda nada y el pedido sigue en En proceso
 
 ### Requirement: Solo quien tiene el pedido lo mueve o lo consulta
 
