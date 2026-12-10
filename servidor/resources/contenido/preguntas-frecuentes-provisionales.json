@@ -1,0 +1,34 @@
+[
+    {
+        "pregunta": "¿Cómo hago un pedido?",
+        "respuesta": "Descarga la app y crea tu cuenta con tu correo o con tu cuenta de Google. Elige una lavandería cercana y el servicio, y reserva el día y la ventana de una hora en que pasamos por tu ropa."
+    },
+    {
+        "pregunta": "¿Qué servicios puedo pedir?",
+        "respuesta": "Lavado, lavado con planchado y lavado en seco. Cada lavandería muestra en la app los servicios que ofrece."
+    },
+    {
+        "pregunta": "¿Cuánto cuesta?",
+        "respuesta": "El precio por kilo de cada lavandería está en su perfil, y antes de confirmar la app te muestra el total estimado de tu pedido."
+    },
+    {
+        "pregunta": "¿Cómo pago?",
+        "respuesta": "Desde la app, con tarjeta de crédito o de débito, o en una tienda OXXO con OXXO Pay."
+    },
+    {
+        "pregunta": "¿Cómo sé en qué va mi pedido?",
+        "respuesta": "En la app ves cada paso: Confirmado, Recolectado, En proceso, Listo y Entregado. También te avisamos en tu celular."
+    },
+    {
+        "pregunta": "¿Dónde tienen servicio?",
+        "respuesta": "En las zonas que ves en el mapa de Cobertura de esta página. Si tu colonia todavía no aparece, escríbenos."
+    },
+    {
+        "pregunta": "Tengo una lavandería, ¿cómo me sumo?",
+        "respuesta": "Llene el formulario de Lavanderías partner con sus datos y le escribimos para explicarle cómo funciona."
+    },
+    {
+        "pregunta": "¿Cómo elimino mi cuenta?",
+        "respuesta": "Desde la app, al final de Mi perfil, o pidiéndolo por correo o por WhatsApp. Los pasos están en la página Eliminar tu cuenta, al pie de esta página."
+    }
+]

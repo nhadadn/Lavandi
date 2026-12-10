@@ -199,6 +199,17 @@ secciones presentes: por eso la sección no se oculta.
 - **CUANDO** intenta crear, editar o activar un testimonio o un logo de prensa
 - **ENTONCES** el panel lo rechaza y nada cambia en la portada
 
+#### Scenario: landing-E26 — Borrar un testimonio desde el panel
+
+- **DADO** un testimonio activo que se muestra en la portada
+- **CUANDO** la administración lo borra desde el panel, en la lista o en su edición
+- **ENTONCES** el testimonio deja de existir y la portada ya no lo muestra
+- **Y** su lugar lo toma el siguiente testimonio activo o, si faltan, un marcador de posición (landing-E16)
+- **Y** una persona sin permiso de administración no lo puede borrar
+
+Lo editable desde el panel que pide el A.2 incluye quitar un testimonio que ya no debe salir; el borrado existe en el
+panel desde la tarea 4.1 (`servidor/app/Filament/Resources/Testimonios/`).
+
 ### Requirement: Preguntas frecuentes
 
 La sección "Preguntas frecuentes" DEBE (MUST) mostrar de 6 a 8 preguntas en un acordeón expandible: cada respuesta
@@ -219,9 +230,11 @@ Contenido configurable: preguntas y respuestas son de EL CLIENTE (DD-117).
 ### Requirement: Formularios de interés y de contacto
 
 Los formularios de interés de lavanderías y de contacto DEBEN (MUST) rechazar un envío incompleto diciendo qué falta, y
-entregar cada envío completo a su destino, con una confirmación para quien lo envió.
+entregar cada envío completo a su destino, con una confirmación para quien lo envió. Cada envío que se entrega DEBE
+(MUST) además quedar guardado para verlo en el panel, también si su correo falla; un envío que se descarta como
+automático o por el tope de envíos NO DEBE (MUST NOT) guardarse.
 
-Cita: A → `NSV-2026-001-v8.pdf:15:ANEXO A, Sección A.2`
+Cita: A → `NSV-2026-001-v8.pdf:15:ANEXO A, Sección A.2`; C → C-269 (guardarlos para verlos en el panel)
 
 #### Scenario: landing-E21 — Envío incompleto
 
@@ -232,13 +245,95 @@ Cita: A → `NSV-2026-001-v8.pdf:15:ANEXO A, Sección A.2`
 
 #### Scenario: landing-E22 — Envío completo
 
-- **DADO** un formulario de interés o de contacto lleno
+- **DADO** un formulario de interés o de contacto lleno, y la dirección de correo de ese formulario en la configuración
 - **CUANDO** alguien lo envía
-- **ENTONCES** el envío llega a su destino con los datos que se escribieron y con el nombre del formulario del que viene
+- **ENTONCES** el envío llega por correo a esa dirección con los datos que se escribieron y con el nombre del formulario
+  del que viene
 - **Y** quien lo envió ve una confirmación
+- **Y**, sin dirección en la configuración, el envío no se entrega y quien lo envió ve que no se entregó
 
-SIN RESPUESTA — bloquea: landing-E22 (DD-119, que abre BR-41): a dónde llega cada formulario, qué campos
-lleva y qué aviso de datos personales lo acompaña.
+Cómo llega: por correo, con el proveedor de ADR-0014, como recomienda DD-119, y además queda guardado para verlo en el
+panel (C-269; landing-E27 a landing-E34). La dirección de cada formulario es configuración, no código.
+
+SIN RESPUESTA — bloquea: landing-E22 en producción (DD-119, que abre BR-41): a qué correo llega cada formulario y quién
+lo atiende, qué campos lleva y qué aviso de datos personales lo acompaña. Mientras EL CLIENTE no dé la dirección, ningún
+envío se entrega.
+
+#### Scenario: landing-E27 — El envío entregado queda guardado
+
+- **DADO** un formulario de interés o de contacto lleno, y la dirección de correo de ese formulario en la configuración
+- **CUANDO** alguien lo envía
+- **ENTONCES** el envío queda guardado con el formulario del que viene, la fecha y hora en que llegó y lo que se escribió
+  en cada campo, sin atender
+- **Y** el correo sale a esa dirección como en landing-E22, y quien lo envió ve la misma confirmación
+- **Y**, sin dirección en la configuración, el envío no se guarda: no se entregó (landing-E22)
+
+#### Scenario: landing-E28 — El envío automático no se guarda
+
+- **DADO** un formulario lleno con el campo trampa, que ninguna persona ve, también lleno
+- **CUANDO** se envía
+- **ENTONCES** el envío no se guarda ni sale por correo
+- **Y** quien lo envió ve la misma confirmación que un envío entregado
+
+#### Scenario: landing-E29 — Pasado el tope, el envío no se guarda
+
+- **DADO** una conexión que ya llegó al tope de envíos de un formulario
+- **CUANDO** vuelve a enviar ese formulario lleno
+- **ENTONCES** el envío no se guarda ni sale por correo
+- **Y** vuelve a su sección con lo escrito y el aviso de que espere
+
+El tope es el de la protección contra envíos automáticos (design.md, pregunta abierta 6; ADR-0023, en borrador): ahora
+protege también la base.
+
+#### Scenario: landing-E30 — Si el correo falla, el envío no se pierde
+
+- **DADO** un formulario lleno con su dirección en la configuración, y un correo que no se puede mandar
+- **CUANDO** alguien lo envía
+- **ENTONCES** el envío queda guardado igual, para verlo en el panel, y la falla del correo se reporta
+- **Y** quien lo envió ve la confirmación, porque su envío ya llegó
+- **Y**, si tampoco se pudo guardar, quien lo envió ve que no se entregó y conserva lo que escribió
+
+### Requirement: Envíos de los formularios en el panel
+
+La administración DEBE (MUST) ver en el panel los envíos guardados de los formularios de la portada, abrir cada uno,
+marcarlo como atendido y borrarlo. Nadie DEBE (MUST) crearlos ni editar lo que se escribió desde el panel, y una cuenta
+sin permiso de administración NO DEBE (MUST NOT) verlos.
+
+Cita: C → C-269; A → `NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3` (separación por tipo de usuario)
+
+El Módulo D no enumera esta vista (`NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3`): la pidió Arthur (C-269), no el
+contrato.
+
+#### Scenario: landing-E31 — La lista de envíos
+
+- **DADO** envíos guardados de los dos formularios, de distintas fechas
+- **CUANDO** la administración abre los envíos de los formularios en el panel
+- **ENTONCES** ve todos, el más reciente primero, cada uno con el formulario del que viene, la fecha en que llegó, el
+  nombre y el correo de quien escribió, y si ya está atendido
+- **Y** al abrir uno ve cada campo con su etiqueta, como en el formulario
+
+#### Scenario: landing-E32 — Marcar un envío como atendido
+
+- **DADO** un envío guardado sin atender
+- **CUANDO** la administración lo marca como atendido, desde la lista o desde el envío abierto
+- **ENTONCES** queda atendido, con la fecha y hora en que se marcó
+- **Y** lo que se escribió no cambia
+
+#### Scenario: landing-E33 — Solo se leen, se marcan y se borran
+
+- **DADO** un envío guardado
+- **CUANDO** la administración lo borra, desde la lista o desde el envío abierto
+- **ENTONCES** el envío deja de existir
+- **Y** el panel no ofrece dar de alta un envío ni editar lo que se escribió en uno
+
+#### Scenario: landing-E34 — Sin permiso no se ven
+
+- **DADO** una persona con sesión iniciada que no tiene permiso de administración
+- **CUANDO** intenta ver la lista de envíos, abrir uno, marcarlo como atendido o borrarlo
+- **ENTONCES** el panel lo rechaza y el envío no cambia
+
+Cuánto tiempo se conservan los envíos y qué dice de ellos el aviso de datos personales no está decidido (DD-119, con
+DD-118; design.md, pregunta abierta 8): hoy se guardan hasta que la administración los borra.
 
 ### Requirement: Contacto por correo y WhatsApp Business
 
