@@ -21,7 +21,7 @@ Empieza por `CLAUDE.md` en la raíz del repo y por [[convenciones]].
 - [[estado-del-proyecto]] — **en qué estado está todo**: fases, calendario, obligaciones, pagos, trámites y lo que sigue, con evidencia por fila. Es la fuente del tablero
 - **Tablero del proyecto**: <https://claude.ai/artifact/T2tZpPePdPhccB4GmFRjbK> — espejo del vault, privado. Cómo se actualiza: `herramientas/tablero/README.md`
 - [[deuda-de-decision]] — qué falta decidir y quién bloquea
-- Actas: [[acta-2026-09-07-fundacion]] · [[acta-2026-09-08-nombres-de-categoria]] · [[acta-2026-09-09-nombres-globales]] · [[acta-2026-09-10-brief-fijado]] · [[acta-2026-09-11-archivo-del-prompt-maestro]] · [[acta-2026-09-11-lavandi-y-arranque-tecnico]] · [[acta-2026-09-12-aprobacion-del-nombre]] · [[acta-2026-09-12-marca-visual]] · [[acta-2026-09-12-paleta-y-logotipo]] · [[acta-2026-09-17-apoyo-con-contenido]] · [[acta-2026-09-17-riesgo-aceptado]] · [[acta-2026-09-19-terminos-del-apoyo-y-canva]] · [[acta-2026-09-20-feedback-del-manual]] · [[acta-2026-09-25-analisis-funcional]] · [[acta-2026-09-29-sesion-tecnica-y-plantilla-landing]] · [[acta-2026-09-30-segunda-revision-del-manual]] · [[acta-2026-10-09-antes-del-stack]] · [[acta-2026-10-09-tablero-del-proyecto]] · [[acta-2026-10-17-listado-de-lavanderias]] · [[acta-2026-10-25-kit-de-socios]] · [[acta-2026-10-26-comentarios-a-la-guia]] · [[acta-2026-11-05-resultados-de-la-recalibracion]] · [[acta-2026-11-12-traspaso-del-proyecto]] · [[acta-2026-11-13-cierre-de-la-fase-6]] · [[acta-2026-11-17-fase-7-formas-de-trabajo]] · [[acta-2026-11-18-entorno-y-mocks]] · [[acta-2026-11-18-fase-8-instrumental]] · [[acta-2026-11-18-pedidos-de-noche]] · [[acta-2026-11-19-normativa-y-arranque]] · [[acta-2026-11-20-decisiones-de-maquetas]] · [[acta-2026-11-20-modelo-y-pasarela]] · [[acta-2026-11-20-revision-del-pr-2]]
+- Actas: [[acta-2026-09-07-fundacion]] · [[acta-2026-09-08-nombres-de-categoria]] · [[acta-2026-09-09-nombres-globales]] · [[acta-2026-09-10-brief-fijado]] · [[acta-2026-09-11-archivo-del-prompt-maestro]] · [[acta-2026-09-11-lavandi-y-arranque-tecnico]] · [[acta-2026-09-12-aprobacion-del-nombre]] · [[acta-2026-09-12-marca-visual]] · [[acta-2026-09-12-paleta-y-logotipo]] · [[acta-2026-09-17-apoyo-con-contenido]] · [[acta-2026-09-17-riesgo-aceptado]] · [[acta-2026-09-19-terminos-del-apoyo-y-canva]] · [[acta-2026-09-20-feedback-del-manual]] · [[acta-2026-09-25-analisis-funcional]] · [[acta-2026-09-29-sesion-tecnica-y-plantilla-landing]] · [[acta-2026-09-30-segunda-revision-del-manual]] · [[acta-2026-10-09-antes-del-stack]] · [[acta-2026-10-09-tablero-del-proyecto]] · [[acta-2026-10-17-listado-de-lavanderias]] · [[acta-2026-10-25-kit-de-socios]] · [[acta-2026-10-26-comentarios-a-la-guia]] · [[acta-2026-11-05-resultados-de-la-recalibracion]] · [[acta-2026-11-12-traspaso-del-proyecto]] · [[acta-2026-11-13-cierre-de-la-fase-6]] · [[acta-2026-11-17-fase-7-formas-de-trabajo]] · [[acta-2026-11-18-entorno-y-mocks]] · [[acta-2026-11-18-fase-8-instrumental]] · [[acta-2026-11-18-pedidos-de-noche]] · [[acta-2026-11-19-normativa-y-arranque]] · [[acta-2026-11-20-decisiones-de-maquetas]] · [[acta-2026-11-20-modelo-y-pasarela]] · [[acta-2026-11-20-revision-del-pr-2]] · [[acta-2026-12-03-preparacion-de-la-reunion]] · [[acta-2026-12-07-stripe-y-papeles]] · [[acta-2026-12-09-landing-y-arreglos]]
 
 ## Contrato (grado A leído)
 
@@ -32,6 +32,10 @@ Empieza por `CLAUDE.md` en la raíz del repo y por [[convenciones]].
 - [[brecha-ejecutivo-tecnico]] — qué NO dice el contrato y en qué fase se decide
 - [[restricciones-no-negociables]] — lo que toda arquitectura debe cumplir
 - [[calendario-contractual]] — semanas, fechas, trámites de terceros, hitos de pago
+- [[auditoria-pr-3-contra-el-contrato-2026-11-22]] — **si el código se sale del contrato**: lo que estira su cita, lo que se corrigió, lo que espera una decisión y lo que todavía falta (C-242)
+- [[auditoria-de-la-app-2026-12-07]] — **qué falta mejorar en la app**: acciones de un toque sin confirmación ni evidencia, lo que el contrato pide y no está, usabilidad y permisos, con lo que es nuestro y lo que espera una decisión (C-257)
+- [[auditoria-ub-mode-2026-12-09]] — **la estructura del código con los principios de ub-mode**: CRAP, duplicados y mutaciones medidos, dominio y tipos, idempotencia, calidad de las pruebas y reglas escritas dos veces, con los 10 arreglos que más valen (C-271)
+- [[concilio-2026-11-24]] — **qué falta del contrato y quién lo bloquea**: el inventario de las 27 specs, los votos del concilio de agentes, las decisiones 40 a 68 y los paquetes de trabajo (C-244, C-245)
 
 ## Negocio (Fase 2)
 
@@ -43,6 +47,8 @@ Empieza por `CLAUDE.md` en la raíz del repo y por [[convenciones]].
 - [[encargo-revision-ux-y-maquetas-modulo-a]] — la revisión de las cuatro propuestas de maqueta del Módulo A y la Propuesta 5 convergida; las maquetas viven en el lienzo "Lavandi" de claude.ai
 - [[recalibracion-2026-10-30]] — preparación de Nadir para la reunión larga con el cliente: quince hallazgos, cuatro caminos (recomendado B con algo de C), decisiones por tomar y agenda. No se comparte
 - [[2026-10-30-minuta-de-recalibracion]] — la minuta para que el cliente confirme por escrito lo acordado en la recalibración; se llena con las 21 respuestas de la guía
+- [[2026-12-03-lo-que-nos-falta]] — la versión corta para el cliente (C-250 a C-253): lo que frena son las cuentas, con el cambio a Stripe y lavandi.mx; por qué Android no quedó al 100%; ocho preguntas y la libreta de precios. Dos páginas. Sin enseñar: lo aprueba Nadir
+- [[2026-12-03-reporte-de-avance-y-pendientes]] — reporte para la reunión con el cliente del 3 de diciembre, en lenguaje llano: el avance (7 de cada 10 piezas), el calendario, las 16 preguntas del negocio, los permisos que le tocan y lo que se acuerda; con la DD de cada pregunta y lo interno. Sin enseñar: lo aprueba Nadir
 - [[2026-11-05-reporte-del-formulario]] — reporte para el cliente sobre lo que dejó la reunión (formulario y guía llenados en papel): lo que quedó claro, la primera etapa, ocho descubrimientos y lo que falta; con la transcripción de las 20 fotos. Sin enviar
 - Formulario de prioridades y operación (`herramientas/formulario-prioridades/`): 43 funciones del contrato para marcar "para abrir" o "puede esperar", cómo opera en Durango capital y los insumos del cliente. Versiones para imprimir de la guía y del formulario en `cliente/envios/`
 - [[metodo-de-precio]] — cómo se genera el precio: cinco decisiones, tres modelos, guion de sondeo
@@ -96,6 +102,15 @@ Empieza por `CLAUDE.md` en la raíz del repo y por [[convenciones]].
 - [[matriz-de-criterios-stack]] — cuatro puertas eliminatorias y los criterios ponderados. **`vigente` desde el 2026-11-12: pesos fijados (C-142)**, con la familiaridad según el perfil de Arthur (C-135)
 - [[ADR-0016-modelo-de-datos]] — **el modelo de datos**: relacional normalizado, multi-plaza y extensible por filas, sin salir del contrato (C-187, C-189). Vigente desde que se aprobó el modelo (C-193)
 - [[modelo-de-datos]] — las tablas, sus columnas, su cita al contrato y el cambio de OpenSpec que crea cada una
+- [[ADR-0017-navegacion-de-la-app]] — la app navega con expo-router (C-222). Vigente
+- [[ADR-0018-sesion-y-recuperacion]] — el token en el almacenamiento cifrado, la regla de la contraseña, el límite de
+  intentos y la recuperación en una página web (C-223). Vigente
+- [[ADR-0019-autorizacion]] — la autorización en una clase propia con su middleware; un dato ajeno responde 404. Vigente
+- [[ADR-0020-folio-del-pedido]] — el folio del pedido: ocho caracteres al azar, únicos en su plaza. Vigente
+- [[ADR-0021-maquina-de-estados-del-pedido]] — el estado operativo se guarda y el del usuario se deriva (C-236). Vigente
+- [[ADR-0022-administracion-en-la-app]] — **todo el Módulo D vive en la app móvil**, con su propio inicio de sesión; el
+  panel de Filament queda como respaldo interno (C-247, decisión 69). Vigente
+- [[ADR-0023-proteccion-de-los-formularios]] — los formularios de la landing con **campo trampa y tope de envíos**, sin terceros (vigente, C-270)
 - [[ADR-0015-construir-adaptar-o-comprar]] — **construir sobre piezas probadas**, sin plantilla ni base ajena; Shita descartado (C-139, cierra DD-063)
 - [[ADR-0002-framework-movil]] — **React Native con Expo**, compilando sin Mac con EAS (C-144); 76 puntos contra 74 de Capacitor
 - [[ADR-0003-backend-y-lenguaje]] — **Laravel con Filament** para la API y el panel web (C-145); el hosting queda en DD-070
@@ -103,6 +118,7 @@ Empieza por `CLAUDE.md` en la raíz del repo y por [[convenciones]].
 - [[planteamiento-fase-6]] — **el paso previo a los pesos** (C-105 a C-107): lo que no está a discusión, cinco puertas, 20 preguntas críticas en seis pasos y las opciones de construir, adaptar o comprar. Es la fuente de la sala
 - **Sala de la Fase 6**: <https://claude.ai/artifact/WN6jmpKuxSkgFrf8GDAXDB> — donde Nadir responde; privada. Cómo se usa: `herramientas/sala-fase-6/README.md`
 - [[verificaciones-fase-6]] — grado E del 2026-09-28: **OXXO Pay ya no sería de Conekta** (R-028), iniciar sesión con Apple, prueba cerrada de Google Play (R-029), precios de mapas, versiones de iOS y Android en México. Desde el 2026-11-12, también **cómo compilar para iPhone sin Mac**
+- [[investigacion-acceso-y-papeles]] — grado E: la regla 4.8 de Apple, el costo de un código por SMS o WhatsApp a México, los riesgos (números reciclados, padrón con CURP) y cómo separan sus papeles otras apps (2026-12-01); insumo para DD-142
 - [[investigacion-proyectos-base]] y [[cruce-enatega-inventario]] — proyectos base y cuánto aporta Enatega (2026-10-28), insumo para DD-063
 - [[referentes-de-codigo-abierto]] — dos búsquedas en GitHub (lavanderías y servicios con recolección, 2026-10-28), recuperada el 2026-11-12, con la revisión en vivo de LaundryEase y **la advertencia sobre la licencia de Shita**
 - [[ADR-0005-autenticacion]] — correo y contraseña; Google con `react-native-nitro-google-signin` (Credential Manager); Apple en iPhone (C-149)
@@ -146,6 +162,7 @@ Empieza por `CLAUDE.md` en la raíz del repo y por [[convenciones]].
 - [[lista-de-precios-recibida-2026-11-14]]: la libreta de precios del cliente, por grupo de servicio (C-172, C-173)
 - [[revision-de-mocks-contra-referencias]]: los dos juegos de mocks comparados contra el kit para sumar lavanderías, el design system y la identidad. **El precio y el envío no coinciden con lo que prometió el kit**
 - [[guia-de-arranque]] — **para quien llega**: cómo trabajamos, qué hace Claude solo y qué se le puede pedir
+- [[correr-la-app-en-local]] — **cómo correr la app**: la base en Docker, el servidor y la vista en Chrome con `herramientas/vista-web/preparar.ps1` (C-231)
 - [[colaboracion-en-el-vault]] — dos personas con Claude Code: ramas, pull requests, qué no edita un agente, cómo se evitan los choques y qué valida la CI
 - Trabajo en curso: `meta/trabajo/`, una nota por tarea; el hook de inicio de sesión la lista
 - Decisiones pendientes nuevas: `meta/deuda/`, una nota por decisión
