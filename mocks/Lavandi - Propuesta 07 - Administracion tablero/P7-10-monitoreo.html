@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Administración · Monitoreo de pedidos</title>
+<meta name="description" content="Cuántos pedidos activos hay por estado y por plaza, el mapa y las recolecciones como horario con la línea de ahora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=block" rel="stylesheet">
+<style>
+:root{
+ --fondo:#F7F4EF;--superficie:#FFFFFF;--hundida:#EDE9E2;--texto:#171C21;--suave:#515A64;--deshab:#6B7681;
+ --borde:#DCE0E5;--borde-fuerte:#6B7681;--accion:#297899;--accion-texto:#FFFFFF;
+ --exito:#1E6F45;--atencion:#8A5A00;--error:#A32222;--info:#1F5C8C;
+ --p-confirmado:#1F5C8C;--p-recolectado:#5A4B8A;--p-en-proceso:#8A5A00;--p-listo:#1E6F45;--p-entregado:#515A64;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;text-align:inherit;cursor:pointer}
+html,body{width:390px;height:844px;overflow:hidden;background:var(--fondo)}
+html.completo,html.completo body{height:auto;overflow:visible}
+.tel{width:390px;height:844px;display:flex;flex-direction:column;background:var(--fondo);position:relative;overflow:hidden;font-family:'Source Sans 3',system-ui,sans-serif;color:var(--texto);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html.completo .tel{height:auto;overflow:visible}
+.cont{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 24px;display:flex;flex-direction:column;gap:16px}
+.cont::-webkit-scrollbar{display:none}
+html.completo .cont{overflow:visible}
+.cont > *{flex:none}
+.cont-enc{padding-top:12px}
+.num{font-variant-numeric:tabular-nums}
+.suave{color:var(--suave)}
+.menor{font-size:14px;line-height:1.45}
+.semi{font-weight:600}
+.nobr{white-space:nowrap}
+
+/* Encabezado de las pantallas hijas: el de la app, con la flecha «‹» */
+.enc{flex:none;display:flex;align-items:center;gap:4px;padding:4px 8px;background:var(--superficie);border-bottom:1px solid var(--borde)}
+.reg,.lado{width:48px;height:48px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:999px}
+.reg{font:400 36px/1 'Source Sans 3',sans-serif;color:var(--texto);padding-bottom:4px}
+.enc-t{flex:1;min-width:0;font:700 18px/1.2 Nunito,sans-serif;letter-spacing:-.18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Títulos */
+.titulo{font:700 24px/1.2 Nunito,sans-serif;letter-spacing:-.24px}
+.tsec{font:700 20px/1.2 Nunito,sans-serif;letter-spacing:-.2px}
+.tgrupo{font:700 18px/1.3 Nunito,sans-serif;display:flex;align-items:center;gap:8px}
+.cuenta{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:var(--hundida);font:700 14px/1 'Source Sans 3',sans-serif;color:var(--texto)}
+.sec-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-bottom:-4px}
+.enl{display:inline-flex;align-items:center;gap:4px;min-height:44px;color:var(--accion);font-weight:600;font-size:16px}
+.enl-t{text-decoration:underline;text-underline-offset:2px}
+.seccion{display:flex;flex-direction:column;gap:12px}
+.grupo{display:flex;flex-direction:column;gap:8px}
+
+/* EncabezadoDelTablero */
+.tab-cab{display:flex;flex-direction:column;gap:2px}
+.tab-fila{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+.al-dia{font-size:14px;color:var(--suave);line-height:1.4;display:flex;align-items:center;gap:8px}
+
+/* TarjetaDeCifra */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:12px 10px 14px 14px;display:flex;flex-direction:column;gap:2px;min-height:112px;min-width:0}
+.kpi-ancha{grid-column:1 / -1;min-height:0}
+.kpi-cab{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
+.kpi-et{font-size:16px;font-weight:600;color:var(--texto);line-height:1.3}
+.kpi-v{font:700 30px/1.15 Nunito,sans-serif;letter-spacing:-.3px;margin-top:4px;white-space:nowrap}
+.kpi-sub{font-size:14px;color:var(--suave);line-height:1.4}
+.kpi-pie{margin-top:auto;padding-top:6px;font-size:14px;color:var(--suave);line-height:1.4}
+.comp{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.comp-f{display:grid;grid-template-columns:30px 1fr 24px;align-items:center;gap:6px;font-size:14px;line-height:1.2}
+.comp-pista{height:10px;display:flex}
+.comp-b{height:10px;border-radius:0 4px 4px 0;background:var(--accion)}
+.comp-b-curso{background:var(--superficie);border:2px solid var(--accion);border-left-width:2px}
+.comp-n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* MarcaPorConfirmar: la de la app */
+.marca{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--atencion);border-radius:4px;color:var(--atencion);background:var(--superficie);font-weight:600;font-size:14px;line-height:1.3;white-space:nowrap;flex:none}
+.renglon{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.renglon-et{flex:1;min-width:0;font-size:16px;color:var(--suave);line-height:1.35}
+
+/* ListaParaAtender y FilaParaAtender */
+.lista{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.fila{display:flex;gap:12px;align-items:flex-start;padding:14px 8px 14px 14px;min-height:64px}
+.fila + .fila,.subcab + .fila,.fila + .subcab{border-top:1px solid var(--borde)}
+.fila-sola{padding-left:16px}
+.pozo{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--accion);color:var(--accion-texto);font:700 20px/1 Nunito,sans-serif}
+.pozo-espera{background:var(--superficie);border:2px solid var(--atencion);color:var(--atencion)}
+.pozo-error{background:var(--superficie);border:2px solid var(--error);color:var(--error)}
+.pozo-nada{background:var(--hundida);color:var(--suave)}
+.fila-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fila-t{font:700 16px/1.3 Nunito,sans-serif}
+.fila-s{font-size:14px;color:var(--suave);line-height:1.4}
+.fila-l{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--suave);line-height:1.4;flex-wrap:wrap}
+.fila-marca{margin-top:6px;display:flex}
+.chev{width:24px;min-height:24px;flex:none;display:flex;align-items:center;justify-content:center;align-self:center;color:var(--suave);font:400 24px/1 'Source Sans 3',sans-serif;padding-bottom:3px}
+.subcab{padding:10px 14px;background:var(--fondo);font-size:14px;font-weight:600;color:var(--suave)}
+.enl-fila{display:inline-flex;align-items:center;min-height:44px;color:var(--accion);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:2px;margin:-6px 0 -10px;align-self:flex-start}
+.err-t{color:var(--error);font-size:14px;line-height:1.4}
+
+/* Tarjetas */
+.tarj{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tarj-t{font:700 18px/1.25 Nunito,sans-serif;letter-spacing:-.1px}
+.tarj-cab{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.linea{height:1px;background:var(--borde)}
+.gran{font:700 36px/1.05 Nunito,sans-serif;letter-spacing:-.6px}
+.gran-fila{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.gran-et{font:700 18px/1.2 Nunito,sans-serif}
+.dato-et{font-size:14px;font-weight:600;color:var(--suave)}
+
+/* BarrasHorizontales */
+.bh-lista{display:flex;flex-direction:column;gap:2px}
+.bh{display:grid;grid-template-columns:164px 1fr 26px;align-items:center;gap:10px;min-height:28px}
+.bh-et{font-size:16px;line-height:1.25}
+.bh-pista{height:12px;display:flex}
+.bh-b{height:12px;border-radius:0 4px 4px 0;background:var(--accion)}
+.bh-b-aparte{background:var(--borde-fuerte)}
+.bh-b-curso{background:var(--superficie);border:2px solid var(--accion)}
+.bh-cero{width:2px;height:12px;background:var(--borde-fuerte);border-radius:1px}
+.bh-n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.bh-sep{height:1px;background:var(--borde);margin:6px 0}
+.bh-sub{font-size:14px;font-weight:600;color:var(--suave);margin-top:6px}
+/* la variante por día de Ingresos: periodo, barra, pagos e ingresos */
+.bd-cab,.bd{display:grid;grid-template-columns:112px 1fr 42px 70px;align-items:center;gap:8px}
+.bd-cab{font-size:14px;font-weight:600;color:var(--suave);padding-bottom:4px;border-bottom:1px solid var(--borde)}
+.bd{min-height:32px;font-size:14px;line-height:1.25}
+.bd + .bd{border-top:1px solid var(--borde)}
+.bd-hoy{padding:4px 0}
+.bd .bh-pista{height:10px}
+.bd .bh-b{height:10px}
+.bd .bh-cero{height:10px}
+.bd-n{text-align:right;font-variant-numeric:tabular-nums}
+.bd-ing{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.curso{display:block;font-size:14px;color:var(--suave);font-weight:400}
+
+/* MosaicoDeSecciones */
+.mosaico{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mos{display:flex;align-items:center;gap:6px;min-height:76px;padding:10px 6px 10px 14px;border-radius:12px;background:var(--superficie);border:1px solid var(--borde);min-width:0}
+.mos-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mos-t{font:700 16px/1.25 Nunito,sans-serif}
+.mos-s{font-size:14px;line-height:1.3;color:var(--suave);display:flex;align-items:center;gap:6px}
+.mos-pend{color:var(--atencion);font-weight:600}
+.mos-info{color:var(--info);font-weight:600}
+
+/* Botones */
+.btn{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;border-radius:8px;border:1px solid var(--accion);background:var(--accion);color:var(--accion-texto);font-weight:700;font-size:16px;text-align:center;line-height:1.25}
+.btn-sec{min-height:48px;background:var(--superficie);border-color:var(--borde-fuerte);color:var(--texto);font-weight:600}
+.btn-chico{min-height:44px;font-size:16px;padding:0 14px;flex:none}
+.btn-des{background:var(--hundida);border-color:var(--borde);color:var(--deshab)}
+.botones-fila{display:flex;gap:8px}
+.botones-fila > *{flex:1}
+.acc{flex:none;padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;background:var(--fondo);border-top:1px solid var(--borde)}
+
+/* InsigniaDeEstado */
+.ins{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border:1px solid currentColor;border-radius:999px;background:var(--superficie);font-weight:600;font-size:14px;line-height:1.35;flex:none;white-space:nowrap}
+.ins-cuad{border-radius:4px}
+.ins b{font-weight:700;color:var(--texto)}
+.punto{width:8px;height:8px;border-radius:999px;background:currentColor;flex:none}
+
+/* ResumenPorEstado */
+.resumen{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.res-cab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.res-v{font:700 24px/1.15 Nunito,sans-serif;letter-spacing:-.2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Campos */
+.campo{display:flex;flex-direction:column;gap:4px}
+.eti{font-size:14px;font-weight:600}
+.entrada{min-height:48px;padding:8px 12px;border:1px solid var(--borde-fuerte);border-radius:8px;background:var(--superficie);font-size:16px;display:flex;align-items:center;color:var(--suave)}
+
+/* TarjetaDePendiente */
+.pendiente{background:var(--superficie);border:1px solid var(--borde);border-left:4px solid var(--atencion);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
+
+/* Tabla */
+.tabla{display:flex;flex-direction:column}
+.tr{display:flex;gap:8px;align-items:center;min-height:40px;padding:6px 0}
+.tr + .tr{border-top:1px solid var(--borde)}
+.c1{flex:1;min-width:0}
+.cn{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+
+/* FotoPrincipal y DiasDeLaSemana */
+.hero{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.foto{height:120px;position:relative;background:linear-gradient(135deg,#C9DEE6 0%,#E3E9E5 55%,#EFE7DA 100%)}
+.foto-chip{position:absolute;right:10px;bottom:10px;background:var(--superficie);color:var(--texto);border:1px solid var(--borde);font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px}
+.hero-txt{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.hero-t{font:700 20px/1.25 Nunito,sans-serif;letter-spacing:-.2px}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dia{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;background:var(--accion);color:var(--accion-texto)}
+.dia-no{background:var(--superficie);border:1px solid var(--borde-fuerte);color:var(--suave);font-weight:600}
+.miniaturas{display:flex;gap:8px}
+.mini{width:72px;height:56px;border-radius:8px;background:linear-gradient(135deg,#C9DEE6,#EFE7DA);border:1px solid var(--borde)}
+
+/* Monitoreo: mapa, FilaDelHorario y LineaDeAhora */
+.mapa{border:1px solid var(--borde);border-radius:12px;overflow:hidden;background:#E4EAE6;position:relative;flex:none}
+.horario{background:var(--superficie);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.hor-fecha{padding:10px 14px;background:var(--fondo);font-size:14px;font-weight:700;color:var(--texto);border-bottom:1px solid var(--borde)}
+.hor{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:12px 14px;min-height:64px}
+.hor + .hor{border-top:1px solid var(--borde)}
+.hor-h{font:700 18px/1.2 Nunito,sans-serif;font-variant-numeric:tabular-nums}
+.hor-h span{display:block;font:400 14px/1.4 'Source Sans 3',sans-serif;color:var(--suave)}
+.hor-d{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hor-espera{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px}
+.hor-cab{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.folio{font:700 18px/1.25 Nunito,sans-serif;letter-spacing:.3px;white-space:nowrap}
+.ahora{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--fondo);font-size:14px;font-weight:700;color:var(--accion)}
+.ahora::after{content:"";flex:1;height:2px;background:var(--accion);border-radius:1px}
+
+/* Carga y error */
+.esq{background:var(--hundida);border-radius:6px;display:block}
+.giro{width:18px;height:18px;border-radius:999px;border:3px solid var(--borde);border-top-color:var(--accion);flex:none;display:inline-block}
+.viejo{font-size:14px;color:var(--atencion);font-weight:600;line-height:1.35}
+
+.nota-ej{font-size:14px;color:var(--suave)}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<main class="tel">
+<header class="enc"><a class="reg" href="P7-01-tablero.html" aria-label="Regresar">‹</a><h1 class="enc-t">Monitoreo de pedidos</h1><span class="lado"></span></header><div class="cont cont-enc"><div class="resumen"><div><div class="gran-fila"><span class="gran num" style="font-size:36px">9</span><span class="gran-et">pedidos activos</span></div><p class="menor suave" style="margin-top:2px">Todas las plazas · se pone al día cada 30 s</p></div><div class="linea"></div><p class="dato-et" style="margin-bottom:-6px">Por estado</p><div class="bh-lista" role="img" aria-label="Pedidos activos por estado. Confirmado: 2; Aceptado: 1; Recolectado: 1; En proceso: 2; Listo: 1; En proceso de entrega: 1; Rechazado: 1"><div class="bh"><span class="bh-et">Confirmado</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bh-n">2</span></div><div class="bh"><span class="bh-et">Aceptado</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bh-n">1</span></div><div class="bh"><span class="bh-et">Recolectado</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bh-n">1</span></div><div class="bh"><span class="bh-et">En proceso</span><span class="bh-pista"><span class="bh-b" style="width:100%"></span></span><span class="bh-n">2</span></div><div class="bh"><span class="bh-et">Listo</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bh-n">1</span></div><div class="bh"><span class="bh-et">En proceso de entrega</span><span class="bh-pista"><span class="bh-b" style="width:50%"></span></span><span class="bh-n">1</span></div><div class="bh-sep"></div><div class="bh"><span class="bh-et">Rechazado</span><span class="bh-pista"><span class="bh-b bh-b-aparte" style="width:50%"></span></span><span class="bh-n">1</span></div></div><p class="dato-et" style="margin:2px 0 -10px">Por plaza</p><div class="tabla"><div class="tr"><span class="c1">Plaza de prueba Durango</span><span class="cn semi">5</span></div><div class="tr"><span class="c1">Plaza de prueba Torreón</span><span class="cn semi">4</span></div></div></div><div class="mapa" style="height:190px"><svg width="356" height="188" viewBox="0 0 356 188" role="img" aria-label="Mapa con los pedidos activos: R en la recolección y E en la entrega"><rect width="356" height="188" fill="#E4EAE6"/><g transform="rotate(-9 178.0 94.0)"><rect x="-55" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-55" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="-7" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="41" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="89" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="137" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="185" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="233" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="281" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="329" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="-55" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="-15" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="25" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="65" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="105" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="145" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="185" width="38" height="30" rx="4" fill="#D6DFD9"/><rect x="377" y="225" width="38" height="30" rx="4" fill="#D6DFD9"/></g><path d="M-10 140 C 80 100, 150 110, 210 140 S 320 150, 370 84" fill="none" stroke="#FFFFFF" stroke-width="16"/><path d="M120 -10 L 150 200" fill="none" stroke="#FFFFFF" stroke-width="10"/><circle cx="40" cy="54" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="40" y="59" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="88" cy="98" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="88" y="103" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="60" cy="152" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="60" y="157" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="176" cy="34" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="176" y="39" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="262" cy="30" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="262" y="35" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="324" cy="62" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="324" y="67" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="330" cy="116" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="330" y="121" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="304" cy="160" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="304" y="165" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="206" cy="150" r="14" fill="#297899" stroke="#FFFFFF" stroke-width="2.5"/><text x="206" y="155" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF">R</text><circle cx="140" cy="168" r="14" fill="#E8C547" stroke="#FFFFFF" stroke-width="2.5"/><text x="140" y="173" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#171C21">E</text><circle cx="252" cy="172" r="14" fill="#E8C547" stroke="#FFFFFF" stroke-width="2.5"/><text x="252" y="177" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="14" fill="#171C21">E</text></svg></div><p class="menor suave" style="margin-top:-8px">R: recolección · E: entrega en otra dirección</p><h2 class="tsec">Recolecciones</h2><div class="horario"><div class="hor-fecha">mié. 25/11/2026</div><div class="hor"><span class="hor-h">09:00<span>a 10:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">7K2M9QXA</span><span class="ins ins-cuad" style="color:var(--p-en-proceso)"><span class="punto"></span>En proceso</span></div><span class="fila-l">Plaza de prueba Durango</span></div></div><div class="hor"><span class="hor-h">10:00<span>a 11:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">F2H6J9QD</span><span class="ins ins-cuad" style="color:var(--p-listo)"><span class="punto"></span>En proceso de entrega</span></div><span class="fila-l">Plaza de prueba Durango</span></div></div><div class="hor"><span class="hor-h">12:00<span>a 13:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">K4P8T2NB</span><span class="ins ins-cuad" style="color:var(--p-listo)"><span class="punto"></span>Listo</span></div><span class="fila-l">Plaza de prueba Torreón</span></div></div><div class="hor"><span class="hor-h">16:00<span>a 17:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">M8C3V5RA</span><span class="ins ins-cuad" style="color:var(--p-en-proceso)"><span class="punto"></span>En proceso</span></div><span class="fila-l">Plaza de prueba Torreón</span></div></div><div class="hor-fecha">jue. 26/11/2026 · hoy</div><div class="hor"><span class="hor-h">09:00<span>a 10:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">W9C4D7PK</span><span class="ins ins-cuad" style="color:var(--p-recolectado)"><span class="punto"></span>Recolectado</span></div><span class="fila-l">Plaza de prueba Torreón</span></div></div><div class="ahora" role="note">Ahora · 10:42</div><div class="hor"><span class="hor-h">11:00<span>a 12:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">R6T3N8VB</span><span class="ins ins-cuad" style="color:var(--atencion)"><span class="punto"></span>Confirmado</span></div><span class="fila-l">Plaza de prueba Durango</span></div></div><div class="hor"><span class="hor-h">12:00<span>a 13:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">B3V7N1QS</span><span class="ins ins-cuad" style="color:var(--accion)"><span class="punto"></span>Rechazado</span></div><span class="fila-l">Plaza de prueba Durango</span><div class="hor-espera"><span class="renglon-et">Qué pasa con él:</span><span class="marca">Por confirmar · DD-103, DD-016</span></div></div></div><div class="hor"><span class="hor-h">13:00<span>a 14:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">H5M2X8WC</span><span class="ins ins-cuad" style="color:var(--p-confirmado)"><span class="punto"></span>Aceptado</span></div><span class="fila-l">Plaza de prueba Torreón</span></div></div><div class="hor"><span class="hor-h">16:00<span>a 17:00</span></span><div class="hor-d"><div class="hor-cab"><span class="folio">T7Q4K9ZE</span><span class="ins ins-cuad" style="color:var(--atencion)"><span class="punto"></span>Confirmado</span></div><span class="fila-l">Plaza de prueba Durango</span></div></div></div><p class="nota-ej">Ejemplo para ilustrar · datos de prueba</p></div>
+</main>
+<script>
+(function(){
+var q=location.search;
+if(q.indexOf('completo')>=0){document.documentElement.classList.add('completo');}
+function revisar(){
+ var r=[];var c=document.querySelector('.cont');
+ document.querySelectorAll('.tel *').forEach(function(el){
+  if(el.closest('svg')||el.closest('.mapa'))return;
+  var b=el.getBoundingClientRect();
+  if(b.width>0&&(b.right>390.5||b.left<-0.5))r.push('FUERA '+el.className+': '+(el.textContent||'').trim().slice(0,30));
+  var cs=getComputedStyle(el);
+  if(el.clientWidth>0&&el.scrollWidth>el.clientWidth+1&&cs.overflow!=='hidden'&&cs.overflowX!=='hidden'&&!el.classList.contains('cont'))r.push('ANCHO '+el.className+': '+(el.textContent||'').trim().slice(0,30));
+  if(el.childNodes.length&&Array.prototype.some.call(el.childNodes,function(n){return n.nodeType===3&&n.textContent.trim();})&&[12,14,16,18,20,24,30,36].indexOf(Math.round(parseFloat(cs.fontSize)))<0)r.push('LETRA '+cs.fontSize+' '+(el.textContent||'').trim().slice(0,20));
+ });
+ var tokens={};var raiz=getComputedStyle(document.documentElement);
+ ['--fondo','--superficie','--hundida','--texto','--suave','--deshab','--borde','--borde-fuerte','--accion','--accion-texto','--exito','--atencion','--error','--info','--p-confirmado','--p-recolectado','--p-en-proceso','--p-listo','--p-entregado'].forEach(function(v){
+  var h=raiz.getPropertyValue(v).trim();var n=parseInt(h.slice(1),16);tokens['rgb('+(n>>16&255)+', '+(n>>8&255)+', '+(n&255)+')']=1;});
+ document.querySelectorAll('.tel, .tel *').forEach(function(el){
+  if(el.closest('svg')||el.closest('.mapa'))return;
+  var cs=getComputedStyle(el);var usados=[cs.color];
+  if(cs.backgroundColor!=='rgba(0, 0, 0, 0)')usados.push(cs.backgroundColor);
+  ['Top','Right','Bottom','Left'].forEach(function(l){if(parseFloat(cs['border'+l+'Width'])>0)usados.push(cs['border'+l+'Color']);});
+  usados.forEach(function(c){if(!tokens[c])r.push('COLOR '+c+' '+el.className);});
+ });
+ document.querySelectorAll('a,button').forEach(function(el){
+  var b=el.getBoundingClientRect();if(b.height>0&&b.height<44)r.push('CHICO '+(el.textContent||'').trim().slice(0,20)+' '+Math.round(b.height));
+  if(el.tagName==='A'&&!el.getAttribute('href'))r.push('SIN DESTINO '+(el.textContent||'').trim().slice(0,20));
+ });
+ var alto=document.documentElement.scrollHeight;
+ if(c&&!document.documentElement.classList.contains('completo')){alto=c.scrollHeight+(c.getBoundingClientRect().top);var acc=document.querySelector('.acc');if(acc)alto+=acc.getBoundingClientRect().height;}
+ document.body.setAttribute('data-revision',JSON.stringify({alto:alto,problemas:r}));
+}
+if(q.indexOf('revisar')>=0){
+ var luego=function(){setTimeout(revisar,80);};
+ if(document.fonts&&document.fonts.ready){document.fonts.ready.then(luego);}else{window.addEventListener('load',luego);}
+}
+})();
+</script>
+</body>
+</html>

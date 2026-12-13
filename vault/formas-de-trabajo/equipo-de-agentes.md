@@ -1,7 +1,7 @@
 ---
 estado: vigente
 grado: D
-fuente: prompt-maestro-01-fundacion-v5.md, Fase 8 (B); .claude/agents/ y .claude/skills/ (B); documentación de Claude Code sobre subagentes, skills, memoria y worktrees, consultada el 2026-11-18 (E); acta-2026-11-18-fase-8-instrumental.md C-161 a C-163 (C); acta-2026-11-18-entorno-y-mocks.md C-169 (C); skills externas revisadas el 2026-11-18 (E)
+fuente: prompt-maestro-01-fundacion-v5.md, Fase 8 (B); .claude/agents/ y .claude/skills/ (B); documentación de Claude Code sobre subagentes, skills, memoria y worktrees, consultada el 2026-11-18 (E); acta-2026-11-18-fase-8-instrumental.md C-161 a C-163 (C); acta-2026-11-18-entorno-y-mocks.md C-169 (C); skills externas revisadas el 2026-11-18 (E); acta-2026-12-09-landing-y-arreglos.md C-267 y C-272 (C); ub-mode y sus herramientas revisadas el 2026-12-09 (E)
 fecha: 2026-11-18
 dueño: Arthur Naranjo
 ---
@@ -52,7 +52,8 @@ regla 7).
 ## Skills externas
 
 Los agentes del proyecto deciden; las skills externas les dan conocimiento del stack. Arthur pidió buscarlas
-(C-162) y eligió tres (C-163).
+(C-162) y eligió tres (C-163). El 2026-12-09 agregó una cuarta, `ub-mode`, que no es del stack sino de método
+(C-267), y pidió que no se versione (C-272).
 
 **Cuándo se instalan:** en el sprint 1, en `servidor/` o en `movil/`, cada una en una rama aparte y leída antes de
 usarse. Los pasos están en [[entorno-local]].
@@ -62,6 +63,7 @@ usarse. Los pasos están en [[entorno-local]].
 | **Laravel Boost**, con la skill `filament-development` de Filament 5 | Laravel y Filament; MIT | `implementador-servidor` y `revisor` | Sin registro de reglas (`BOOST_RULES_ENABLED=false`), porque compite con el vault. Tinker apagado. **El TDD del proyecto va por encima de su guía de tests,** que admite escribirlos después del código |
 | **Plugin `expo`**: 24 skills de Expo Router, UI nativa, dev client, upgrades y EAS | Expo; MIT | `implementador-movil` | Se leen antes sus scripts de Node y los comandos de `eas-cli` que preautoriza. Su MCP pide cuenta de Expo, y la búsqueda en la documentación es de pago |
 | **`react-native-testing`** de Callstack, que mantiene React Native Testing Library, y el **MCP de Maestro**, que viene en su CLI | Callstack, MIT; Maestro, en su CLI | `implementador-movil` y `verificador-de-aceptacion` | De Callstack solo esa skill. `SIN VERIFICAR`: si sus symlinks funcionan en Windows |
+| **`ub-mode`**: principios para escribir o cambiar código (primero que funcione, luego que quede bien, y la práctica) | Robert C. Martin; MIT | Quien escriba código, con `/ub-mode` | **No se versiona** (C-272): cada quien copia `SKILL.md`, `README.md` y `LICENSE` del commit 3da62bf a `.claude/skills/ub-mode/`, que está en `.gitignore`. Le agrega al final una sección "En Lavandi" con cuatro reglas que mandan sobre el original: push solo a una rama y cuando Arthur lo pide, nunca a `main`; crapper, dryer y mutator leen TypeScript pero no PHP, y si no están instalados el paso se salta y se dice; el log es el reporte de traspaso de abajo; limpiar worktrees no borra nada sin enseñárselo antes a Arthur |
 
 **Revisadas y descartadas** (E, 2026-11-18):
 
@@ -78,7 +80,9 @@ usarse. Los pasos están en [[entorno-local]].
 Fuentes: https://laravel.com/docs/13.x/boost · https://github.com/laravel/boost ·
 https://github.com/filamentphp/filament (skill `filament-development`) · https://github.com/expo/skills ·
 https://github.com/callstackincubator/agent-skills · https://docs.maestro.dev/get-started/maestro-mcp ·
-https://github.com/anthropics/claude-plugins-official · https://github.com/obra/superpowers
+https://github.com/anthropics/claude-plugins-official · https://github.com/obra/superpowers ·
+https://github.com/unclebob/ub-mode, con https://github.com/unclebob/crapper, https://github.com/unclebob/dryer y
+https://github.com/unclebob/mutator (consultadas el 2026-12-09)
 
 ## Protocolo de traspaso
 
