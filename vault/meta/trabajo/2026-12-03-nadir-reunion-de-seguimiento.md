@@ -24,6 +24,8 @@ Una presentación por cada pieza del kit (C-265): `herramientas/kit-de-prospecci
 `cliente/kit-de-prospeccion/diapositivas/`; acta [[acta-2026-12-04-presentaciones-por-pieza]]. Una presentación por tipo de lavandería (C-268):
 `herramientas/kit-de-prospeccion/presentaciones_por_tipo.py` y `cliente/kit-de-prospeccion/por-tipo/`.
 
+El 2026-12-16: [[acta-2026-12-16-notas-de-conversacion]] y DD-149 a DD-151.
+
 **Pull request.** https://github.com/nhadadn/Lavandi/pull/8 (abierto el 2026-12-03; sin revisor asignado porque
 Arthur no es colaborador del repositorio de Nadir).
 
