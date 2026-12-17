@@ -17,6 +17,9 @@ Fase(s) de la sesión: relación con EL CLIENTE (fuera de las fases del cimiento
 - C-303 (Nadir Hadad Navarrete). Sobre quién habla y cuándo: "era alfredo y halbamos justo hoy." (literal). La
   conversación es del 2026-12-16, entre Nadir y Alfredo Navarrete.
 
+- C-304 (Nadir Hadad Navarrete). A si quedó acordado con Alfredo aprobar cada lavandería antes de que aparezca en la
+  app: "Aún no" (literal).
+
 ## Lo que dice la transcripción
 
 **Sin grado C renglón por renglón.** La conversación fue con Alfredo Navarrete (C-303), pero la transcripción no marca
