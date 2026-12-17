@@ -99,3 +99,57 @@ presenta como "lo que ya quedó claro", y el kit vuelve a él para revisión. Lo
 Esto reemplaza la regla 3: los datos pendientes ahora son la comisión, la tabla de precios, quién recoge y entrega,
 cuánto menor es la comisión de las fundadoras, el contacto y el aviso de privacidad. La propuesta del kit
 (`herramientas/propuesta-kit-socios/`) no se toca: es lo que se le mandó al cliente y queda como registro.
+
+## Ajuste del 2026-12-03: la presentación completa (pieza 12)
+
+Nadir pidió "una versión mucho más completa en base a nuestro avance con la app" (C-259), porque el cliente quiere
+diapositivas para prospectar y material. Es **cortesía adicional**: pasa el límite de C-119 y C-127, y no entra al
+contrato.
+
+Numeración: la decisión 7 del acta del 2026-10-26 llamó "pieza 12" a "Cómo hablarle a cada lavandería", que es la
+pieza 11 en la tabla de arriba. Desde el 2026-12-03, "pieza 12" es la presentación completa.
+
+| # | Pieza | Para quién | Formato |
+|---|---|---|---|
+| 12 | Presentación completa: 17 láminas (15 y 2 opcionales) con las pantallas de la app, y notas para quien presenta | Lavanderías, en persona; el cliente, como material | PDF, PowerPoint (una imagen por lámina y las notas del orador) y PDF de notas |
+
+| Qué | Cómo |
+|---|---|
+| Generador | `herramientas/kit-de-prospeccion/presentacion_completa.py`, aparte de `construir_kit.py` para no rehacer las otras piezas |
+| Pantallas | Diseño de `mocks/Lavandi - Propuesta 04` (lavandería y cliente), recortadas para dejar fuera las anotaciones internas. **No son capturas de la app compilada**: cada lámina lo dice. Cambiarlas por capturas reales queda abierto (pregunta 4 del acta del 2026-12-03) |
+| "La aplicación va avanzada y ya completó un pedido de prueba" (lámina 4) | Documentos de Arthur del 2026-12-03 en la rama `reporte-cliente/lavandi`: `vault/cliente/comunicaciones/2026-12-03-lo-que-nos-falta.md:15` ("hicimos un pedido de prueba de principio a fin") y `2026-12-03-reporte-de-avance-y-pendientes.md:35`. **NO VERIFICABLE** en `main` hasta que se una ese PR; no es evidencia grado B. El pago fue de prueba: la integración de la pasarela sigue abierta (DD-079). Por eso la lámina no dice "ya está hecha" |
+| Lo que la lámina 8 no dice | Que una hora "se llena" y queda sin cupo: el contrato no lo pide y DD-099 sigue abierta. La lámina dice solo lo de O-14 |
+| Lo que la lámina 6 no dice | El peso: el Módulo B (O-14) no lo menciona y el ajuste al pesar no está confirmado (DD-125) |
+| Lo que hace la lavandería en la app | Lo que obliga el contrato para el Módulo B (O-14): registro, aceptar o rechazar con motivo, estados, historial, estadísticas y ventanas de disponibilidad |
+| Pendiente nuevo | `pago_socio`: cada cuánto se le paga a la lavandería. En el formulario del 5 de noviembre el cliente anotó "cada semana", sin confirmar por escrito |
+| PowerPoint | Una imagen por lámina, para que se vea igual en cualquier computadora: Nunito y Source Sans 3 no suelen estar instaladas. Se edita en el generador, no en PowerPoint |
+
+Las reglas 1 a 7 siguen: nada de volumen prometido, lo pendiente en amarillo y sin salir a una lavandería mientras
+falte, solo la marca Lavandi.
+
+## Ajuste del 2026-12-04: una presentación por pieza
+
+EL CLIENTE quiere mostrar cada pieza del kit en diapositivas (C-264); Nadir eligió una presentación por pieza (C-265).
+Es **cortesía adicional**, fuera del contrato y del límite de C-119 y C-127.
+
+| Qué | Cómo |
+|---|---|
+| Piezas con presentación | 00 Guía del kit, 01 Hoja de presentación, 02 Guion de llamada, 03 Mensajes de WhatsApp, 05 Carta de interés, 06 Hoja de visita, 07 Formato de registro, 08 Entrevista a personas, 09 Conversación con personas que lavan en casa, 11 Cómo hablarle a cada lavandería |
+| Sin presentación | 04 y 12, que ya son presentaciones; 10, el Excel de resultados |
+| Generador | `herramientas/kit-de-prospeccion/presentaciones_por_pieza.py`. Usa el diseño y el armado de `presentacion_completa.py` |
+| Salida | `cliente/kit-de-prospeccion/diapositivas/`, un PDF y un PowerPoint por pieza (una imagen por lámina) |
+| Texto | El mismo de `piezas.py`, pasado a láminas. **Si cambia el texto de una pieza, se cambia en los dos archivos.** Las únicas frases nuevas son las que nombran la pieza 12 junto a la 4 |
+| Reglas | Las de siempre: lo pendiente en amarillo, sin volumen prometido, Nazmelia solo firma la guía (pieza 00) |
+
+## Ajuste del 2026-12-04, pieza 13: una presentación por tipo de lavandería
+
+EL CLIENTE quiere material para cada público (C-267); Nadir eligió una presentación por tipo (C-268). Cortesía
+adicional, fuera del contrato y del límite de C-119 y C-127.
+
+| Qué | Cómo |
+|---|---|
+| Tipos | Los cinco de C-126: de barrio, establecida, nueva, cadena, tintorería o planchaduría |
+| Generador | `herramientas/kit-de-prospeccion/presentaciones_por_tipo.py`. Salida: `cliente/kit-de-prospeccion/por-tipo/13-presentacion-<tipo>.pdf` y `.pptx` |
+| Qué lleva | Láminas de la presentación completa (pieza 12), elegidas por tipo, más una portada y una lámina "lo que le importa" por tipo. Las notas del orador suman quién decide, qué no decirle y por dónde entrar |
+| De dónde sale lo propio de cada tipo | `GUIA_TIPOS` de `piezas.py` (pieza 11) y lo que la app hace para la lavandería por contrato (O-14). Lo que la pieza 11 dice que le importa y que no se puede prometer, se deja fuera: llenar las máquinas (nueva), que nadie le compita (cadena), qué pasa si se daña una prenda (tintorería: se dice que quedará por escrito) |
+| Si cambia la pieza 12 o la 11 | Se vuelve a correr este generador: toma sus láminas y sus textos |

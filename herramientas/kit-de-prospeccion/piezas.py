@@ -68,7 +68,7 @@ def guion_llamada():
         ('Yo ya entrego a domicilio.', 'Entonces su lavandería ya trabaja como lo pide Lavandi: con hora y a domicilio. Eso juega a su favor.'),
         ('¿Cuándo empiezo a recibir pedidos?', 'Cuando abra en su ciudad; le avisamos con tiempo. Las fundadoras reciben el distintivo de lavandería fundadora y una comisión menor: %s.' % pendiente('ventaja_fundadoras')),
         ('¿Quién pone el precio?', '%s La tabla: %s.' % (pendiente('precio'), pendiente('tabulador'))),
-        ('¿Quién recoge y entrega la ropa?', '%s. ¿Usted tiene gente que pueda hacerlo? Anote la respuesta.' % pendiente('reparto')),
+        ('¿Quién recoge y entrega la ropa?', '%s. ¿Usted tiene gente que pueda hacerlo? Anote la respuesta.' % pendiente('reparto').rstrip('.')),
         ('¿Van a repartir con Rappi o DiDi?', 'No. Lavandi tiene su propia aplicación para quien recoge y entrega la ropa.'),
         ('¿Tengo que firmar o pagar algo para entrar?', 'Solo una carta de interés, que no lo obliga a nada. Lo que cuesta estar en Lavandi es la comisión: %s.' % pendiente('comision')),
         ('¿Y si se pierde o se daña una prenda?', 'Es una pregunta justa. La vamos a responder por escrito antes de abrir y prefiero no contestársela a medias.'),
