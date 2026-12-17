@@ -1,0 +1,522 @@
+<title>Decisiones Lavandi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+/* Tablero operativo: cabecera fija con pestañas; columnas que se reagrupan; panel lateral para editar. Paleta y tipos del design system de Lavandi (vault/design-system/tokens.json). */
+:root {
+  --hueso: #F7F4EF; --tinta: #171C21; --agua: #2E86AB; --agua-texto: #297899; --limon: #E8C547; --claro: #A8D5E2;
+  --bg: var(--hueso); --sup: #FFFFFF; --sup-2: #EFEBE4; --borde: #DDD7CD; --fg: var(--tinta); --fg-2: #4D5660; --fg-3: #6B747D;
+  --enlace: var(--agua-texto); --foco: #297899;
+  --critica: #B3261E; --critica-bg: #FBE9E7; --alta: #9A5410; --alta-bg: #FCEFD9; --media: #297899; --media-bg: #E3F1F6; --baja: #5F6770; --baja-bg: #ECEDEE;
+  --ok: #2F7A3E; --ok-bg: #E4F2E6;
+  --sombra: 0 1px 2px rgba(23,28,33,.06), 0 4px 16px rgba(23,28,33,.06);
+  --f-titulo: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161B; --sup: #1A2128; --sup-2: #222A32; --borde: #2E3841; --fg: #E9EEF2; --fg-2: #B5C0C9; --fg-3: #8C98A3;
+  --enlace: #7CC0DC; --foco: #7CC0DC;
+  --critica: #F2958E; --critica-bg: #3A1D1B; --alta: #F0B27A; --alta-bg: #3A2A17; --media: #7CC0DC; --media-bg: #16303B; --baja: #A8B1BA; --baja-bg: #262D34;
+  --ok: #8FD19B; --ok-bg: #18301D; --sombra: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11161B; --sup: #1A2128; --sup-2: #222A32; --borde: #2E3841; --fg: #E9EEF2; --fg-2: #B5C0C9; --fg-3: #8C98A3;
+  --enlace: #7CC0DC; --foco: #7CC0DC;
+  --critica: #F2958E; --critica-bg: #3A1D1B; --alta: #F0B27A; --alta-bg: #3A2A17; --media: #7CC0DC; --media-bg: #16303B; --baja: #A8B1BA; --baja-bg: #262D34;
+  --ok: #8FD19B; --ok-bg: #18301D; --sombra: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.25); color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-texto); font-size: 15px; line-height: 1.45 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--sup) }
+.envoltura { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1500px; margin: 0 auto }
+h1, h2, h3 { font-family: var(--f-titulo); text-wrap: balance; margin: 0 }
+button, select, input, textarea { font: inherit; color: inherit }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px }
+.num { font-variant-numeric: tabular-nums }
+
+.cabecera { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--sup); border-bottom: 1px solid var(--borde) }
+.cabecera .envoltura { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-block: 12px }
+.marca { display: flex; align-items: center; gap: 12px; min-width: 0 }
+.gota { width: 30px; height: 30px; border-radius: 50% 50% 50% 4px; background: var(--agua); transform: rotate(-45deg); flex: none; position: relative }
+.gota::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--limon) }
+.marca h1 { font-size: 1.25rem; font-weight: 800 }
+.marca p { margin: 0; color: var(--fg-3); font-size: .85rem }
+.pestanas { display: flex; gap: 4px; margin-left: auto; background: var(--sup-2); padding: 4px; border-radius: 999px }
+.pestanas a { text-decoration: none; color: var(--fg-2); padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: .92rem }
+.pestanas a[aria-current="page"] { background: var(--sup); color: var(--fg); box-shadow: var(--sombra) }
+
+main { padding-block: 20px 48px }
+.aviso { display: flex; gap: 10px; align-items: flex-start; background: var(--sup); border: 1px solid var(--borde); border-left: 4px solid var(--limon); border-radius: var(--r); padding: 10px 14px; color: var(--fg-2); font-size: .92rem; margin-bottom: 18px }
+.aviso b { color: var(--fg) }
+
+.resumen { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px }
+.cifra { background: var(--sup); border: 1px solid var(--borde); border-radius: var(--r); padding: 12px 14px; text-align: left; cursor: pointer; display: grid; gap: 2px }
+.cifra:hover { border-color: var(--agua) }
+.cifra[aria-pressed="true"] { border-color: var(--agua); box-shadow: inset 0 0 0 1px var(--agua) }
+.cifra .n { font-family: var(--f-titulo); font-weight: 800; font-size: 1.8rem; line-height: 1.1 }
+.cifra .e { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); font-weight: 600 }
+.cifra .s { font-size: .82rem; color: var(--fg-2) }
+.cifra.critica .n { color: var(--critica) }
+
+.barra { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 16px }
+.barra label { font-size: .82rem; color: var(--fg-3); display: flex; gap: 6px; align-items: center }
+.barra select, .barra input[type="search"] { background: var(--sup); border: 1px solid var(--borde); border-radius: 8px; padding: 6px 10px; min-height: 36px }
+.barra input[type="search"] { min-width: 0; width: 220px; max-width: 100% }
+.segmento { display: inline-flex; background: var(--sup-2); border-radius: 8px; padding: 3px }
+.segmento button { border: 0; background: none; padding: 5px 10px; border-radius: 6px; cursor: pointer; color: var(--fg-2); font-size: .88rem; font-weight: 600 }
+.segmento button[aria-pressed="true"] { background: var(--sup); color: var(--fg); box-shadow: var(--sombra) }
+.boton { border: 1px solid var(--borde); background: var(--sup); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-weight: 600; min-height: 36px }
+.boton.primario { background: var(--agua-texto); border-color: var(--agua-texto); color: #fff }
+:root[data-theme="dark"] .boton.primario { color: #0B1218 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .boton.primario { color: #0B1218; background: #7CC0DC; border-color: #7CC0DC } }
+:root[data-theme="dark"] .boton.primario { background: #7CC0DC; border-color: #7CC0DC }
+.empuje { margin-left: auto }
+
+.tablero { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; align-items: start }
+.columna { background: var(--sup-2); border-radius: 12px; padding: 10px; min-width: 0 }
+.columna > header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 4px 6px 10px }
+.columna h2 { font-size: 1rem; font-weight: 800 }
+.columna .cuenta { color: var(--fg-3); font-size: .85rem }
+.columna .sub { color: var(--fg-3); font-size: .8rem; padding: 0 6px 8px; margin-top: -6px }
+.tarjetas { display: grid; gap: 8px }
+.tarjeta { background: var(--sup); border: 1px solid var(--borde); border-radius: var(--r); padding: 10px 12px 10px 14px; cursor: pointer; text-align: left; width: 100%; position: relative; display: grid; gap: 6px }
+.tarjeta::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--p, var(--baja)) }
+.tarjeta:hover { border-color: var(--agua) }
+.tarjeta .fila { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .78rem; color: var(--fg-3) }
+.tarjeta .id { font-family: var(--f-titulo); font-weight: 700; color: var(--fg-2); letter-spacing: .02em }
+.tarjeta h3 { font-family: var(--f-texto); font-size: .97rem; font-weight: 600; line-height: 1.3 }
+.tarjeta .respuesta { font-size: .85rem; color: var(--fg-2); border-left: 2px solid var(--claro); padding-left: 8px; overflow-wrap: anywhere }
+.p-critica { --p: var(--critica) } .p-alta { --p: var(--alta) } .p-media { --p: var(--media) } .p-baja { --p: var(--baja) }
+.pastilla { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 1px 8px; font-size: .74rem; font-weight: 600; white-space: nowrap }
+.pr-critica { background: var(--critica-bg); color: var(--critica) } .pr-alta { background: var(--alta-bg); color: var(--alta) }
+.pr-media { background: var(--media-bg); color: var(--media) } .pr-baja { background: var(--baja-bg); color: var(--baja) }
+.es-abierta { background: var(--sup-2); color: var(--fg-2) } .es-conversacion { background: var(--limon); color: #171C21 }
+.es-decidida { background: var(--ok-bg); color: var(--ok) } .es-descartada { background: var(--baja-bg); color: var(--baja); text-decoration: line-through }
+.chip { border: 1px solid var(--borde); border-radius: 6px; padding: 0 6px; font-size: .72rem; color: var(--fg-2) }
+.vacio { color: var(--fg-3); font-size: .88rem; padding: 10px 6px }
+.estado-carga { background: var(--sup); border: 1px dashed var(--borde); border-radius: var(--r); padding: 28px; text-align: center; color: var(--fg-2) }
+.estado-carga h2 { font-size: 1.1rem; margin-bottom: 6px; color: var(--fg) }
+
+.velo { position: fixed; inset: 0; background: rgba(10,14,18,.35); z-index: 20 }
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--sup); z-index: 21; box-shadow: -8px 0 32px rgba(0,0,0,.18); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px) }
+.panel > header { display: flex; gap: 10px; align-items: flex-start; padding: 16px 18px; border-bottom: 1px solid var(--borde) }
+.panel > header h2 { font-size: 1.15rem; font-weight: 800; flex: 1; min-width: 0 }
+.cerrar { border: 0; background: var(--sup-2); border-radius: 8px; width: 36px; height: 36px; cursor: pointer; font-size: 1.1rem; flex: none }
+.cuerpo { overflow-y: auto; padding: 16px 18px 24px; display: grid; gap: 14px; align-content: start }
+.dato { display: grid; gap: 3px }
+.dato .e { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); font-weight: 600 }
+.dato p { margin: 0; color: var(--fg-2); overflow-wrap: anywhere }
+.campo { display: grid; gap: 5px }
+.campo label { font-weight: 600; font-size: .9rem }
+.campo select, .campo textarea, .campo input { background: var(--bg); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; width: 100% }
+.campo textarea { min-height: 84px; resize: vertical }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+.pie-panel { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
+.mensaje { font-size: .86rem; color: var(--fg-3) }
+.mensaje.error { color: var(--critica) }
+
+.tabla-envoltura { overflow-x: auto; background: var(--sup); border: 1px solid var(--borde); border-radius: var(--r) }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: .9rem }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--borde); vertical-align: top }
+th { font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; color: var(--fg-3); font-weight: 600; background: var(--sup-2) }
+tr:last-child td { border-bottom: 0 }
+td .ids { display: flex; flex-wrap: wrap; gap: 4px }
+td .ids button { border: 1px solid var(--borde); background: var(--bg); border-radius: 6px; padding: 0 6px; font-size: .74rem; cursor: pointer; color: var(--enlace) }
+.st-bloq { background: var(--critica-bg); color: var(--critica) } .st-parcial { background: var(--alta-bg); color: var(--alta) }
+.st-codigo { background: var(--media-bg); color: var(--media) } .st-listo { background: var(--ok-bg); color: var(--ok) } .st-sin { background: var(--baja-bg); color: var(--baja) }
+.seccion { display: grid; gap: 12px; margin-bottom: 28px }
+.seccion > h2 { font-size: 1.15rem; font-weight: 800 }
+.seccion > p { margin: 0; color: var(--fg-2); max-width: 75ch }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 24px; background: var(--sup); border: 1px solid var(--borde); border-radius: var(--r); padding: 14px 16px }
+.spec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; font-size: .86rem }
+.spec .nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.spec .cuenta { color: var(--fg-3) }
+.spec .riel { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--sup-2); overflow: hidden }
+.spec .riel span { display: block; height: 100%; background: var(--agua) }
+.fuentes { font-size: .82rem; color: var(--fg-3) }
+@media (max-width: 560px) { .dos { grid-template-columns: 1fr } .pestanas { margin-left: 0 } .barra input[type="search"] { width: 100% } }
+@media (prefers-reduced-motion: no-preference) { .tarjeta, .cifra { transition: border-color .15s } }
+</style>
+
+<div class="cabecera"><div class="envoltura">
+  <div class="marca"><span class="gota" aria-hidden="true"></span>
+    <div><h1>Decisiones Lavandi</h1><p class="num">Corte 1 dic 2026 · semana 13 de 16 · entrega formal 27 dic</p></div></div>
+  <nav class="pestanas" aria-label="Secciones">
+    <a href="#decisiones" id="tab-decisiones">Por decidir</a>
+    <a href="#implementado" id="tab-implementado">Lo implementado</a>
+  </nav>
+</div></div>
+
+<main class="envoltura">
+<section id="vista-decisiones">
+  <div class="aviso"><span aria-hidden="true">●</span><span><b>Lo que se marca aquí no vale todavía.</b> Una respuesta cuenta cuando se asienta en un acta del vault (grado C). Cuando una pase a "Decidida", Claude la lleva al acta y a su nota DD en la siguiente sesión.</span></div>
+  <div class="resumen" id="resumen"></div>
+  <div class="barra">
+    <span class="segmento" role="group" aria-label="Agrupar por" id="agrupar">
+      <button type="button" data-g="quien" aria-pressed="true">Responsable</button>
+      <button type="button" data-g="prioridad" aria-pressed="false">Prioridad</button>
+      <button type="button" data-g="estado" aria-pressed="false">Estado</button>
+      <button type="button" data-g="tema" aria-pressed="false">Tema</button>
+    </span>
+    <label for="f-prioridad">Prioridad <select id="f-prioridad"><option value="">Todas</option><option value="critica">Crítica</option><option value="alta">Alta</option><option value="media">Media</option><option value="baja">Baja</option></select></label>
+    <label for="f-tema">Tema <select id="f-tema"><option value="">Todos</option></select></label>
+    <label for="f-tipo">Tipo <select id="f-tipo"><option value="">Todo</option><option value="decision">Decisiones</option><option value="accion">Acciones</option></select></label>
+    <input type="search" id="f-buscar" placeholder="Buscar: DD-012, Conekta, A43-2…" aria-label="Buscar">
+    <label for="f-cerradas"><input type="checkbox" id="f-cerradas"> Ver decididas y descartadas</label>
+    <button type="button" class="boton primario empuje" id="nueva">Agregar</button>
+  </div>
+  <div id="tablero"><div class="estado-carga"><h2>Cargando las decisiones…</h2><p>El tablero lee las 102 decisiones y acciones guardadas en esta página.</p></div></div>
+</section>
+
+<section id="vista-implementado" hidden>
+  <div class="resumen" id="resumen-impl"></div>
+  <div class="seccion">
+    <h2>Criterios de aceptación del contrato</h2>
+    <p>Los 19 criterios del ANEXO A.4 y las 4 medidas de seguridad del A.3. Ninguno está acreditado todavía. Los botones llevan a las decisiones que los frenan.</p>
+    <div class="tabla-envoltura"><table>
+      <thead><tr><th scope="col">ID</th><th scope="col">Criterio</th><th scope="col">Estado</th><th scope="col">Qué hay y qué falta</th><th scope="col">Lo frena</th></tr></thead>
+      <tbody id="criterios"></tbody>
+    </table></div>
+  </div>
+  <div class="seccion">
+    <h2>Avance por spec</h2>
+    <p>Tareas marcadas como hechas en cada <code>openspec/changes/*/tasks.md</code>, en la rama más reciente de Arthur. Una tarea hecha tiene código y prueba, pero no está acreditada ante EL CLIENTE.</p>
+    <div class="specs" id="specs"></div>
+  </div>
+  <p class="fuentes">Fuentes: rama <code>arthur/feat/h5-tablero-admin</code> en <code>bb1180f</code> (PR #7, que contiene #3, #4 y #6); CI del 29 nov (run 46318963363); auditoría de los segmentos 0 a 9 (24 y 25 nov); revisión del PR #7 (1 dic); <code>vault/meta/deuda-de-decision.md</code> y <code>vault/meta/deuda/</code>. Esta pestaña es una foto del 1 dic: no se actualiza sola.</p>
+</section>
+</main>
+
+<div class="velo" id="velo" hidden></div>
+<aside class="panel" id="panel" hidden aria-modal="true" role="dialog" aria-labelledby="panel-titulo">
+  <header><h2 id="panel-titulo"></h2><button type="button" class="cerrar" id="cerrar" aria-label="Cerrar">✕</button></header>
+  <div class="cuerpo" id="panel-cuerpo"></div>
+</aside>
+
+<script>
+(function () {
+  "use strict";
+  var QUIEN = { cliente: "EL CLIENTE", nadir: "Nadir", conjunta: "Conjuntas", arthur: "Arthur" };
+  var QUIEN_SUB = { cliente: "Las pide y las recoge Nadir", nadir: "Solo Nadir decide", conjunta: "Nadir con Arthur, o con EL CLIENTE", arthur: "Técnicas, con ADR" };
+  var PRIORIDAD = { critica: "Crítica", alta: "Alta", media: "Media", baja: "Baja" };
+  var ESTADO = { abierta: "Abierta", conversacion: "En conversación", decidida: "Decidida · falta acta", descartada: "Descartada" };
+  var TEMA = { cobro: "Cobro y pago", operacion: "Operación del pedido", reparto: "Reparto", territorio: "Territorio y lavanderías", avisos: "Avisos",
+    admin: "Administración e indicadores", tiendas: "Tiendas y trámites", landing: "Landing y medición", marca: "Marca y branding", legal: "Legal y datos",
+    gestion: "Contrato y gestión", metodo: "Método y repositorio" };
+  var ORDEN_P = { critica: 0, alta: 1, media: 2, baja: 3 };
+
+  var CRITERIOS = [
+    ["A41-1","Logotipo en los 4 formatos del A.1","parcial","Archivos en marca/visual/logotipo/. Falta el cotejo contra el A.1, el .ai del símbolo y la notificación de entrega.",["DD-059","DD-050"]],
+    ["A41-2","Manual de identidad de 15 páginas o más","listo","18 páginas, sin observaciones del cliente (C-103). Falta notificarlo formalmente.",["DD-050"]],
+    ["A41-3","12 plantillas de redes en Canva o Figma","sin","No existen.",["DD-085"]],
+    ["A41-4","Guía de tono de voz en PDF","listo","PDF de 3 páginas. Falta notificarlo formalmente.",["DD-050"]],
+    ["A42-1","Las 12 secciones de la landing en tres navegadores","codigo","Código y pruebas de navegador en verde. Contenido de prueba y formularios sin destino.",["DD-117","DD-119","DD-094"]],
+    ["A42-2","GA4 y Meta Pixel registran eventos","codigo","Eventos probados con un contenedor de prueba. Faltan las cuentas del cliente.",["DD-118"]],
+    ["A42-3","Sitio publicado con candado","bloq","Sin dominio comprado ni hosting.",["DD-070","AC-03"]],
+    ["A42-4","70 puntos o más en PageSpeed, en teléfono","bloq","Lighthouse corre en la CI como alerta; falta medirlo sobre la dirección publicada.",["DD-070"]],
+    ["A43-1","App compilada y lista para las dos tiendas","bloq","Nunca se ha corrido una compilación de EAS. Faltan cuentas, ficha y textos legales.",["DD-017","DD-084","DD-121","DD-080","DD-109","AC-09"]],
+    ["A43-2","Recorrido completo: elegir, agendar, pagar y seguir","bloq","Las pantallas existen, pero no hay precio, cobro real ni asignación del repartidor.",["DD-012","DD-013","DD-014","DD-016","DD-019","DD-079","DD-124","DD-125","DD-103"]],
+    ["A43-3","El cambio de estado se ve en 60 s o menos","parcial","La lavandería en Android tiene su prueba en verde. Faltan el repartidor e iPhone.",["DD-069","DD-140","DD-022"]],
+    ["A43-4","Conekta procesa pagos en producción","bloq","Pasarela simulada; el cobro real no se crea. Falta el alta del cliente en Conekta.",["DD-079","DD-056","DD-084","DD-012"]],
+    ["A43-5","Avisos en iPhone y Android en los cinco momentos","bloq","Hay cuatro momentos configurados; los socios no reciben avisos; iPhone bloqueado.",["DD-011","DD-054","DD-084"]],
+    ["A43-6","Los cuatro módulos accesibles y funcionales","codigo","Los cuatro con spec y código. La administración en la app vive en los PRs #6 y #7, sin fusionar.",["DD-053","DD-081"]],
+    ["A43-7","El panel muestra pedidos y usuarios activos reales","bloq","Usuarios activos sale como \"Por confirmar\". Sin lavanderías reales no hay datos reales.",["DD-111","DD-021"]],
+    ["A44-1","Indicadores del A.5 en tiempo real","parcial","Indicadores en el panel y en la app. Faltan usuarios activos, el semáforo y las barras de ingresos.",["DD-111","DD-114","DD-115","DD-013","DD-020"]],
+    ["A44-2","Reportes exportables en CSV o Excel","codigo","Descargas en el panel y en la app, con protección contra fórmulas (PR #6).",[]],
+    ["A45-1","Perfiles de marca configurados para el cliente","sin","Sin empezar.",["DD-085"]],
+    ["A45-2","Sesión de capacitación y materiales","sin","Sin empezar.",["DD-085"]],
+    ["SEG-1","Comunicaciones cifradas","bloq","Pruebas de solo https escritas; depende del hosting.",["DD-070"]],
+    ["SEG-2","Contraseñas que nadie puede leer","codigo","Con hash (auditoría, segmento 4).",[]],
+    ["SEG-3","Cada rol ve solo lo suyo","codigo","Sin fugas entre socios (segmento 4) y barrido de autorización de la administración (revisión del PR #7).",[]],
+    ["SEG-4","Ningún número de tarjeta guardado","codigo","Ninguna tabla guarda tarjetas (revisión del PR #7).",[]]
+  ];
+  var ST = { bloq: ["Bloqueado","st-bloq"], parcial: ["Parcial","st-parcial"], codigo: ["En código, sin acreditar","st-codigo"], listo: ["Listo, sin notificar","st-listo"], sin: ["Sin empezar","st-sin"] };
+  var SPECS = [["autorizacion-por-rol",11,0],["base-tecnica",3,0],["modelo-de-datos",5,0],["plazas-y-zonas",9,1],["landing",15,2],["exportacion",5,1],["bienvenida",4,1],["textos-legales",4,1],["pago",11,3],["administracion-en-la-app",75,22],["registro-e-inicio-de-sesion",16,5],["direcciones",15,5],["perfil-y-soporte",13,5],["indicadores",18,7],["lavanderias-cercanas",7,3],["resumen-y-confirmacion",9,4],["alta-de-lavanderias",15,7],["avisos",8,4],["medicion-de-la-landing",6,3],["historial-y-calificacion",7,4],["administracion",15,9],["perfil-de-lavanderia",5,3],["repartidor",19,12],["estados-del-pedido",10,7],["pedidos-de-la-lavanderia",9,7],["historial-de-la-lavanderia",4,4],["publicacion",7,8],["agenda-de-recoleccion",3,4]];
+
+  var estado = { items: [], cargado: false, db: null, user: null, puedeEscribir: null, abierto: null, grupo: "quien", filtroQuien: "" };
+  try { var g = localStorage.getItem("dl-grupo"); if (g && /^(quien|prioridad|estado|tema)$/.test(g)) estado.grupo = g; } catch (e) {}
+
+  function el(tag, attrs, hijos) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === "class") n.className = attrs[k]; else if (k === "text") n.textContent = attrs[k];
+      else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), attrs[k]); else if (attrs[k] != null) n.setAttribute(k, attrs[k]);
+    }
+    (hijos || []).forEach(function (h) { if (h != null) n.appendChild(typeof h === "string" ? document.createTextNode(h) : h); });
+    return n;
+  }
+  function $(id) { return document.getElementById(id); }
+  function cerradaEst(s) { return s === "decidida" || s === "descartada"; }
+
+  // ---------- Vistas por hash ----------
+  function vista() {
+    var h = location.hash.replace("#", "") || "decisiones";
+    if (h !== "implementado") h = "decisiones";
+    $("vista-decisiones").hidden = h !== "decisiones";
+    $("vista-implementado").hidden = h !== "implementado";
+    $("tab-decisiones").setAttribute("aria-current", h === "decisiones" ? "page" : "false");
+    $("tab-implementado").setAttribute("aria-current", h === "implementado" ? "page" : "false");
+  }
+  window.addEventListener("hashchange", vista);
+
+  // ---------- Filtros ----------
+  Object.keys(TEMA).forEach(function (k) { $("f-tema").appendChild(el("option", { value: k, text: TEMA[k] })); });
+  ["f-prioridad", "f-tema", "f-tipo", "f-cerradas"].forEach(function (id) { $(id).addEventListener("change", pintar); });
+  $("f-buscar").addEventListener("input", pintar);
+  Array.prototype.forEach.call(document.querySelectorAll("#agrupar button"), function (b) {
+    b.setAttribute("aria-pressed", b.dataset.g === estado.grupo ? "true" : "false");
+    b.addEventListener("click", function () {
+      estado.grupo = b.dataset.g;
+      try { localStorage.setItem("dl-grupo", estado.grupo); } catch (e) {}
+      Array.prototype.forEach.call(document.querySelectorAll("#agrupar button"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      pintar();
+    });
+  });
+
+  function filtrados() {
+    var p = $("f-prioridad").value, t = $("f-tema").value, ti = $("f-tipo").value, ver = $("f-cerradas").checked;
+    var q = $("f-buscar").value.trim().toLowerCase();
+    return estado.items.filter(function (x) {
+      if (!ver && cerradaEst(x.estado)) return false;
+      if (p && x.prioridad !== p) return false;
+      if (t && x.tema !== t) return false;
+      if (ti && x.tipo !== ti) return false;
+      if (estado.filtroQuien && x.quien !== estado.filtroQuien) return false;
+      if (q) {
+        var hay = [x.id, x.titulo, x.detalle, x.bloquea, x.contexto, x.respuesta, x.nota, (x.criterios || []).join(" ")].join(" ").toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    }).sort(function (a, b) {
+      return (ORDEN_P[a.prioridad] - ORDEN_P[b.prioridad]) || ((b.tareas || 0) - (a.tareas || 0)) || a.id.localeCompare(b.id);
+    });
+  }
+
+  // ---------- Resumen ----------
+  function pintarResumen() {
+    var vivos = estado.items.filter(function (x) { return !cerradaEst(x.estado); });
+    var cont = { cliente: 0, nadir: 0, conjunta: 0, arthur: 0 }, crit = 0, decididas = 0;
+    vivos.forEach(function (x) { cont[x.quien] = (cont[x.quien] || 0) + 1; if (x.prioridad === "critica") crit++; });
+    estado.items.forEach(function (x) { if (x.estado === "decidida") decididas++; });
+    var r = $("resumen"); r.textContent = "";
+    ["cliente", "nadir", "conjunta", "arthur"].forEach(function (k) {
+      var b = el("button", { type: "button", class: "cifra", "aria-pressed": estado.filtroQuien === k ? "true" : "false", onclick: function () {
+        estado.filtroQuien = estado.filtroQuien === k ? "" : k; pintar(); } }, [
+        el("span", { class: "e", text: QUIEN[k] }), el("span", { class: "n num", text: String(cont[k] || 0) }), el("span", { class: "s", text: QUIEN_SUB[k] })]);
+      r.appendChild(b);
+    });
+    r.appendChild(el("button", { type: "button", class: "cifra critica", "aria-pressed": $("f-prioridad").value === "critica" ? "true" : "false", onclick: function () {
+      $("f-prioridad").value = $("f-prioridad").value === "critica" ? "" : "critica"; pintar(); } }, [
+      el("span", { class: "e", text: "Críticas abiertas" }), el("span", { class: "n num", text: String(crit) }), el("span", { class: "s", text: "Frenan un criterio antes del 27 dic" })]));
+    r.appendChild(el("div", { class: "cifra", style: "cursor:default" }, [
+      el("span", { class: "e", text: "Decididas · falta acta" }), el("span", { class: "n num", text: String(decididas) }), el("span", { class: "s", text: "Listas para asentar en el vault" })]));
+  }
+
+  // ---------- Tablero ----------
+  function grupos(lista) {
+    var g = estado.grupo, claves, nombre, sub = {};
+    if (g === "quien") { claves = ["cliente", "nadir", "conjunta", "arthur"]; nombre = QUIEN; sub = QUIEN_SUB; }
+    else if (g === "prioridad") { claves = ["critica", "alta", "media", "baja"]; nombre = PRIORIDAD; }
+    else if (g === "estado") { claves = ["abierta", "conversacion", "decidida", "descartada"]; nombre = ESTADO; }
+    else { claves = Object.keys(TEMA); nombre = TEMA; }
+    return claves.map(function (k) { return { clave: k, nombre: nombre[k], sub: sub[k], items: lista.filter(function (x) { return x[g] === k; }) }; })
+      .filter(function (c) { return g === "quien" || g === "prioridad" || g === "estado" || c.items.length; });
+  }
+  function tarjeta(x) {
+    var fila1 = el("div", { class: "fila" }, [
+      el("span", { class: "id", text: x.id }),
+      el("span", { class: "pastilla pr-" + x.prioridad, text: PRIORIDAD[x.prioridad] }),
+      x.estado !== "abierta" ? el("span", { class: "pastilla es-" + x.estado, text: ESTADO[x.estado] }) : null,
+      estado.grupo !== "quien" ? el("span", { text: QUIEN[x.quien] }) : null
+    ]);
+    var meta = [];
+    (x.criterios || []).forEach(function (c) { meta.push(el("span", { class: "chip", text: c })); });
+    if (x.tareas) meta.push(el("span", { class: "num", text: x.tareas + (x.tareas === 1 ? " tarea frenada" : " tareas frenadas") }));
+    if (x.tipo === "accion") meta.push(el("span", { class: "chip", text: "Acción" }));
+    var hijos = [fila1, el("h3", { text: x.titulo })];
+    if (x.respuesta) hijos.push(el("div", { class: "respuesta", text: x.respuesta.length > 140 ? x.respuesta.slice(0, 140) + "…" : x.respuesta }));
+    if (meta.length) hijos.push(el("div", { class: "fila" }, meta));
+    return el("button", { type: "button", class: "tarjeta p-" + x.prioridad, onclick: function () { abrir(x.id); } }, hijos);
+  }
+  function pintar() {
+    pintarResumen();
+    if (!estado.cargado) return;
+    var t = $("tablero"); t.textContent = "";
+    if (!estado.items.length) {
+      t.appendChild(el("div", { class: "estado-carga" }, [el("h2", { text: "Todavía no hay decisiones aquí" }), el("p", { text: "Usa Agregar para registrar la primera, o pide a Claude que cargue la deuda de decisión del vault." })]));
+      return;
+    }
+    var lista = filtrados();
+    var cont = el("div", { class: "tablero" });
+    grupos(lista).forEach(function (c) {
+      var col = el("section", { class: "columna", "aria-label": c.nombre }, [
+        el("header", null, [el("h2", { text: c.nombre }), el("span", { class: "cuenta num", text: String(c.items.length) })]),
+        c.sub ? el("div", { class: "sub", text: c.sub }) : null
+      ]);
+      var tj = el("div", { class: "tarjetas" });
+      if (!c.items.length) tj.appendChild(el("div", { class: "vacio", text: "Nada con estos filtros." }));
+      c.items.forEach(function (x) { tj.appendChild(tarjeta(x)); });
+      col.appendChild(tj); cont.appendChild(col);
+    });
+    t.appendChild(cont);
+    if (estado.abierto && $("panel").dataset.id === estado.abierto) {
+      pintarPie(estado.items.filter(function (i) { return i.id === estado.abierto; })[0]);
+    } else if (estado.abierto) pintarPanel();
+  }
+
+  // ---------- Panel ----------
+  function abrir(id) { estado.abierto = id; $("velo").hidden = false; $("panel").hidden = false; pintarPanel(); setTimeout(function () { var f = $("panel").querySelector("select, textarea, input"); if (f) f.focus(); }, 0); }
+  function cerrar() { estado.abierto = null; $("velo").hidden = true; $("panel").hidden = true; }
+  $("cerrar").addEventListener("click", cerrar); $("velo").addEventListener("click", cerrar);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && estado.abierto) cerrar(); });
+
+  function dato(e, v) { return v ? el("div", { class: "dato" }, [el("span", { class: "e", text: e }), el("p", { text: v })]) : null; }
+  function select(id, opciones, valor) {
+    var s = el("select", { id: id });
+    Object.keys(opciones).forEach(function (k) { var o = el("option", { value: k, text: opciones[k] }); if (k === valor) o.selected = true; s.appendChild(o); });
+    return s;
+  }
+  function pintarPanel() {
+    var nuevo = estado.abierto === "__nuevo";
+    var x = nuevo ? { id: "", tipo: "decision", titulo: "", quien: "cliente", tema: "operacion", prioridad: "media", estado: "abierta", respuesta: "", nota: "" }
+                  : estado.items.filter(function (i) { return i.id === estado.abierto; })[0];
+    if (!x) { cerrar(); return; }
+    var activo = document.activeElement, idActivo = activo && activo.id;
+    if (!nuevo && $("panel").dataset.id === x.id && idActivo && $("panel").contains(activo)) { pintarPie(x); return; }
+    $("panel").dataset.id = nuevo ? "__nuevo" : x.id;
+    $("panel-titulo").textContent = nuevo ? "Agregar decisión o acción" : x.id + " · " + x.titulo;
+    var c = $("panel-cuerpo"); c.textContent = "";
+    var editable = estado.puedeEscribir !== false && !!estado.db;
+    if (nuevo) {
+      c.appendChild(el("div", { class: "campo" }, [el("label", { for: "e-titulo", text: "Qué hay que decidir o hacer" }), el("input", { id: "e-titulo", type: "text", maxlength: "160" })]));
+      c.appendChild(el("div", { class: "dos" }, [
+        el("div", { class: "campo" }, [el("label", { for: "e-tipo", text: "Tipo" }), select("e-tipo", { decision: "Decisión", accion: "Acción" }, "decision")]),
+        el("div", { class: "campo" }, [el("label", { for: "e-quien", text: "Responsable" }), select("e-quien", QUIEN, "cliente")])]));
+      c.appendChild(el("div", { class: "dos" }, [
+        el("div", { class: "campo" }, [el("label", { for: "e-prioridad", text: "Prioridad" }), select("e-prioridad", PRIORIDAD, "media")]),
+        el("div", { class: "campo" }, [el("label", { for: "e-tema", text: "Tema" }), select("e-tema", TEMA, "operacion")])]));
+    } else {
+      c.appendChild(el("div", { class: "fila", style: "display:flex;gap:6px;flex-wrap:wrap" }, [
+        el("span", { class: "pastilla pr-" + x.prioridad, text: PRIORIDAD[x.prioridad] }),
+        el("span", { class: "pastilla es-" + x.estado, text: ESTADO[x.estado] }),
+        el("span", { class: "chip", text: QUIEN[x.quien] }), el("span", { class: "chip", text: TEMA[x.tema] || x.tema }),
+        x.tipo === "accion" ? el("span", { class: "chip", text: "Acción" }) : null]));
+      [dato("Contexto", x.contexto), dato("Lo que dice la deuda", x.detalle), dato("Qué frena", x.bloquea),
+       dato("Criterios del A.4", (x.criterios || []).join(", ")), dato("Tareas de spec frenadas", x.tareas ? String(x.tareas) : ""),
+       dato("Límite sugerido", x.limite)].forEach(function (n) { if (n) c.appendChild(n); });
+      c.appendChild(el("div", { class: "dos" }, [
+        el("div", { class: "campo" }, [el("label", { for: "e-estado", text: "Estado" }), select("e-estado", ESTADO, x.estado)]),
+        el("div", { class: "campo" }, [el("label", { for: "e-prioridad", text: "Prioridad" }), select("e-prioridad", PRIORIDAD, x.prioridad)])]));
+      c.appendChild(el("div", { class: "campo" }, [el("label", { for: "e-quien", text: "Responsable" }), select("e-quien", QUIEN, x.quien)]));
+    }
+    var resp = el("textarea", { id: "e-respuesta", placeholder: "La respuesta tal como la dio quien decide, con fecha y por qué medio." }); resp.value = x.respuesta || "";
+    var nota = el("textarea", { id: "e-nota", placeholder: "Siguiente paso, a quién se le preguntó, qué falta." }); nota.value = x.nota || "";
+    c.appendChild(el("div", { class: "campo" }, [el("label", { for: "e-respuesta", text: "Respuesta" }), resp]));
+    c.appendChild(el("div", { class: "campo" }, [el("label", { for: "e-nota", text: "Nota de seguimiento" }), nota]));
+    var pie = el("div", { class: "pie-panel", id: "pie" });
+    c.appendChild(pie); pintarPie(x);
+    if (!editable) Array.prototype.forEach.call(c.querySelectorAll("select, textarea, input"), function (n) { n.disabled = true; });
+  }
+  function pintarPie(x) {
+    var pie = $("pie"); if (!pie) return; pie.textContent = "";
+    var editable = estado.puedeEscribir !== false && !!estado.db;
+    if (editable) pie.appendChild(el("button", { type: "button", class: "boton primario", id: "guardar", onclick: guardar, text: estado.abierto === "__nuevo" ? "Agregar" : "Guardar" }));
+    var m = el("span", { class: "mensaje", id: "msg" });
+    if (!editable) m.textContent = estado.db ? "Puedes leer, pero no editar este tablero." : "Para editar, abre el tablero en claude.ai con tu cuenta.";
+    else if (x && x.actualizadoEn) {
+      m.textContent = "Actualizado " + new Date(x.actualizadoEn).toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" });
+      if (x.actualizadoPor && estado.user) estado.user.profiles([x.actualizadoPor]).then(function (ps) { var n = ps[x.actualizadoPor] && ps[x.actualizadoPor].name; if (n && m.isConnected) m.textContent += " por " + n; });
+    }
+    pie.appendChild(m);
+  }
+  var guardando = false;
+  function guardar() {
+    if (guardando || !estado.db) return;
+    var nuevo = estado.abierto === "__nuevo", msg = $("msg");
+    var cambios = { respuesta: $("e-respuesta").value.trim(), nota: $("e-nota").value.trim(), quien: $("e-quien").value, prioridad: $("e-prioridad").value, actualizadoEn: new Date().toISOString() };
+    if (!nuevo) cambios.estado = $("e-estado").value;
+    guardando = true; $("guardar").disabled = true; msg.className = "mensaje"; msg.textContent = "Guardando…";
+    var quien = estado.user ? estado.user.id() : Promise.resolve(null);
+    quien.then(function (uid) {
+      if (uid) cambios.actualizadoPor = uid;
+      if (nuevo) {
+        var titulo = $("e-titulo").value.trim();
+        if (!titulo) throw { code: "vacio" };
+        var id = "NU-" + Date.now().toString(36).toUpperCase();
+        var doc = Object.assign({ id: id, tipo: $("e-tipo").value, titulo: titulo, tema: $("e-tema").value, estado: "abierta", detalle: "", bloquea: "", contexto: "Agregada desde el tablero.", criterios: [], tareas: 0, limite: "" }, cambios);
+        return estado.db.collection("decisiones").doc(id).set(doc).then(function () { estado.abierto = id; });
+      }
+      return estado.db.collection("decisiones").doc(estado.abierto).update(cambios);
+    }).then(function () {
+      guardando = false; msg.textContent = "Guardado."; var g = $("guardar"); if (g) g.disabled = false;
+      if (nuevo) pintarPanel();
+    }).catch(function (e) {
+      guardando = false; var g = $("guardar"); if (g) g.disabled = false; msg.className = "mensaje error";
+      if (e && e.code === "vacio") msg.textContent = "Escribe qué hay que decidir o hacer.";
+      else if (e && e.code === "invalid_argument") { msg.textContent = "No tienes permiso para editar este tablero."; estado.puedeEscribir = false; }
+      else if (e && e.code === "quota_exceeded") msg.textContent = "El tablero llegó a su límite de registros.";
+      else msg.textContent = "No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.";
+    });
+  }
+  $("nueva").addEventListener("click", function () { abrir("__nuevo"); });
+
+  // ---------- Lo implementado ----------
+  function pintarImplementado() {
+    var hechas = 0, total = 0; SPECS.forEach(function (s) { hechas += s[1]; total += s[1] + s[2]; });
+    var r = $("resumen-impl");
+    [["Tareas de spec hechas", hechas + " / " + total, "En 28 specs; " + (total - hechas) + " abiertas"],
+     ["Pruebas de la app", "2,347", "En verde en la CI del PR #7; el servidor, también"],
+     ["Criterios acreditados", "0 / 19", "Más 4 medidas de seguridad, ninguna acreditada"],
+     ["PRs de código sin fusionar", "4", "#3, #4, #6 y #7; main no tiene código del producto"]].forEach(function (c) {
+      r.appendChild(el("div", { class: "cifra", style: "cursor:default" }, [el("span", { class: "e", text: c[0] }), el("span", { class: "n num", text: c[1] }), el("span", { class: "s", text: c[2] })]));
+    });
+    var tb = $("criterios");
+    CRITERIOS.forEach(function (c) {
+      var ids = el("div", { class: "ids" });
+      c[4].forEach(function (id) { ids.appendChild(el("button", { type: "button", text: id, onclick: function () { $("f-buscar").value = id; $("f-cerradas").checked = true; estado.filtroQuien = ""; location.hash = "decisiones"; pintar(); abrir(id); } })); });
+      if (!c[4].length) ids.appendChild(el("span", { class: "mensaje", text: "Nada pendiente de decidir" }));
+      tb.appendChild(el("tr", null, [el("td", null, [el("b", { text: c[0] })]), el("td", { text: c[1] }),
+        el("td", null, [el("span", { class: "pastilla " + ST[c[2]][1], text: ST[c[2]][0] })]), el("td", { text: c[3] }), el("td", null, [ids])]));
+    });
+    var sp = $("specs");
+    SPECS.forEach(function (s) {
+      var t = s[1] + s[2], pct = t ? Math.round(s[1] * 100 / t) : 0;
+      var riel = el("div", { class: "riel", role: "img", "aria-label": pct + " % de tareas hechas" }, [el("span", { style: "width:" + pct + "%" })]);
+      sp.appendChild(el("div", { class: "spec" }, [el("span", { class: "nombre", text: s[0], title: s[0] }), el("span", { class: "cuenta num", text: s[1] + " de " + t }), riel]));
+    });
+  }
+
+  // ---------- Datos ----------
+  function arrancar() {
+    vista(); pintarImplementado(); pintarResumen();
+    var claude = window.claude;
+    if (!claude || !claude.use) { sinDatos(); return; }
+    claude.use("user").then(function (u) {
+      estado.user = u;
+      if (u) u.can("data.write").then(function (v) { estado.puedeEscribir = v; if (estado.abierto) pintarPanel(); });
+    });
+    claude.use("db").then(function (db) {
+      if (!db) { sinDatos(); return; }
+      estado.db = db;
+      var timer = setTimeout(function () {
+        if (!estado.cargado) { var t = $("tablero"); t.textContent = ""; t.appendChild(el("div", { class: "estado-carga" }, [el("h2", { text: "Las decisiones tardan en llegar" }), el("p", { text: "Revisa tu conexión. El tablero se llenará solo cuando responda." })])); }
+      }, 10000);
+      db.collection("decisiones").onSnapshot(function (snap) {
+        estado.items = snap.docs.map(function (d) { var v = d.data() || {}; v.id = v.id || d.id; return v; });
+        if (!snap.metadata.fromCache) { clearTimeout(timer); estado.cargado = true; }
+        else if (estado.items.length) estado.cargado = true;
+        pintar();
+      }, function () {
+        clearTimeout(timer); var t = $("tablero"); t.textContent = "";
+        t.appendChild(el("div", { class: "estado-carga" }, [el("h2", { text: "No se pudieron leer las decisiones" }), el("p", { text: "Vuelve a abrir el tablero más tarde." })]));
+      });
+    });
+  }
+  function sinDatos() {
+    var t = $("tablero"); t.textContent = "";
+    t.appendChild(el("div", { class: "estado-carga" }, [el("h2", { text: "Abre el tablero en claude.ai" }), el("p", { text: "Las decisiones viven en el almacén de esta página y se ven con una cuenta que tenga acceso. La pestaña Lo implementado sí se ve aquí." })]));
+  }
+  arrancar();
+})();
+</script>
