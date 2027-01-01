@@ -9,6 +9,7 @@ use App\Models\PedidoServicio;
 use App\Pedidos\CambioDeEstado;
 use App\Pedidos\DatosParaAtenderElPedido;
 use App\Pedidos\FotosDeEvidencia;
+use App\Pedidos\HoraLista;
 use App\Repartidores\RepartidorDelPedido;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -140,6 +141,10 @@ class PedidoDeLaLavanderiaResource extends JsonResource
                 'hora_inicio' => $inicio->format('H:i'),
                 'hora_fin' => $fin->format('H:i'),
             ],
+            // Cuándo dijo que estará lista la ropa; y, mientras lo puede aceptar, qué horas puede poner
+            // (pedidos-lavanderia-E24, E26 y E28).
+            'estara_lista' => HoraLista::paraLaApp($this->resource),
+            'puede_estar_lista' => $codigo === EstadoPedido::CONFIRMADO ? HoraLista::limites($this->resource) : null,
             // Quién lo reparte, o null si nunca se asignó; y si se le puede asignar uno ahora (repartidor-E41 y E42).
             'repartidor' => RepartidorDelPedido::de($this->resource),
             'asignable' => $this->seAsigna(),

@@ -11,6 +11,7 @@ use App\Models\PedidoEvento;
 use App\Models\Repartidor;
 use App\Models\Usuario;
 use App\Pedidos\CambioDeEstado;
+use App\Pedidos\HoraLista;
 use App\Repartidores\RespuestaDelRepartidor;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -69,11 +70,11 @@ trait EstadosDePrueba
     }
 
     /**
-     * La lavandería acepta el pedido, a la hora del reloj (pedidos-lavanderia-E07).
+     * La lavandería acepta el pedido, a la hora del reloj, con la primera hora que puede poner (pedidos-lavanderia-E07).
      */
     protected function aceptarComoLaLavanderia(Pedido $pedido): PedidoEvento
     {
-        app(CambioDeEstado::class)->aceptar($pedido, $this->cuentaDeLaLavanderia($pedido));
+        app(CambioDeEstado::class)->aceptar($pedido, $this->cuentaDeLaLavanderia($pedido), HoraLista::desde($pedido));
 
         return $this->ultimoEventoDe($pedido);
     }

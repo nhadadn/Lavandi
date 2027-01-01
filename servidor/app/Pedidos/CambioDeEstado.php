@@ -184,14 +184,28 @@ final class CambioDeEstado
     }
 
     /**
-     * La lavandería acepta el pedido que espera su respuesta (pedidos-lavanderia-E07). Uno ya respondido no cambia
-     * (pedidos-lavanderia-E08).
+     * La lavandería acepta el pedido que espera su respuesta y dice cuándo estará lista la ropa (pedidos-lavanderia-E07 y
+     * E24; Orden de Cambio 3). El estado y la hora se guardan juntos. Uno ya respondido no cambia, y tampoco la hora que
+     * prometió (pedidos-lavanderia-E08 y E27).
      *
      * @throws CambioDeEstadoNoPermitido
+     * @throws ValidationException si esa hora no vale para el pedido (pedidos-lavanderia-E26)
      */
-    public function aceptar(Pedido $pedido, Usuario $lavanderia): Pedido
+    public function aceptar(Pedido $pedido, Usuario $lavanderia, CarbonImmutable $estaraLista): Pedido
     {
-        return $this->cambiar($pedido, $lavanderia, EstadoPedido::ACEPTADO, self::YA_RESPONDIDO);
+        return $this->cambiar(
+            $pedido,
+            $lavanderia,
+            EstadoPedido::ACEPTADO,
+            self::YA_RESPONDIDO,
+            antes: function (Pedido $bloqueado) use ($estaraLista): void {
+                // De uno ya respondido lo dice la tabla: la hora no se revisa ni se toca.
+                if ($bloqueado->estado->codigo === EstadoPedido::CONFIRMADO) {
+                    HoraLista::revisar($bloqueado, $estaraLista);
+                    $bloqueado->forceFill(['estara_lista_en' => $estaraLista]);
+                }
+            },
+        );
     }
 
     /**

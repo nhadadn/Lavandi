@@ -28,6 +28,7 @@ import {
 import { pedir, pedirConEstado, type Falla, type Resultado } from '../configuracion/api';
 import { esObjeto } from '../configuracion/lectura';
 import { formularioDeLaRecoleccion, leerFotosDelPaso, type FotosDelPaso } from '../estados/fotosDeEvidencia';
+import { leerHoraLista, leerLimitesDeLaHora, type HoraLista, type LimitesDeLaHora } from '../estados/horaLista';
 
 /** El contrato con el servidor, en un solo lugar para ajustarlo. */
 export const CONTRATO_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA = {
@@ -38,7 +39,7 @@ export const CONTRATO_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA = {
   cerrados: 'cerrados',
   /** Lo que devuelve cada acción: { "<pedido>": PedidoDeLaLavanderia }, ya en su estado nuevo. */
   pedido: 'pedido',
-  /** POST <ruta>/<id_publico>/<aceptar>, sin cuerpo (pedidos-lavanderia-E07). */
+  /** POST <ruta>/<id_publico>/<aceptar>, con { "fecha": "2026-12-04", "hora": "17:00" }; 422 en esos campos (E07 y E24). */
   aceptar: 'aceptar',
   /** POST <ruta>/<id_publico>/<rechazar>, con { "<motivo>": "…" }; 422 con errors.<motivo> (E12 y E13). */
   rechazar: 'rechazar',
@@ -83,6 +84,10 @@ export interface PedidoDeLaLavanderia {
   servicios: { codigo: string; nombre: string }[];
   /** La recolección, con la fecha y las horas ya en la hora de la plaza. */
   ventana: Ventana;
+  /** Cuándo dijo, al aceptarlo, que estará lista la ropa; null si no lo ha dicho (pedidos-lavanderia-E28). */
+  estara_lista: HoraLista | null;
+  /** Qué días y horas puede poner al aceptarlo; null si ya no espera respuesta (pedidos-lavanderia-E26). */
+  puede_estar_lista: LimitesDeLaHora | null;
   /** Quién lo reparte; null si nunca se asignó (repartidor-E42). */
   repartidor: RepartidorDelPedido | null;
   /** Si se le puede asignar uno de sus repartidores ahora (repartidor-E41). */
@@ -137,9 +142,13 @@ export type FallaDeLaAccion = Falla | { ok: false; motivo: 'conflicto'; mensaje?
 
 export type ResultadoDeLaAccion = { ok: true; datos: PedidoDeLaLavanderia } | FallaDeLaAccion;
 
-/** POST de aceptar el pedido que espera respuesta, con la sesión (pedidos-lavanderia-E07). */
-export function aceptarPedido(token: string, idPublico: string): Promise<ResultadoDeLaAccion> {
-  return mandarAccion(token, idPublico, CONTRATO_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA.aceptar);
+/**
+ * POST de aceptar el pedido que espera respuesta, con el día y la hora en que estará lista la ropa, en la hora de la
+ * plaza (pedidos-lavanderia-E07 y E24; Orden de Cambio 3). Sin ellos, o si esa hora no vale, el servidor responde 422 y
+ * el pedido no cambia (pedidos-lavanderia-E25 y E26).
+ */
+export function aceptarPedido(token: string, idPublico: string, { fecha, hora }: HoraLista): Promise<ResultadoDeLaAccion> {
+  return mandarAccion(token, idPublico, CONTRATO_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA.aceptar, { cuerpo: { fecha, hora } });
 }
 
 /**
@@ -277,6 +286,8 @@ export function leerPedidoDeLaLavanderia(datos: unknown): PedidoDeLaLavanderia |
     siguiente,
     servicios: servicios as PedidoDeLaLavanderia['servicios'],
     ventana,
+    estara_lista: leerHoraLista(datos.estara_lista),
+    puede_estar_lista: leerLimitesDeLaHora(datos.puede_estar_lista),
     ...asignacion,
     cliente,
     recogida,

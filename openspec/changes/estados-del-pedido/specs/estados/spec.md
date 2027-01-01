@@ -382,6 +382,17 @@ Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3`, Módulo A #12, y `NS
 
 C → C-362. Cambia de estados-E33 los nombres debajo de la barra, que repetían la lista, y el verde de los cumplidos.
 
+#### Scenario: estados-E37 — Cuándo estará lista la ropa
+
+- **DADO** un pedido que la lavandería aceptó con su día y su hora (pedidos-lavanderia-E24)
+- **CUANDO** quien lo pidió abre su seguimiento
+- **ENTONCES** lee "La lavandería tendrá lista tu ropa el <día> a las <hora>.", en la hora de la plaza
+- **Y** deja de decirse cuando el pedido llega a Listo, que ya trae su hora real, o si se cancela
+- **Y** si la lavandería todavía no lo acepta, o lo aceptó antes de este cambio, no se dice nada
+
+Cita: Orden de Cambio 3, punto I (`vault/cliente/ordenes-de-cambio/2026-12-28-oc-borrador-hora-en-que-estara-lista-la-ropa.md`),
+**SIN FIRMAR** al 2026-12-30. Se construyó antes de la firma por la excepción de C-370, y su PR se abre por C-372.
+
 #### Scenario: estados-E35 — La confirmación, con el diálogo de la app
 
 - **DADO** una acción que pide confirmarse, en cualquier módulo

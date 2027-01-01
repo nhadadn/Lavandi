@@ -88,6 +88,8 @@ class Pedido extends Modelo
         return [
             'ventana_inicio' => 'immutable_datetime',
             'ventana_fin' => 'immutable_datetime',
+            // Cuándo dijo la lavandería, al aceptarlo, que estará lista la ropa (App\Pedidos\HoraLista).
+            'estara_lista_en' => 'immutable_datetime',
             'monto_estimado' => 'decimal:2',
             'monto_final' => 'decimal:2',
             'envio' => 'decimal:2',

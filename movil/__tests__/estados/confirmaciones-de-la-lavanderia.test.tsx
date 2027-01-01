@@ -89,31 +89,29 @@ describe('estados-E27: los botones de la lavandería, con la acción y su confir
   });
 });
 
-describe('pedidos-lavanderia-E19: Aceptar pide confirmación con el folio', () => {
+describe('pedidos-lavanderia-E19: Aceptar tiene su propia pantalla, que es su confirmación', () => {
   test.each(PLATAFORMAS)(
-    'pedidos-lavanderia-E19 — (%s) "Aceptar" pregunta con el folio y, al confirmarlo, acepta el pedido',
+    'pedidos-lavanderia-E19 — (%s) "Aceptar" no manda nada ni pregunta: abre la pantalla que pide cuándo estará lista la ropa',
     async (plataforma) => {
       await abrirElPedidoEn('confirmado', plataforma);
 
       await fireEvent.press(tarjeta().getByRole('button', { name: 'Aceptar' }));
 
-      expect(dialogosDeLosPedidos()).toEqual([
-        {
-          titulo: '¿Aceptar el pedido 7KQ2M9XA?',
-          texto: 'Este cambio no se puede deshacer.',
-          botones: ['Cancelar', 'Aceptar'],
-        },
-      ]);
-      await waitFor(() => expect(servidor().estadoDe(NUEVO)).toBe('aceptado'));
+      await waitFor(() => expect(screen).toHavePathname(`${RUTA_DE_LOS_PEDIDOS}/aceptacion/${NUEVO.id_publico}`));
+      expect(within(screen.getByTestId(`pedido-${NUEVO.id_publico}`)).getByText('Pedido 7KQ2M9XA')).toBeOnTheScreen();
+      expect(dialogosDeLosPedidos()).toEqual([]);
+      expect(servidor().acciones()).toEqual([]);
     },
   );
 
-  test('pedidos-lavanderia-E19 — con "Cancelar" no manda nada y el pedido sigue esperando su respuesta', async () => {
+  test('pedidos-lavanderia-E19 — "Atrás" vuelve a la lista sin mandar nada, aunque ya eligiera la hora, y el pedido sigue esperando su respuesta', async () => {
     await abrirElPedidoEn('confirmado', 'ios');
-    responderLosDialogos('cancelar');
-
     await fireEvent.press(tarjeta().getByRole('button', { name: 'Aceptar' }));
+    await fireEvent.press(await screen.findByRole('radio', { name: '17:00' }));
 
+    await fireEvent.press(screen.getByRole('button', { name: 'Atrás' }));
+
+    await waitFor(() => expect(screen).toHavePathname(RUTA_DE_LOS_PEDIDOS));
     expect(servidor().acciones()).toEqual([]);
     expect(servidor().estadoDe(NUEVO)).toBe('confirmado');
     expect(tarjeta().getByRole('button', { name: 'Aceptar' })).toBeEnabled();

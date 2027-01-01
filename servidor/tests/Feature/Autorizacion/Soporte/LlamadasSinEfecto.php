@@ -17,13 +17,13 @@ use Illuminate\Testing\TestResponse;
  * lo crea App\Identidad\TokensDeLaApp, así que la cuenta de administración llega con su habilidad (ADR-0022, decisión 3).
  *
  * Cada petición lleva un cuerpo que pasa la validación de las acciones de los módulos B y C, para que la respuesta salga
- * de la autorización y no de la validación: un motivo para rechazar y un botón para el estado. El botón es en_entrega,
- * que es de la lavandería y del repartidor y no lleva fotos: Recolectado y Entregado las piden (C-257 y C-263).
+ * de la autorización y no de la validación: un día y una hora para aceptar, un motivo para rechazar y un botón para el
+ * estado. El botón es en_entrega, que es de la lavandería y del repartidor y no lleva fotos: Recolectado y Entregado las piden (C-257 y C-263).
  */
 trait LlamadasSinEfecto
 {
     /** El cuerpo de toda petición que no es GET, con lo que se pase encima. */
-    private const CUERPO_DE_LA_LLAMADA = ['motivo' => 'Motivo de prueba.', 'estado' => 'en_entrega'];
+    private const CUERPO_DE_LA_LLAMADA = ['motivo' => 'Motivo de prueba.', 'estado' => 'en_entrega', 'fecha' => '2026-12-04', 'hora' => '17:00'];
 
     /** Lo único que trae el 403 de un rol que no corresponde (ADR-0019, decisión 2). */
     private const SIN_ACCESO = ['message' => 'Esta cuenta no tiene acceso.'];

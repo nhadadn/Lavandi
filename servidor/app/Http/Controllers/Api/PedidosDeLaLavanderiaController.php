@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Autorizacion\Autorizacion;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\AceptarPedidoRequest;
 use App\Http\Requests\MarcarPedidoRequest;
 use App\Http\Requests\RechazarPedidoRequest;
 use App\Http\Resources\PedidoDeLaLavanderiaResource;
@@ -59,6 +60,15 @@ use Illuminate\Support\Str;
  *         "hora_inicio": "11:00",
  *         "hora_fin": "12:00"
  *       },
+ *       "estara_lista": null | {                      cuándo dijo, al aceptarlo, que estará lista la ropa
+ *         "instante": "2026-12-04T17:00:00-06:00",    (pedidos-lavanderia-E28); null si no lo ha aceptado o si lo aceptó
+ *         "fecha": "2026-12-04",                      antes de la Orden de Cambio 3
+ *         "hora": "17:00"
+ *       },
+ *       "puede_estar_lista": null | {                 solo por responder: la primera hora en punto y el último día que
+ *         "desde": { "fecha": "2026-12-03", "hora": "13:00" },   puede poner al aceptarlo (pedidos-lavanderia-E26)
+ *         "hasta": "2026-12-10"
+ *       },
  *       "repartidor": null | { "id_publico", "nombre", "asignacion", "motivo" },   quién lo reparte (repartidor-E42)
  *       "asignable": true,                            si se le puede asignar uno de sus repartidores (repartidor-E41)
  *       "cliente": null | { "nombre": "Ana de prueba", "telefono": "6181234567" },
@@ -105,10 +115,18 @@ use Illuminate\Support\Str;
  *
  *     POST /api/lavanderia/pedidos/{id_publico}/aceptar        La lavandería acepta el pedido (pedidos-lavanderia-E07)
  *
- *     Sin cuerpo.
+ *     { "fecha": "2026-12-04", "hora": "17:00" }               obligatorios: el día y la hora en que estará lista la
+ *                                                              ropa, en la hora de la plaza (pedidos-lavanderia-E24;
+ *                                                              Orden de Cambio 3)
  *
- *     200  { "pedido": { ...el pedido, con "estado.codigo" en "aceptado" y "por_responder" en false... } }
- *          Se guarda la hora de la aceptación. El usuario lo sigue viendo en Confirmado.
+ *     200  { "pedido": { ...el pedido, con "estado.codigo" en "aceptado", "por_responder" en false y "estara_lista"... } }
+ *          Se guarda la hora de la aceptación y la que prometió. El usuario lo sigue viendo en Confirmado.
+ *     422  { "message": "Elige el día y la hora en que estará lista la ropa.", "errors": { "fecha": [...], "hora": [...] } }
+ *          Sin el día o sin la hora, o con otra forma (pedidos-lavanderia-E25). Se valida antes de buscar el pedido. O en
+ *          "hora", si no vale para ese pedido (pedidos-lavanderia-E26):
+ *            "Elige una hora que sea después de la recolección y que no haya pasado."
+ *            "Ese día está muy lejos. Elige uno más cercano."
+ *          El pedido no cambia.
  *     409  { "message": "El pedido ya fue respondido.", "pedido": { ...el pedido como está... } }
  *          El pedido ya se aceptó o se rechazó (pedidos-lavanderia-E08). No cambia.
  *
@@ -207,11 +225,12 @@ class PedidosDeLaLavanderiaController extends Controller
         return response()->json(['pedido' => PedidoDeLaLavanderiaResource::delPedido($encontrado)]);
     }
 
-    public function aceptar(Request $peticion, string $pedido): JsonResponse
+    public function aceptar(AceptarPedidoRequest $peticion, string $pedido): JsonResponse
     {
         $cuenta = $this->cuenta($peticion);
+        $visible = $this->pedidoVisible($cuenta, $pedido);
 
-        $aceptado = $this->cambio->aceptar($this->pedidoVisible($cuenta, $pedido), $cuenta);
+        $aceptado = $this->cambio->aceptar($visible, $cuenta, $peticion->estaraLista($visible));
 
         return response()->json(['pedido' => PedidoDeLaLavanderiaResource::delPedido($aceptado)]);
     }

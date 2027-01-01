@@ -121,6 +121,8 @@ export interface DatosDelPedido {
   confirmado_en?: string;
   /** Lo que la persona dijo que lleva (C-298 y C-299): sus prendas y los kilos que se esperan. Sin ello, nada. */
   lleva?: { prendas: { nombre: string; variante: string; piezas: number }[]; kilos: string | null };
+  /** Cuándo dijo la lavandería, al aceptarlo, que estará lista la ropa (pedidos-lavanderia-E28). Sin ello, nada. */
+  estara_lista?: { fecha: string; hora: string };
 }
 
 /** Un pedido nuevo de la mañana del jueves 3 de diciembre. */
@@ -208,6 +210,19 @@ export const REPARTIDORES_DE_LA_LAVANDERIA: RepartidorDeLaLavanderiaDePrueba[] =
 ];
 
 /**
+ * Qué días y horas puede poner la lavandería al aceptarlo, como los da el servidor: desde la hora en punto que sigue a la
+ * recolección y hasta siete días después (servidor/app/Pedidos/HoraLista.php; pedidos-lavanderia-E26).
+ */
+function puedeEstarLista({ fecha, hora_fin: fin }: DatosDelPedido) {
+  const hasta = new Date(`${fecha}T00:00:00Z`);
+  hasta.setUTCDate(hasta.getUTCDate() + 7);
+  return {
+    desde: { fecha, hora: `${String(Number(fin.slice(0, 2)) + 1).padStart(2, '0')}:00` },
+    hasta: hasta.toISOString().slice(0, 10),
+  };
+}
+
+/**
  * El pedido en ese estado, como sale en todas las respuestas de la API de la lavandería. Recolectado lleva cuántas fotos
  * pide (estados-E25). Desde que la lavandería lo acepta y mientras lo atiende, el cliente y las dos direcciones
  * (pedidos-lavanderia-E04); y siempre quién lo reparte y si se le puede asignar uno (repartidor-E41 y E42).
@@ -245,6 +260,10 @@ export function pedidoEn(
       hora_inicio: datos.hora_inicio,
       hora_fin: datos.hora_fin,
     },
+    estara_lista: datos.estara_lista
+      ? { instante: `${datos.estara_lista.fecha}T${datos.estara_lista.hora}:00-06:00`, ...datos.estara_lista }
+      : null,
+    puede_estar_lista: codigo === 'confirmado' ? puedeEstarLista(datos) : null,
     repartidor: repartidor ? { ...repartidor } : null,
     asignable: ASIGNABLES.includes(codigo),
     cliente: conDatos ? { ...CLIENTE_DE_PRUEBA } : null,
@@ -692,6 +711,11 @@ export class ServidorDeLaLavanderia {
         });
       }
     }
+    // El día y la hora en que estará lista la ropa, obligatorios (servidor/app/Http/Requests/AceptarPedidoRequest.php).
+    const { fecha, hora } = esObjeto(cuerpo) ? cuerpo : {};
+    if (accion === 'aceptar' && (typeof fecha !== 'string' || typeof hora !== 'string')) {
+      return error422('hora', 'Elige el día y la hora en que estará lista la ropa.');
+    }
     if (accion === 'estado') {
       const estado = esObjeto(cuerpo) ? cuerpo.estado : undefined;
       if (!BOTONES.includes(estado as CodigoOperativo)) {
@@ -726,6 +750,9 @@ export class ServidorDeLaLavanderia {
       return respuesta(409, { message: 'El pedido ya fue respondido.', pedido: comoEsta });
     }
     guardado.codigo = accion === 'aceptar' ? 'aceptado' : 'rechazado';
+    if (accion === 'aceptar') {
+      guardado.datos = { ...guardado.datos, estara_lista: { fecha: String(fecha), hora: String(hora) } };
+    }
     return respuesta(200, { pedido: this.comoSale(guardado.codigo, guardado.datos) });
   }
 

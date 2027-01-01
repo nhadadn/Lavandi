@@ -2,6 +2,7 @@
 // solo lugar. Los nombres de los estados y de los botones no viven aquí: llegan del servidor (estado.nombre y
 // siguiente.boton).
 import { fechaEnTexto, ventanaEnTexto } from '../agenda/textos';
+import type { HoraLista } from '../estados/horaLista';
 import type { PedidoDeLaLavanderia } from './api';
 
 export const TEXTOS_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA = {
@@ -31,6 +32,13 @@ export const TEXTOS_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA = {
   aceptar: 'Aceptar',
   rechazar: 'Rechazar',
   notaDelRechazo: 'Si rechazas, se te pedirá el motivo.',
+  // Aceptar con el día y la hora en que estará lista la ropa (pedidos-lavanderia-E19 y E24 a E26). Sin ellos, el botón no
+  // se puede tocar y dice qué falta, como el del rechazo.
+  tituloDeLaAceptacion: 'Aceptar pedido',
+  cuandoEstaraLista: '¿Cuándo estará lista la ropa?',
+  laVeraQuienPidio: 'Quien hizo el pedido verá este día y esta hora. Después de aceptar no se pueden cambiar.',
+  aceptarPedido: 'Aceptar pedido',
+  eligeLaHora: 'Elige el día y la hora',
   // El rechazo (pedidos-lavanderia-E12 y E13), con los textos de la imagen b02-rechazo de la Propuesta 04. Sin motivo,
   // el botón no se puede tocar y dice qué falta, como "Elige una ventana" en la agenda (agenda-E08).
   tituloDelRechazo: 'Rechazar pedido',
@@ -45,6 +53,11 @@ export const TEXTOS_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA = {
 /** "Recolección jueves 3 de diciembre, 11:00 – 12:00": la fecha y la ventana en la hora de la plaza, como las da el servidor. */
 export function recoleccionEnTexto({ ventana }: Pick<PedidoDeLaLavanderia, 'ventana'>): string {
   return `Recolección ${fechaEnTexto(ventana.fecha)}, ${ventanaEnTexto(ventana)}`;
+}
+
+/** "Lista para el viernes 4 de diciembre, 17:00": lo que prometió la lavandería, en la hora de la plaza (E28). */
+export function listaParaEl({ fecha, hora }: HoraLista): string {
+  return `Lista para el ${fechaEnTexto(fecha)}, ${hora}`;
 }
 
 /** "Lavado estándar": los servicios del pedido. */

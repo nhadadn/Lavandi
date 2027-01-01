@@ -32,9 +32,16 @@ trait PedidosDeLaLavanderiaDePrueba
         return $this->conLaSesionDe($cuenta)->getJson("/api/lavanderia/pedidos/{$pedido}");
     }
 
-    protected function aceptarPedido(Usuario $cuenta, string $pedido): TestResponse
+    /**
+     * @param  array<string, mixed>|null  $lista  El día y la hora en que estará lista la ropa. Sin decirlo (null), el día
+     *                                            siguiente a la recolección de los pedidos de prueba, a las 17:00.
+     */
+    protected function aceptarPedido(Usuario $cuenta, string $pedido, ?array $lista = null): TestResponse
     {
-        return $this->conLaSesionDe($cuenta)->postJson("/api/lavanderia/pedidos/{$pedido}/aceptar");
+        return $this->conLaSesionDe($cuenta)->postJson(
+            "/api/lavanderia/pedidos/{$pedido}/aceptar",
+            $lista ?? ['fecha' => CarbonImmutable::parse(self::JUEVES_DE_PRUEBA)->addDay()->toDateString(), 'hora' => '17:00'],
+        );
     }
 
     /**

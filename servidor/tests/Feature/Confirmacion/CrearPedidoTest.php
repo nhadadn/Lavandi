@@ -118,6 +118,8 @@ class CrearPedidoTest extends TestCase
                 'hora_inicio' => '11:00',
                 'hora_fin' => '12:00',
             ],
+            // La lavandería todavía no lo acepta: no ha dicho cuándo estará lista (estados-E37).
+            'estara_lista' => null,
             'recogida' => $this->copiaEsperada($casa),
             'entrega' => $this->copiaEsperada($casa),
             'monto_estimado' => self::PRECIO_ESTIMADO_DE_PRUEBA,

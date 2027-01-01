@@ -92,6 +92,8 @@ class MigracionTest extends TestCase
                 'comision_porcentaje', 'confirmado_en', 'cancelado_en', 'created_at', 'updated_at', 'clave_de_envio',
                 // El monto de la entrega del repartidor, de su propia migración (repartidor-E26; C-318).
                 'huella_de_envio', 'monto_repartidor',
+                // Cuándo estará lista la ropa, también de la suya (pedidos-lavanderia-E24; C-370).
+                'estara_lista_en',
             ],
             Schema::getColumnListing('pedidos'),
         );

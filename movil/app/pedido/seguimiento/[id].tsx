@@ -11,6 +11,9 @@
 // no es de la cuenta, estados-E10): los mensajes generales de la app, con "Intentar de nuevo", que lo consulta en ese
 // momento (base-E13).
 //
+// Desde que la lavandería lo acepta y hasta que llega a Listo, dice también cuándo prometió tener lista la ropa
+// (estados-E37; Orden de Cambio 3).
+//
 // Debajo del seguimiento, el lugar que el mock A12 reservaba para "Cancelar pedido", con la regla de C-259 y C-289
 // (src/estados/CancelacionDelPedido.tsx): el botón con su confirmación si el servidor dice que se puede, por qué ya no
 // si pasó la hora, o el pedido cancelado con su devolución (estados-E20, E31 y E32). Si la lavandería lo rechazó, su
@@ -67,6 +70,7 @@ export default function Seguimiento() {
             folio={pedido.folio}
             lavanderia={pedido.lavanderia.nombre}
             pasos={pasosALaVista(pedido)}
+            estaraLista={pedido.estara_lista}
             actualizadoEn={actualizadoEn}
           />
           <PedidoRechazado pedido={pedido} />

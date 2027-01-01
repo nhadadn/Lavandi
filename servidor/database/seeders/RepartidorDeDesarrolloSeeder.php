@@ -18,6 +18,7 @@ use App\Models\Usuario;
 use App\Pedidos\CambioDeEstado;
 use App\Pedidos\CreacionDePedido;
 use App\Pedidos\EstadoDelPedidoCambiado;
+use App\Pedidos\HoraLista;
 use App\Pedidos\PedidoConfirmado;
 use App\Plazas\ResolucionDePunto;
 use App\Repartidores\AsignacionDeRepartidor;
@@ -171,11 +172,11 @@ class RepartidorDeDesarrolloSeeder extends Seeder
 
                 // Uno que la lavandería ya aceptó: el repartidor, al aceptarlo, puede marcar Recolectado.
                 $aceptado = $this->pedido($creacion, $cobro, $usuario, $lavanderia, $ventana, $direcciones);
-                $cambio->aceptar($aceptado, $socio);
+                $cambio->aceptar($aceptado, $socio, HoraLista::desde($aceptado));
 
                 // Uno listo para el reparto: el repartidor, al aceptarlo, puede marcar En tránsito y Entregado.
                 $listo = $this->pedido($creacion, $cobro, $usuario, $lavanderia, $ventana, $direcciones);
-                $cambio->aceptar($listo, $socio);
+                $cambio->aceptar($listo, $socio, HoraLista::desde($listo));
                 // Recolectado solo se marca con la foto de lo que se recolecta (C-263; estados-E25).
                 $cambio->marcar($listo, $socio, EstadoPedido::RECOLECTADO, [$this->fotoDeLaRecoleccion($listo)]);
                 $cambio->marcar($listo, $socio, EstadoPedido::EN_PROCESO);

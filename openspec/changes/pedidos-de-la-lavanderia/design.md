@@ -194,6 +194,8 @@ las lavanderías que administra la cuenta, de su misma plaza y con el pago acred
 | `estado.nombre` | Cómo lo nombra la app de la lavandería: "Por aceptar", "Aceptado", "Recolectado", "En proceso", "Listo", "En proceso de entrega", "Rechazado" o "Entregado" |
 | `por_responder` | `true` solo en `confirmado`: la app ofrece Aceptar y Rechazar (pedidos-lavanderia-E03) |
 | `siguiente` | El único botón que puede tocar (estados-E06): `{ "estado": "recolectado", "boton": "Recolectado" }`, o `null` si espera respuesta, si está rechazado o entregado, o si ya está en `en_entrega` |
+| `estara_lista` | Cuándo dijo, al aceptarlo, que estará lista la ropa: `{ "instante", "fecha", "hora" }` en la hora de la plaza, o `null` (pedidos-lavanderia-E28; Orden de Cambio 3, sin firmar) |
+| `puede_estar_lista` | Solo por responder: `{ "desde": { "fecha", "hora" }, "hasta": "AAAA-MM-DD" }`, la primera hora en punto y el último día que puede poner (pedidos-lavanderia-E26); si no, `null` |
 | `servicios` | El servicio del pedido, como en el perfil de la lavandería; sin precio |
 | `zona_horaria`, `ventana` | La recolección, como en el pedido del usuario: instantes con el desfase de la plaza, y la fecha y las horas en su hora |
 
@@ -206,7 +208,7 @@ No lleva ningún dato del usuario ni las direcciones: cuáles ve la lavandería 
 |---|---|---|---|
 | `GET /api/lavanderia/pedidos` | — | `200 { "pedidos": [ {pedido}, … ] }` | — |
 | `GET /api/lavanderia/pedidos/{id_publico}` | — | `200 { "pedido": {pedido} }` | — |
-| `POST /api/lavanderia/pedidos/{id_publico}/aceptar` | — | `200 { "pedido": {pedido} }`, en `aceptado` | `409` ya respondido |
+| `POST /api/lavanderia/pedidos/{id_publico}/aceptar` | `{ "fecha": "2026-12-04", "hora": "17:00" }` | `200 { "pedido": {pedido} }`, en `aceptado` | `422` día u hora; `409` ya respondido |
 | `POST /api/lavanderia/pedidos/{id_publico}/rechazar` | `{ "motivo": "…" }` | `200 { "pedido": {pedido} }`, en `rechazado` | `422` motivo; `409` ya respondido |
 | `POST /api/lavanderia/pedidos/{id_publico}/estado` | `{ "estado": "recolectado" }` | `200 { "pedido": {pedido} }`, en el estado nuevo | `422` no es un botón; `409` no es el paso siguiente |
 
@@ -215,7 +217,10 @@ No lleva ningún dato del usuario ni las direcciones: cuáles ve la lavandería 
   lejana; con la misma, del pedido más viejo al más nuevo. Sin paginación; sin pedidos activos, `"pedidos": []`. La app
   la consulta cada 30 segundos con la pantalla visible (ADR-0007; tarea 2.2).
 - **Un pedido** sale en cualquier estado, también uno que ya salió de la lista, como uno rechazado: es suyo.
-- **Aceptar** no lleva cuerpo. Guarda la hora en su evento. El usuario lo sigue viendo en Confirmado.
+- **Aceptar** exige `fecha` y `hora`: cuándo estará lista la ropa, en la hora de la plaza (pedidos-lavanderia-E24 y E25;
+  Orden de Cambio 3, sin firmar: C-370). Tiene que ser posterior a la ventana de recolección y a ahora, y no pasar de
+  `pedidos.dias_para_estar_lista` días después (7 por omisión, provisional; E26). Guarda la hora de la aceptación en su
+  evento y la prometida en `pedidos.estara_lista_en`. El usuario lo sigue viendo en Confirmado.
 - **Rechazar** exige `motivo`: texto, sin los espacios de las orillas, de hasta `pedidos.motivo_de_rechazo_maximo`
   caracteres (500 por omisión). Guarda el motivo y la hora en su evento, y el pedido sale de la lista. Qué pasa después
   con el pedido, el cobro y lo que ve el usuario espera DD-016, DD-012 y DD-103 (pedidos-lavanderia-E14).
@@ -229,6 +234,9 @@ No lleva ningún dato del usuario ni las direcciones: cuáles ve la lavandería 
 ```json
 409 { "message": "El pedido ya fue respondido.", "pedido": { ...el pedido como está... } }
 409 { "message": "Ese no es el paso siguiente del pedido.", "pedido": { ...el pedido como está... } }
+422 { "message": "Elige el día y la hora en que estará lista la ropa.", "errors": { "hora": ["Elige el día y la hora en que estará lista la ropa."] } }
+422 { "message": "Elige una hora que sea después de la recolección y que no haya pasado.", "errors": { "hora": ["…"] } }
+422 { "message": "Ese día está muy lejos. Elige uno más cercano.", "errors": { "hora": ["…"] } }
 422 { "message": "Escribe el motivo del rechazo.", "errors": { "motivo": ["Escribe el motivo del rechazo."] } }
 422 { "message": "El motivo no puede pasar de 500 caracteres.", "errors": { "motivo": ["El motivo no puede pasar de 500 caracteres."] } }
 422 { "message": "Ese no es un botón de la lavandería.", "errors": { "estado": ["Ese no es un botón de la lavandería."] } }

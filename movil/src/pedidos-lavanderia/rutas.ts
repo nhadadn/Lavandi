@@ -1,5 +1,6 @@
-// Las rutas del Módulo B (ADR-0017): la pantalla de pedidos de la lavandería (pedidos-lavanderia-E03), el rechazo de
-// un pedido, por su id_publico (pedidos-lavanderia-E12 y E13), y su recolección con fotos (estados-E25).
+// Las rutas del Módulo B (ADR-0017): la pantalla de pedidos de la lavandería (pedidos-lavanderia-E03) y, por el
+// id_publico del pedido, aceptarlo con su hora (pedidos-lavanderia-E24), rechazarlo (E12 y E13) y su recolección con
+// fotos (estados-E25).
 import type { Href } from 'expo-router';
 
 export const RUTA_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA: Href = '/lavanderia/pedidos';
@@ -16,6 +17,11 @@ export function rutaDeLaAsignacion(idPublico: string): Href {
 
 /** La asignación de varios pedidos a un repartidor (repartidor-E55). */
 export const RUTA_DE_LA_ASIGNACION_DE_VARIOS: Href = '/lavanderia/pedidos/asignacion/varios';
+
+/** Aceptar un pedido, con el día y la hora en que estará lista la ropa (pedidos-lavanderia-E24). */
+export function rutaDeLaAceptacion(idPublico: string): Href {
+  return { pathname: '/lavanderia/pedidos/aceptacion/[id]', params: { id: idPublico } };
+}
 
 /** El rechazo de un pedido, con su motivo obligatorio. */
 export function rutaDelRechazo(idPublico: string): Href {

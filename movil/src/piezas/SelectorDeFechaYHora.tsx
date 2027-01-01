@@ -87,11 +87,19 @@ export function SelectorDeFechaYHora({
       >
         {enPares(dia.ventanas).map(([una, otra]) => (
           <View key={una.inicio} style={estilos.fila} testID="fila-de-ventanas">
-            <OpcionDeVentana ventana={una} elegida={una.inicio === inicioElegido} alElegir={alElegirVentana} />
+            <OpcionDeHora
+              texto={ventanaEnTexto(una)}
+              elegida={una.inicio === inicioElegido}
+              alElegir={() => alElegirVentana(una)}
+            />
             {otra ? (
-              <OpcionDeVentana ventana={otra} elegida={otra.inicio === inicioElegido} alElegir={alElegirVentana} />
+              <OpcionDeHora
+                texto={ventanaEnTexto(otra)}
+                elegida={otra.inicio === inicioElegido}
+                alElegir={() => alElegirVentana(otra)}
+              />
             ) : (
-              <View style={estilos.celdaVacia} />
+              <HuecoDeHora />
             )}
           </View>
         ))}
@@ -101,17 +109,7 @@ export function SelectorDeFechaYHora({
 
   return (
     <View style={estilos.selector} testID="selector-de-fecha-y-hora">
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        accessibilityLabel={TEXTOS_DE_LA_AGENDA.dias}
-        contentContainerStyle={estilos.dias}
-        testID="dias"
-      >
-        {dias.map((fecha) => (
-          <OpcionDeDia key={fecha} fecha={fecha} elegido={fecha === diaElegido} alElegir={alElegirDia} />
-        ))}
-      </ScrollView>
+      <DiasDelSelector dias={dias} diaElegido={diaElegido} alElegirDia={alElegirDia} />
       <Text accessibilityLiveRegion="polite" style={[estilos.diaElegido, letra('titulares', 'fuerte')]}>
         {fechaDelSelector(diaElegido, dias[0] ?? null)}
       </Text>
@@ -127,6 +125,23 @@ function enPares(ventanas: readonly Ventana[]): [Ventana, Ventana | undefined][]
     pares.push([ventanas[indice], ventanas[indice + 1]]);
   }
   return pares;
+}
+
+/** Los días que se pueden elegir, en un renglón que se desliza. Los usa también SelectorDeDiaYHora. */
+export function DiasDelSelector({ dias, diaElegido, alElegirDia }: Pick<Propiedades, 'dias' | 'diaElegido' | 'alElegirDia'>) {
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      accessibilityLabel={TEXTOS_DE_LA_AGENDA.dias}
+      contentContainerStyle={estilos.dias}
+      testID="dias"
+    >
+      {dias.map((fecha) => (
+        <OpcionDeDia key={fecha} fecha={fecha} elegido={fecha === diaElegido} alElegir={alElegirDia} />
+      ))}
+    </ScrollView>
+  );
 }
 
 function OpcionDeDia({
@@ -160,22 +175,19 @@ function OpcionDeDia({
   );
 }
 
-function OpcionDeVentana({
-  ventana,
-  elegida,
-  alElegir,
-}: {
-  ventana: Ventana;
-  elegida: boolean;
-  alElegir: (ventana: Ventana) => void;
-}) {
-  const texto = ventanaEnTexto(ventana);
+/** El lugar de una hora que no hay, al final de una fila: ocupa lo mismo que las demás. Lo usa también SelectorDeDiaYHora. */
+export function HuecoDeHora() {
+  return <View style={estilos.hueco} />;
+}
+
+/** Una hora o una ventana que se puede elegir. La usa también SelectorDeDiaYHora. */
+export function OpcionDeHora({ texto, elegida, alElegir }: { texto: string; elegida: boolean; alElegir: () => void }) {
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityLabel={texto}
       accessibilityState={{ checked: elegida }}
-      onPress={() => alElegir(ventana)}
+      onPress={alElegir}
       style={({ pressed }) => [
         estilos.ventana,
         elegida ? estilos.elegida : null,
@@ -269,8 +281,10 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     gap: espaciado[3],
   },
-  celdaVacia: {
+  // El borde y el margen interior de la ventana: sin ellos, el hueco es más angosto y las demás se ensanchan.
+  hueco: {
     flex: 1,
+    paddingHorizontal: espaciado[1] + grosor.control,
   },
   ventana: {
     flex: 1,

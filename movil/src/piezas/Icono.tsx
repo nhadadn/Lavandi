@@ -16,6 +16,7 @@ const ICONOS = {
   asignado: 'check-circle',
   avanzar: 'arrow-right',
   bicicleta: 'bicycle',
+  calendario: 'calendar-check-outline',
   camioneta: 'van-utility',
   carro: 'car',
   centrar: 'crosshairs-gps',

@@ -29,6 +29,13 @@ return [
     'motivo_de_rechazo_maximo' => 500,
 
     /*
+     * Hasta cuántos días después de la recolección puede la lavandería poner, al aceptar, el día en que estará lista la
+     * ropa (App\Pedidos\HoraLista; pedidos-lavanderia-E26). La Orden de Cambio 3 no pone un tope: es un límite técnico,
+     * PROVISIONAL, para que un error de captura no prometa una fecha lejana. No es un dato del negocio.
+     */
+    'dias_para_estar_lista' => (int) env('PEDIDOS_DIAS_PARA_ESTAR_LISTA', 7),
+
+    /*
      * El largo máximo, en caracteres, del comentario opcional de la calificación del servicio. El contrato pide el
      * comentario y no le pone largo (NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo A #14): es un límite técnico,
      * configurable, para proteger la tabla (openspec/changes/historial-y-calificacion/design.md, "La calificación").

@@ -2,6 +2,7 @@
 // los cinco estados no viven aquí: llegan del servidor (estados-E01). El encabezado es el del mock A12 y la imagen
 // a12-seguimiento de la Propuesta 04.
 import { fechaEnTexto } from '../agenda/textos';
+import type { HoraLista } from './horaLista';
 import type { PasoALaVista } from './seguimiento';
 import { CADA_CUANTO_SE_CONSULTA_MS } from './useConsultaPeriodica';
 
@@ -29,6 +30,14 @@ const FRASE_DEL_ESTADO: Readonly<Record<string, string>> = {
 /** La frase del estado actual, o null si ese estado no lleva (estados-E33). */
 export function fraseDelEstado(codigo: string): string | null {
   return FRASE_DEL_ESTADO[codigo] ?? null;
+}
+
+/**
+ * "La lavandería tendrá lista tu ropa el viernes 4 de diciembre a las 17:00." (estados-E37): lo que prometió al aceptar el
+ * pedido, en la hora de la plaza. Dice quién lo promete: la hora la pone cada lavandería (Orden de Cambio 3, punto VIII).
+ */
+export function cuandoEstaraLista({ fecha, hora }: HoraLista): string {
+  return `La lavandería tendrá lista tu ropa el ${fechaEnTexto(fecha)} a las ${hora}.`;
 }
 
 /**

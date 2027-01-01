@@ -16,13 +16,25 @@ M = 5 h, L = 12 h.
 - [x] 2.2 pedidos-lavanderia-E05, pedidos-lavanderia-E06: consulta cada 30 segundos con la pantalla visible y pausa con la pantalla oculta, con temporizadores simulados — test: `movil/__tests__/pedidos-lavanderia/consulta-periodica.test.tsx` — tamaño M
 - [x] 2.3 pedidos-lavanderia-E07: aceptar desde la tarjeta y verla como aceptada — test: `movil/__tests__/pedidos-lavanderia/aceptar.test.tsx` — tamaño S
 - [x] 2.4 pedidos-lavanderia-E12, pedidos-lavanderia-E13: pantalla de rechazo con motivo obligatorio — test: `movil/__tests__/pedidos-lavanderia/rechazar.test.tsx` — tamaño S
-- [x] 2.5 pedidos-lavanderia-E19: "Aceptar" pide confirmación con el folio (`src/piezas/confirmar.ts`); con "Cancelar" no pasa nada (C-263, hallazgo A2 de la auditoría de la app) — test: `movil/__tests__/estados/confirmaciones-de-la-lavanderia.test.tsx` — tamaño S
+- [x] 2.5 pedidos-lavanderia-E19 (la pregunta la sustituye la pantalla de 2.8): "Aceptar" pide confirmación con el folio (`src/piezas/confirmar.ts`); con "Cancelar" no pasa nada (C-263, hallazgo A2 de la auditoría de la app) — test: `movil/__tests__/estados/confirmaciones-de-la-lavanderia.test.tsx` — tamaño S
 
 ## 2-bis. En tableta y en celular (C-314 y C-318)
 
 - [x] 2.6 pedidos-lavanderia-E20 y pedidos-lavanderia-E21: los pedidos activos en dos columnas en tableta; el rechazo y
   la recolección con el pedido a un lado; la asignación en una columna de lectura; en celular, como antes — test:
   `movil/__tests__/lavanderia/tableta.test.tsx` — tamaño S
+
+## 2-ter. La hora en que estará lista la ropa (Orden de Cambio 3, sin firmar; C-370)
+
+Se construyó antes de la firma por la excepción de C-370, en su propia rama. Su PR se abre por C-372.
+
+- [x] 2.7 pedidos-lavanderia-E24 a pedidos-lavanderia-E28, en el servidor: aceptar exige `fecha` y `hora`, las guarda en
+  `pedidos.estara_lista_en` junto con el estado y las responde en la hora de la plaza; `puede_estar_lista` dice cuáles
+  valen (`App\Pedidos\HoraLista`) — test: `servidor/tests/Feature/PedidosLavanderia/HoraListaTest.php` — tamaño M
+- [x] 2.8 pedidos-lavanderia-E19 y pedidos-lavanderia-E24 a pedidos-lavanderia-E28, en la app: la pantalla "Aceptar
+  pedido" con el día y la hora, y la hora en la tarjeta — test: `movil/__tests__/pedidos-lavanderia/aceptar.test.tsx`,
+  `movil/__tests__/estados/confirmaciones-de-la-lavanderia.test.tsx` y `movil/__tests__/lavanderia/tableta.test.tsx` —
+  tamaño M
 
 ## 3. Bloqueadas: no entran al sprint mientras su fila siga abierta
 

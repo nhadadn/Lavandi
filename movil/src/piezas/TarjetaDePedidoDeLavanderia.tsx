@@ -2,6 +2,7 @@
 // canvas/PedidoLavanderia.dc.html), para los pedidos activos del Módulo B (NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3,
 // Módulo B #2): arriba, "Pedido <folio>" y la insignia cuadrada de su estado operativo, con el nombre que le da el
 // servidor; debajo, la fecha y la ventana de recolección en la hora de la plaza y el servicio (pedidos-lavanderia-E03).
+// Desde que lo acepta, también el día y la hora en que dijo que estará lista la ropa (pedidos-lavanderia-E28).
 // El pedido que espera respuesta ofrece Rechazar y Aceptar, con la nota de que el rechazo pide el motivo. El aceptado
 // ofrece solo el botón del paso siguiente, el que da el servidor en "siguiente", con la acción: "Marcar como
 // recolectado", "Marcar como en proceso", "Marcar como listo" o "Marcar como en proceso de entrega" (Módulo B #3;
@@ -28,6 +29,7 @@ import { TEXTOS_DE_LA_ATENCION } from '../atencion/textos';
 import { marcarComo, pedidoConFolio } from '../estados/textos';
 import type { PedidoDeLaLavanderia } from '../pedidos-lavanderia/api';
 import {
+  listaParaEl,
   loQueLleva,
   recoleccionEnTexto,
   servicioEnTexto,
@@ -61,7 +63,7 @@ export function colorDelEstadoOperativo(codigo: string): string {
 
 interface Propiedades {
   pedido: PedidoDeLaLavanderia;
-  /** Aceptar el pedido que espera respuesta. */
+  /** Aceptar el pedido que espera respuesta: abre la hora en que estará lista. */
   alAceptar?: () => void;
   /** Rechazar el pedido que espera respuesta: abre el motivo. */
   alRechazar?: () => void;
@@ -96,6 +98,9 @@ export function TarjetaDePedidoDeLavanderia({
         />
       </View>
       <DatoConIcono icono="reloj" texto={recoleccionEnTexto(pedido)} />
+      {pedido.estara_lista ? (
+        <DatoConIcono icono="calendario" texto={listaParaEl(pedido.estara_lista)} testID="estara-lista" />
+      ) : null}
       <DatoConIcono icono="servicio" texto={servicioEnTexto(pedido)} />
       {loQueLleva(pedido) ? (
         <DatoConIcono icono="pedido" texto={loQueLleva(pedido) ?? ''} testID="lo-que-lleva" />

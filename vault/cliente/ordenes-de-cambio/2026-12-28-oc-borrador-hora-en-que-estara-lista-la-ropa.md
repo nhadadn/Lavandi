@@ -11,8 +11,9 @@ dueño: Nadir Hadad Navarrete
 28 de diciembre (C-365, [[acta-2026-12-29-tipo-de-vehiculo]]); esa primera versión, marcada BORRADOR, nombraba a Christian
 Emmanuel Leal Cupich. Esta nombra a Itzel Guadalupe Leal Cupich (C-25 y la Orden de Cambio 2 de Nadir) y es la 3 (C-367).
 La negocia y la envía Nadir. Los protocolos con el cliente siguen en
-borrador (DD-074). Mientras no esté firmada, nada de esto se construye (`NSV-2026-001-v8.pdf:8:Cláusula IV`;
-CLAUDE.md §2-bis). Desarrolla la opción (b) de [[DD-151]], que la lavandería ponga la hora; la recomendación de esa nota es la
+borrador (DD-074). Mientras no esté firmada, nada de esto se entrega ni se publica (`NSV-2026-001-v8.pdf:8:Cláusula IV`;
+CLAUDE.md §2-bis). Está construida en su propia rama por la excepción de C-370
+([[acta-2026-12-30-excepcion-orden-de-cambio-3]]); el punto VIII decía "se construye" y se corrigió ese día. Desarrolla la opción (b) de [[DD-151]], que la lavandería ponga la hora; la recomendación de esa nota es la
 (a), que la app la calcule, y no necesita Orden de Cambio.
 
 ---
@@ -73,7 +74,7 @@ ________ días hábiles, contados desde la firma de esta Orden de Cambio.
 
 ### VIII. Condiciones
 
-- Esta Orden de Cambio surte efectos cuando la firman todas las partes. Nada de lo que describe se construye antes.
+- Esta Orden de Cambio surte efectos cuando la firman todas las partes. Nada de lo que describe se entrega ni se publica antes.
 - La hora la promete cada lavandería y su cumplimiento depende de ella.
 - Lo que no se modifica aquí sigue como en el contrato y sus anexos.
 

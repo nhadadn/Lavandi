@@ -24,9 +24,11 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import type { HoraLista } from '../estados/horaLista';
 import type { PasoALaVista, Situacion } from '../estados/seguimiento';
 import {
   actualizadoHace,
+  cuandoEstaraLista,
   fraseDelEstado,
   pasoParaLeer,
   pedidoConFolio,
@@ -35,6 +37,7 @@ import {
 import { escalaDeTitular, letra } from '../tema/letra';
 import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import { BarraDeAvance } from './BarraDeAvance';
+import { DatoConIcono } from './DatoConIcono';
 import { colorDelEstado, fondoDe } from './InsigniaDeEstado';
 import { Panel } from './Panel';
 import { TituloDeSeccion } from './TituloDeSeccion';
@@ -46,13 +49,17 @@ interface Propiedades {
   lavanderia: string;
   /** Los cinco, en orden, con su situación y su hora. */
   pasos: readonly PasoALaVista[];
+  /** Cuándo dijo la lavandería que estará lista la ropa; se ve hasta que llega a Listo (estados-E37). */
+  estaraLista?: HoraLista | null;
   /** Cuándo llegó la última consulta, en milisegundos del reloj; sin ella no se dice (estados-E34). */
   actualizadoEn?: number | null;
 }
 
-export function SeguimientoDelPedido({ folio, lavanderia, pasos, actualizadoEn = null }: Propiedades) {
+export function SeguimientoDelPedido({ folio, lavanderia, pasos, estaraLista = null, actualizadoEn = null }: Propiedades) {
   const actual = pasos.find((paso) => paso.situacion === 'actual');
   const frase = actual ? fraseDelEstado(actual.codigo) : null;
+  // Ya lista, vale la hora en que de verdad llegó a Listo; cancelado, ese paso no está.
+  const faltaQueEsteLista = pasos.some(({ codigo, situacion }) => codigo === 'listo' && situacion === 'pendiente');
   return (
     <View style={estilos.seguimiento} testID="seguimiento">
       <View style={estilos.cabecera}>
@@ -72,6 +79,9 @@ export function SeguimientoDelPedido({ folio, lavanderia, pasos, actualizadoEn =
           <Text testID="frase-del-estado" style={[estilos.frase, letra('cuerpo', 'regular')]}>
             {frase}
           </Text>
+        ) : null}
+        {estaraLista && faltaQueEsteLista ? (
+          <DatoConIcono icono="calendario" texto={cuandoEstaraLista(estaraLista)} testID="estara-lista" />
         ) : null}
         <View style={estilos.barra}>
           <BarraDeAvance pasos={pasos} conNombres={false} />

@@ -543,6 +543,51 @@ describe('estados-E36: el estado se lee de lejos', () => {
   });
 });
 
+describe('estados-E37: cuándo estará lista la ropa', () => {
+  const ESTARA_LISTA = { instante: `2026-12-04T17:00:00${DESFASE}`, fecha: '2026-12-04', hora: '17:00' };
+
+  // Lo que prometió la lavandería al aceptar (Orden de Cambio 3), en la hora de la plaza; ya Listo, vale la hora real.
+  test.each(CASOS)('estados-E37 — (%s) con el pedido en %s, se dice solo hasta que llega a Listo', async (plataforma, _nombre, actual) => {
+    conElPedido({ ...pedidoEn(CINCO[actual].codigo), estara_lista: ESTARA_LISTA });
+
+    await abrirElSeguimiento(plataforma);
+
+    await screen.findByTestId('estado-actual');
+    if (['listo', 'entregado'].includes(CINCO[actual].codigo)) {
+      expect(screen.queryByTestId('estara-lista')).not.toBeOnTheScreen();
+    } else {
+      expect(screen.getByTestId('estara-lista')).toHaveTextContent(
+        'La lavandería tendrá lista tu ropa el viernes 4 de diciembre a las 17:00.',
+      );
+    }
+  });
+
+  test.each([
+    ['la lavandería todavía no lo acepta', { estara_lista: null }],
+    ['el servidor no la manda', {}],
+  ])('estados-E37 — si %s, no se dice nada', async (_caso, datos) => {
+    conElPedido({ ...pedidoEn('confirmado'), ...datos });
+
+    await abrirElSeguimiento('android');
+
+    await screen.findByTestId('estado-actual');
+    expect(screen.queryByTestId('estara-lista')).not.toBeOnTheScreen();
+  });
+
+  test('estados-E37 — en un pedido cancelado tampoco se dice', async () => {
+    conElPedido({
+      ...pedidoEn('confirmado'),
+      estado: { codigo: 'cancelado', nombre: 'Cancelado', visible_usuario: false },
+      estara_lista: ESTARA_LISTA,
+    });
+
+    await abrirElSeguimiento('ios');
+
+    await screen.findByTestId('estado-actual');
+    expect(screen.queryByTestId('estara-lista')).not.toBeOnTheScreen();
+  });
+});
+
 describe('estados-E34: hace cuánto se consultó', () => {
   test.each(PLATAFORMAS)('estados-E34 — (%s) al llegar el pedido dice "Actualizado hace 0 s · se consulta cada 30 s"', async (plataforma) => {
     await abrirElSeguimiento(plataforma);

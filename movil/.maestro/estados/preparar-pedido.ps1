@@ -142,7 +142,10 @@ try {
     Artisan @('pago:cobro-de-prueba', $pedido.id_publico, $Monto)
     Artisan @('pago:simular-aviso', $pedido.id_publico, 'aprobado')
 
-    $aceptado = (Llamar 'Post' "/lavanderia/pedidos/$($pedido.id_publico)/aceptar" $tokenDeLaLavanderia).pedido
+    # Al aceptar, la lavandería dice cuándo estará lista la ropa: la primera hora que le ofrece el servidor.
+    $porResponder = (Llamar 'Get' "/lavanderia/pedidos/$($pedido.id_publico)" $tokenDeLaLavanderia).pedido
+    $lista = $porResponder.puede_estar_lista.desde
+    $aceptado = (Llamar 'Post' "/lavanderia/pedidos/$($pedido.id_publico)/aceptar" $tokenDeLaLavanderia @{ fecha = $lista.fecha; hora = $lista.hora }).pedido
     if ($aceptado.estado.codigo -ne 'aceptado') { throw "La lavandería no aceptó el pedido: quedó en $($aceptado.estado.codigo)." }
 
     # Lo que ve el usuario: Confirmado, con el siguiente paso, Recolectado, pendiente.

@@ -10,6 +10,7 @@ use App\Models\PedidoPrenda;
 use App\Models\PedidoServicio;
 use App\Models\Reembolso;
 use App\Pedidos\CancelacionDelPedido;
+use App\Pedidos\HoraLista;
 use App\Pedidos\PagoPendiente;
 use App\Pedidos\PlazoDeCancelacion;
 use Carbon\CarbonImmutable;
@@ -104,6 +105,8 @@ class PedidoResource extends JsonResource
                 'hora_inicio' => $inicio->format('H:i'),
                 'hora_fin' => $fin->format('H:i'),
             ],
+            // Cuándo dijo la lavandería, al aceptarlo, que estará lista la ropa; null si no lo ha dicho (estados-E37).
+            'estara_lista' => HoraLista::paraLaApp($this->resource),
             'recogida' => self::direccion($direcciones[PedidoDireccion::RECOLECCION]),
             'entrega' => self::direccion($direcciones[PedidoDireccion::ENTREGA]),
             // El precio estimado por kilos (C-296); el envío espera DD-019 y DD-025.

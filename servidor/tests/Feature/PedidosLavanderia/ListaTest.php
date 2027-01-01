@@ -124,6 +124,10 @@ class ListaTest extends TestCase
                 'hora_inicio' => '11:00',
                 'hora_fin' => '12:00',
             ],
+            // Todavía no dice cuándo estará lista; puede poner desde la hora en punto que sigue a la recolección
+            // (pedidos-lavanderia-E26).
+            'estara_lista' => null,
+            'puede_estar_lista' => ['desde' => ['fecha' => self::JUEVES_DE_PRUEBA, 'hora' => '13:00'], 'hasta' => '2026-12-10'],
             // Sin repartidor todavía, y se le puede asignar uno (repartidor-E41 y E42).
             'repartidor' => null,
             'asignable' => true,

@@ -71,17 +71,20 @@ Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo B #2` ("Acept
 
 #### Scenario: pedidos-lavanderia-E07 — La lavandería acepta un pedido
 - **DADO** un pedido confirmado que espera la respuesta de la lavandería
-- **CUANDO** la lavandería toca Aceptar
+- **CUANDO** la lavandería toca Aceptar, dice cuándo estará lista la ropa (pedidos-lavanderia-E24) y lo manda
 - **ENTONCES** el servidor guarda el pedido como aceptado, con la hora
 - **Y** el pedido sigue en la lista como aceptado, ya sin Aceptar ni Rechazar
 
 Criterio: A43-6
 
-#### Scenario: pedidos-lavanderia-E19 — Aceptar pide confirmación con el folio
+#### Scenario: pedidos-lavanderia-E19 — Aceptar no se manda al primer toque
 - **DADO** un pedido confirmado que espera la respuesta de la lavandería
 - **CUANDO** la lavandería toca Aceptar
-- **ENTONCES** la app pregunta "¿Aceptar el pedido <folio>?" y solo lo acepta si lo confirma
-- **Y** con "Cancelar" no manda nada y el pedido sigue esperando su respuesta
+- **ENTONCES** la app abre la pantalla "Aceptar pedido", con el pedido y su folio, que pide cuándo estará lista la ropa, y
+  no manda nada
+- **Y** con "Atrás" vuelve a la lista sin mandar nada y el pedido sigue esperando su respuesta
+
+Hasta C-370 era una pregunta con el folio; la pantalla de la hora la sustituye, como la de las fotos en Recolectado.
 
 Cita: B → `vault/evidencias/auditoria/auditoria-de-la-app-2026-12-07.md` (rama `reporte-cliente/lavandi`), hallazgo A2: "Aceptar" cambia el pedido al primer toque; C → C-263 (`vault/meta/actas/acta-2026-12-07-stripe-y-papeles.md`): "3. si fixea"
 
@@ -113,6 +116,49 @@ SIN RESPUESTA — bloquea: pedidos-lavanderia-E10 (BR-26; DD-103)
   recolección
 
 SIN RESPUESTA — bloquea: pedidos-lavanderia-E11 (DD-078, pregunta 4)
+
+### Requirement: El día y la hora en que estará lista la ropa
+Al aceptar un pedido, la lavandería DEBE (MUST) decir el día y la hora en que estará lista la ropa. Sin ese dato, el
+servidor NO DEBE (MUST NOT) aceptarlo. La lavandería DEBE (MUST) verlos en su lista de pedidos.
+
+Cita: Orden de Cambio 3, punto I (`vault/cliente/ordenes-de-cambio/2026-12-28-oc-borrador-hora-en-que-estara-lista-la-ropa.md`),
+**SIN FIRMAR** al 2026-12-30. Se construyó antes de la firma por la excepción de C-370, y su PR se abre por C-372.
+
+No entran, como dice su punto II: la hora de llegada a la casa, la hora en que empieza el lavado, cambiarla después de
+aceptar, avisos nuevos al teléfono ni sanciones por atraso.
+
+#### Scenario: pedidos-lavanderia-E24 — Acepta con el día y la hora
+- **DADO** un pedido confirmado que espera la respuesta de la lavandería
+- **CUANDO** la lavandería elige el día y la hora en que estará lista la ropa y toca "Aceptar pedido"
+- **ENTONCES** el servidor guarda juntos el estado aceptado y ese día y esa hora, en la hora de la plaza
+- **Y** la app vuelve a la lista, con el pedido aceptado y su hora
+
+#### Scenario: pedidos-lavanderia-E25 — Sin el día y la hora no se acepta
+- **DADO** un pedido confirmado que espera la respuesta de la lavandería
+- **CUANDO** falta el día o la hora
+- **ENTONCES** la app no deja tocar el botón, que dice "Elige el día y la hora"
+- **Y** el servidor rechaza la petición, como la de una app sin actualizar, y el pedido no cambia
+
+#### Scenario: pedidos-lavanderia-E26 — Solo vale una hora posible
+- **DADO** un pedido confirmado que espera la respuesta de la lavandería
+- **CUANDO** la hora ya pasó, no es posterior a la ventana de recolección o está más lejos que el último día permitido
+- **ENTONCES** el servidor la rechaza, dice por qué y el pedido no cambia
+- **Y** la app solo ofrece horas en punto que valen, desde la primera y hasta el último día que le dice el servidor
+
+PROVISIONAL, de Claude: la Orden de Cambio no dice cada cuánto se elige la hora ni hasta qué día. La app ofrece horas en
+punto y el tope son siete días después de la recolección (`pedidos.dias_para_estar_lista`). Lo confirma EL CLIENTE
+(DD-151).
+
+#### Scenario: pedidos-lavanderia-E27 — La hora no cambia después de aceptar
+- **DADO** un pedido que la lavandería ya aceptó con su hora
+- **CUANDO** intenta aceptarlo otra vez con otra hora
+- **ENTONCES** el servidor responde que ya fue respondido y conserva la primera
+
+#### Scenario: pedidos-lavanderia-E28 — La lista muestra la hora prometida
+- **DADO** una lavandería con pedidos aceptados
+- **CUANDO** abre su lista de pedidos
+- **ENTONCES** cada uno dice "Lista para el <día>, <hora>"
+- **Y** el que espera su respuesta, y el que se aceptó antes de este cambio, no dicen nada
 
 ### Requirement: Rechazar un pedido con motivo
 La lavandería DEBE (MUST) poder rechazar un pedido confirmado que espera su respuesta solo si escribe un motivo. El

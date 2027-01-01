@@ -104,6 +104,18 @@ describe('pedidos-lavanderia-E20: los pedidos activos en tableta', () => {
     expect(derecha.getByRole('button', { name: 'Escribe el motivo' })).toBeOnTheScreen();
   });
 
+  test('pedidos-lavanderia-E20 — aceptar pone la tarjeta del pedido de un lado y la hora en que estará lista del otro', async () => {
+    enTableta();
+    await abrirLosPedidos();
+    await fireEvent.press(tarjeta(NUEVO.id_publico).getByRole('button', { name: 'Aceptar' }));
+    await screen.findByRole('header', { name: '¿Cuándo estará lista la ropa?' });
+
+    const { izquierda, derecha } = lados();
+    expect(izquierda.getByTestId(`pedido-${NUEVO.id_publico}`)).toBeOnTheScreen();
+    expect(derecha.getByTestId('selector-de-dia-y-hora')).toBeOnTheScreen();
+    expect(derecha.getByRole('button', { name: 'Elige el día y la hora' })).toBeOnTheScreen();
+  });
+
   test('pedidos-lavanderia-E20 — la recolección pone la tarjeta del pedido de un lado y las fotos del otro', async () => {
     enTableta();
     await abrirLaRecoleccion();

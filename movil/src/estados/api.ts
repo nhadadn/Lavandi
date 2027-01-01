@@ -9,6 +9,7 @@
 import { pedir, pedirConEstado, type Falla, type Resultado } from '../configuracion/api';
 import { esObjeto } from '../configuracion/lectura';
 import { leerPorPagar, type PagoPorHacer } from '../pago/porPagar';
+import { leerHoraLista, type HoraLista } from './horaLista';
 
 /**
  * El contrato de la consulta con el servidor, en un solo lugar para ajustarlo: GET <ruta>/<id_publico>, con la sesión,
@@ -86,6 +87,8 @@ export interface PedidoEnSeguimiento {
   /** Los cinco del contrato, en su orden (estados-E01). */
   seguimiento: PasoDelSeguimiento[];
   lavanderia: { nombre: string };
+  /** Cuándo dijo la lavandería, al aceptarlo, que estará lista la ropa; null si no lo ha dicho (estados-E37). */
+  estara_lista: HoraLista | null;
   /** Si se puede cancelar; null si el servidor no lo dice. */
   cancelacion: CancelacionDelPedido | null;
   /** La devolución de su pago, si se canceló o se rechazó; null si no hay. */
@@ -144,6 +147,7 @@ function leerPedido(datos: unknown): PedidoEnSeguimiento | null {
     estado,
     seguimiento: seguimiento as PasoDelSeguimiento[],
     lavanderia: { nombre: datos.lavanderia.nombre },
+    estara_lista: leerHoraLista(datos.estara_lista),
     cancelacion,
     reembolso,
     rechazo,

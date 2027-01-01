@@ -5,12 +5,11 @@
 // Sin pedidos, un mensaje neutro; si la lista no llega, sin escenario propio, los mensajes generales de la app, como
 // "Mis pedidos".
 //
-// El pedido que espera respuesta se acepta desde su tarjeta (pedidos-lavanderia-E07): la tarjeta se bloquea mientras se
-// manda y se pone al día con la respuesta. Si el pedido ya fue respondido (409), el mensaje del servidor va arriba de
-// la lista y la lista se vuelve a consultar (pedidos-lavanderia-E08). "Rechazar" abre el rechazo, que pide el motivo
-// (pedidos-lavanderia-E12 y E13). El pedido aceptado ofrece solo el botón de su paso siguiente, que se manda igual que
-// Aceptar (estados-E06); si ya no es el paso siguiente (409), el mensaje va arriba y la lista se vuelve a consultar.
-// Aceptar y los botones piden antes su confirmación, con el folio (pedidos-lavanderia-E19 y estados-E27). "Marcar como
+// En el pedido que espera respuesta, "Aceptar" abre la pantalla que pide cuándo estará lista la ropa
+// (pedidos-lavanderia-E07 y E24) y "Rechazar", la que pide el motivo (pedidos-lavanderia-E12 y E13). El pedido aceptado
+// ofrece solo el botón de su paso siguiente (estados-E06): la tarjeta se bloquea mientras se manda y se pone al día con
+// la respuesta; si ya no es el paso siguiente (409), el mensaje del servidor va arriba de la lista y la lista se vuelve a
+// consultar. Los botones piden antes su confirmación, con el folio (estados-E27). "Marcar como
 // recolectado" no se manda desde la tarjeta: abre la recolección, que pide las fotos de lo que recolecta antes de
 // marcarlo (C-263; estados-E25).
 //
@@ -48,6 +47,7 @@ import { consultarCerradosDeLaLavanderia } from '../../../src/pedidos-lavanderia
 import { pedidosPorFiltro, type FiltroDeLaLavanderia } from '../../../src/pedidos-lavanderia/filtros';
 import {
   RUTA_DE_LA_ASIGNACION_DE_VARIOS,
+  rutaDeLaAceptacion,
   rutaDeLaAsignacion,
   rutaDeLaRecoleccion,
   rutaDelRechazo,
@@ -152,7 +152,7 @@ export default function PedidosDeLaLavanderia() {
             key={pedido.id_publico}
             pedido={pedido}
             enviando={acciones.enviandoEl(pedido)}
-            alAceptar={() => acciones.aceptar(pedido)}
+            alAceptar={() => router.push(rutaDeLaAceptacion(pedido.id_publico))}
             alRechazar={() => router.push(rutaDelRechazo(pedido.id_publico))}
             alAsignar={() => router.push(rutaDeLaAsignacion(pedido.id_publico))}
             alAvanzar={() =>

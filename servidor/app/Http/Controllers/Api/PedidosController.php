@@ -87,6 +87,11 @@ use Illuminate\Support\Str;
  *         "hora_inicio": "11:00",
  *         "hora_fin": "12:00"
  *       },
+ *       "estara_lista": null | {                      cuándo dijo la lavandería, al aceptarlo, que estará lista la ropa,
+ *         "instante": "2026-12-04T17:00:00-06:00",    en la hora de la plaza (estados-E37); null si no lo ha dicho
+ *         "fecha": "2026-12-04",
+ *         "hora": "17:00"
+ *       },
  *       "recogida": {                                 la copia que guardó el pedido, no la dirección guardada
  *         "alias": "Casa" | null,
  *         "calle": "Calle Ejemplo" | null,

@@ -5,7 +5,7 @@
 // y las dos direcciones con "Abrir en el mapa"; antes de aceptarlo, nada. El repartidor que aceptó su oferta ve el
 // contacto, y sus direcciones llevan "Abrir en el mapa"; antes de aceptarla, nada. El mapa es el de Apple en iPhone y la
 // app de mapas del teléfono en Android. Se abre la app real con el servidor simulado de cada módulo.
-import { fireEvent, screen, within } from 'expo-router/testing-library';
+import { fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 import { Linking } from 'react-native';
 
 import {
@@ -86,6 +86,9 @@ describe('pedidos-lavanderia-E04: la lavandería ve al cliente y sus direcciones
     expect(tarjeta(NUEVO.id_publico).queryByText(CLIENTE_DE_PRUEBA.nombre)).not.toBeOnTheScreen();
 
     await fireEvent.press(tarjeta(NUEVO.id_publico).getByRole('button', { name: 'Aceptar' }));
+    await fireEvent.press(await screen.findByRole('radio', { name: '17:00' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Aceptar pedido' }));
+    await waitFor(() => expect(screen).toHavePathname(PEDIDOS_DE_LA_LAVANDERIA));
 
     expect(await tarjeta(NUEVO.id_publico).findByText(CLIENTE_DE_PRUEBA.nombre)).toBeOnTheScreen();
   });
