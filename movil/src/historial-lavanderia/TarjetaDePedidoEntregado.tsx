@@ -13,7 +13,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { pedidoConFolio } from '../estados/textos';
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import type { PedidoEntregado } from './api';
 import {
   calificacionRecibidaEnTexto,
@@ -57,10 +58,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[1],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   folio: {
     color: color.semantico.texto,

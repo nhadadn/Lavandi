@@ -8,16 +8,17 @@
 // llega en la ruta (./rutas.ts, rutaDeAyuda). No es uno de los seis componentes del design system: se arma con las
 // piezas y los tokens (ADR-0013).
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { errorDeCampo } from '../acceso/mensajes';
 import { Boton } from '../piezas/Boton';
 import { CampoDeTexto } from '../piezas/CampoDeTexto';
+import { Grupo } from '../piezas/Grupo';
 import { MensajeDeError } from '../piezas/MensajeDeError';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { useSesion } from '../sesion/ProveedorDeSesion';
 import { letra } from '../tema/letra';
-import { color, espaciado, tipografia } from '../tema/theme';
+import { color, tipografia } from '../tema/theme';
 import { enviarReporte, type FallaDelReporte } from './api';
 import { mensajeDelReporte, sobreElPedido, TEXTOS_DEL_PERFIL_DE_USUARIO as TEXTOS } from './textos';
 
@@ -58,7 +59,7 @@ export function FormularioDeReporte({ pedido, folio }: Propiedades) {
   }
 
   return (
-    <View style={estilos.seccion} testID="soporte-reporte">
+    <Grupo testID="soporte-reporte">
       <TituloDeSeccion>{TEXTOS.tituloDelReporte}</TituloDeSeccion>
       {pedido ? <Text style={[estilos.pedido, letra('cuerpo', 'semifuerte')]}>{sobreElPedido(folio)}</Text> : null}
       <CampoDeTexto
@@ -78,14 +79,11 @@ export function FormularioDeReporte({ pedido, folio }: Propiedades) {
       <Boton ocupado={enviando} onPress={enviar}>
         {TEXTOS.enviarReporte}
       </Boton>
-    </View>
+    </Grupo>
   );
 }
 
 const estilos = StyleSheet.create({
-  seccion: {
-    gap: espaciado[3],
-  },
   pedido: {
     color: color.semantico.texto,
     fontSize: tipografia.escala.cuerpo,

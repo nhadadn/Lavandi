@@ -14,6 +14,7 @@ import { useRegresar } from '../src/navegacion/regresar';
 import { Boton } from '../src/piezas/Boton';
 import { CampoDeTexto } from '../src/piezas/CampoDeTexto';
 import { FallaConReintento } from '../src/piezas/FallaConReintento';
+import { Panel } from '../src/piezas/Panel';
 import { Pantalla } from '../src/piezas/Pantalla';
 import { Presentacion } from '../src/piezas/Presentacion';
 
@@ -57,21 +58,23 @@ export default function RecuperarContrasena() {
         texto="Escribe tu correo. Te enviamos un enlace para crear una contraseña nueva."
         alineacion="inicio"
       />
-      <CampoDeTexto
-        nombre="correo"
-        etiqueta="Correo electrónico"
-        tipo="correo"
-        valor={correo}
-        alCambiar={setCorreo}
-        error={errorDeCampo(falla, 'correo')}
-      />
-      <FallaConReintento
-        texto={falla ? mensajeGeneral(falla, ['correo']) : undefined}
-        alReintentar={falla?.motivo === 'sin-conexion' ? enviar : undefined}
-      />
-      <Boton ocupado={enviando} onPress={enviar}>
-        Enviar enlace
-      </Boton>
+      <Panel>
+        <CampoDeTexto
+          nombre="correo"
+          etiqueta="Correo electrónico"
+          tipo="correo"
+          valor={correo}
+          alCambiar={setCorreo}
+          error={errorDeCampo(falla, 'correo')}
+        />
+        <FallaConReintento
+          texto={falla ? mensajeGeneral(falla, ['correo']) : undefined}
+          alReintentar={falla?.motivo === 'sin-conexion' ? enviar : undefined}
+        />
+        <Boton ocupado={enviando} onPress={enviar}>
+          Enviar enlace
+        </Boton>
+      </Panel>
     </Pantalla>
   );
 }

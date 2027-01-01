@@ -34,7 +34,9 @@ use Illuminate\Http\JsonResponse;
  *           "longitud": -119.5,
  *           "distancia_metros": 2190,                     en línea recta desde el punto, entero, en metros
  *           "calificacion_promedio": 4.8 | null,          de 1 a 5, con dos decimales; null sin calificaciones
- *           "numero_de_calificaciones": 5
+ *           "numero_de_calificaciones": 5,
+ *           "foto": { "url": "https://…firmada…", "vence_en": "2026-12-29T18:00:00Z" } | null
+ *                                                         la principal, como en el perfil; null sin fotos (cercanas-E29)
  *         }
  *       ],                                              vacía, sin error, si no hay ninguna (cercanas-E11)
  *       "en_zona_de_servicio": true | false             false si el punto no cae en la zona activa de ninguna

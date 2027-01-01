@@ -86,9 +86,9 @@ revisar. Usa tablas de otros cambios (`vault/arquitectura/modelo-de-datos.md`, c
 | `lavanderia_horarios` | Solo cuando DD-083 y DD-078 respondan: el horario como parte de "activa" o de "disponibilidad" (cercanas-E09, E13, E19) | `perfil-de-lavanderia`, tarea 1.1 |
 | `zonas` | El límite de cercanía provisional (cercanas-E08; C-293): el punto se resuelve a la plaza activa cuya zona activa lo contiene, con `App\Plazas\ResolucionDePunto`, y solo salen sus lavanderías | `plazas-y-zonas` |
 
-- **`lavanderia_servicios` y `lavanderia_fotos` no se leen aquí:** según cercanas-E12, la tarjeta lleva nombre,
-  distancia y calificación. Si debe llevar foto o precio, es pregunta de pantalla para Arthur, y se leerían de esas dos
-  tablas, de `perfil-de-lavanderia`.
+- **`lavanderia_fotos` se lee para la foto principal** de cada tarjeta (cercanas-E29; C-362). La tabla es de
+  `perfil-de-lavanderia`.
+- **`lavanderia_servicios` no se lee aquí:** la tarjeta lleva nombre, distancia y calificación (cercanas-E12), no precio.
 - **Sin trigger:** este cambio no crea tablas.
 - **El orden con `perfil-de-lavanderia`:** ver Open Questions.
 

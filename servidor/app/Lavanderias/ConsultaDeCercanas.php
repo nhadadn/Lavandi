@@ -3,6 +3,7 @@
 namespace App\Lavanderias;
 
 use App\Agenda\Disponibilidad;
+use App\Fotos\AlmacenDeFotos;
 use App\Models\Lavanderia;
 use App\Plazas\ResolucionDePunto;
 use Illuminate\Database\Eloquent\Builder;
@@ -42,6 +43,7 @@ final class ConsultaDeCercanas
     public function __construct(
         private readonly ResolucionDePunto $resolucion,
         private readonly Disponibilidad $disponibilidad,
+        private readonly AlmacenDeFotos $fotos,
     ) {}
 
     /**
@@ -72,6 +74,15 @@ final class ConsultaDeCercanas
             ->whereNotNull('id_lavanderias')
             ->groupBy('id_lavanderias');
 
+        // La principal es la de menor orden, como en el perfil (App\Lavanderias\FotosDeLaLavanderia::principal()). Va en
+        // la misma consulta, para no pedir una por lavandería (cercanas-E29).
+        $fotoPrincipal = DB::table('lavanderia_fotos')
+            ->select('ruta')
+            ->whereColumn('lavanderia_fotos.id_lavanderias', 'lavanderias.id_lavanderias')
+            ->orderBy('orden')
+            ->orderBy('id_lavanderia_fotos')
+            ->limit(1);
+
         $lavanderias = Lavanderia::query()
             ->visiblesParaElUsuario()
             ->where('lavanderias.id_plazas', $enPlaza->plaza->getKey())
@@ -82,6 +93,7 @@ final class ConsultaDeCercanas
             ->selectRaw("round(ST_Distance(lavanderias.ubicacion, {$punto}))::integer as distancia_metros")
             ->selectRaw('resumen.promedio as calificacion_promedio')
             ->selectRaw('coalesce(resumen.numero, 0) as numero_de_calificaciones')
+            ->selectSub($fotoPrincipal, 'ruta_de_la_foto')
             // ST_DWithin usa el índice GiST de la ubicación. El metro de más deja pasar lo que se redondea hacia abajo;
             // la comparación exacta es la de afuera, sobre la distancia redondeada.
             ->when($distanciaMaximaMetros !== null, fn (Builder $consulta) => $consulta->whereRaw(
@@ -114,6 +126,7 @@ final class ConsultaDeCercanas
                     ? null
                     : round((float) $fila->calificacion_promedio, 2),
                 numeroDeCalificaciones: (int) $fila->numero_de_calificaciones,
+                foto: $fila->ruta_de_la_foto === null ? null : $this->fotos->urlFirmada($fila->ruta_de_la_foto),
             ));
 
         if ($soloDisponibles) {

@@ -47,6 +47,7 @@ const UNO: LavanderiaCercana = {
   distancia_metros: 800,
   calificacion_promedio: 4.5,
   numero_de_calificaciones: 3,
+  foto: null,
 };
 const DOS: LavanderiaCercana = {
   id_publico: '01JD00000000000000000000M2',
@@ -56,6 +57,7 @@ const DOS: LavanderiaCercana = {
   distancia_metros: 1500,
   calificacion_promedio: null,
   numero_de_calificaciones: 0,
+  foto: null,
 };
 
 function enPlataforma(plataforma: 'ios' | 'android', { conLlave }: { conLlave: boolean }) {

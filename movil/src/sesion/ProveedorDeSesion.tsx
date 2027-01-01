@@ -14,6 +14,9 @@
 // Con la app abierta, un 401 de cualquier pantalla cierra la sesión con cerrarVencida(): solo si llegó con el token de
 // la sesión abierta, y una vez, aunque lo reciban dos consultas a la vez o llegue tarde, cuando ya es otra sesión (A12
 // de la auditoría del 2026-12-07; C-263). Lo usan src/sesion/VigilanteDeLaSesion.tsx y el cliente de la administración.
+//
+// Si el servidor ya no reconoce la sesión, al abrir la app o con ella abierta, el inicio de sesión lo dice: sin el aviso,
+// quien pasó su tope sin uso se encuentra fuera sin saber por qué (registro-E42; C-368).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { cerrarSesionEnServidor, consultarCuentaConEstado } from '../acceso/api';
@@ -38,8 +41,11 @@ interface SesionAbierta {
   modulo: Modulo;
 }
 
-/** Lo que encontró la app al abrirse: la sesión que sigue, ninguna, o una de una cuenta que no usa la app. */
-type Lectura = SesionAbierta | 'sin-sesion' | 'sin-acceso';
+/**
+ * Lo que encontró la app al abrirse: la sesión que sigue, ninguna, una que el servidor ya no reconoce o una de una cuenta
+ * que no usa la app.
+ */
+type Lectura = SesionAbierta | 'sin-sesion' | 'vencida' | 'sin-acceso';
 
 // Lo que hace "Cerrar sesión" fuera del teléfono: pide al servidor revocar el token, con el token de Firebase que la app
 // registró con la sesión para que lo borre (avisos-E05), y a Google cerrar su sesión, para que la siguiente entrada con
@@ -72,7 +78,7 @@ async function leerSesionVigente(puedeBorrar: () => boolean): Promise<Lectura> {
     if (puedeBorrar()) {
       await borrarDelTelefono();
     }
-    return 'sin-sesion';
+    return 'vencida';
   }
 
   const guardado = await leerRol();
@@ -109,7 +115,10 @@ export interface Sesion {
   token: string | null;
   /** El módulo al que entra la cuenta de la sesión (registro-E33); null sin sesión. */
   modulo: Modulo | null;
-  /** Por qué la app cerró una sesión por su cuenta: la cuenta no usa la app. La pantalla de entrada lo muestra. */
+  /**
+   * Por qué la app cerró una sesión por su cuenta: la cuenta no usa la app o el servidor ya no reconoce la sesión. La
+   * pantalla de entrada lo muestra.
+   */
   aviso: string | null;
   /**
    * Guarda el token y el rol de una sesión nueva y la abre. Devuelve el módulo al que entra la cuenta. Si la cuenta no
@@ -154,6 +163,8 @@ export function ProveedorDeSesion({ children }: { children: ReactNode }) {
           setAbierta(typeof lectura === 'string' ? null : lectura);
           if (lectura === 'sin-acceso') {
             setAviso(MENSAJES.sinAccesoALaApp);
+          } else if (lectura === 'vencida') {
+            setAviso(MENSAJES.sesionCerrada);
           }
         }
         if (montado) {
@@ -210,6 +221,7 @@ export function ProveedorDeSesion({ children }: { children: ReactNode }) {
       } catch {
         // El teléfono no pudo borrar el token, pero la app ya quedó sin sesión: se sale igual, como en "Cerrar sesión".
       }
+      setAviso(MENSAJES.sesionCerrada);
       return true;
     },
     [cerrar],

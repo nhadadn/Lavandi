@@ -176,7 +176,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: espaciado[2],
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
   },
   cerrarPresionado: {
     backgroundColor: color.semantico.superficie_hundida,

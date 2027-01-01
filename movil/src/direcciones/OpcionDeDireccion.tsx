@@ -13,6 +13,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { letra } from '../tema/letra';
 import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import type { Direccion } from './api';
+import { TARJETA } from '../piezas/tarjeta';
 import { complementoEnTexto, senasEnTexto } from './textos';
 
 interface Propiedades {
@@ -65,11 +66,8 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: espaciado[3],
     paddingHorizontal: espaciado[4],
-    paddingVertical: espaciado[3],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    paddingVertical: espaciado[4],
+    ...TARJETA,
   },
   elegida: {
     borderColor: color.semantico.foco,

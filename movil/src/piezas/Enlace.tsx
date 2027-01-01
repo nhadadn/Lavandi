@@ -69,8 +69,9 @@ const estilos = StyleSheet.create({
     justifyContent: 'flex-start',
     gap: espaciado[1],
   },
+  // El azul oscuro de la marca: el de la acción no llega a 4.5:1 sobre la luz de fondo (base-E16).
   texto: {
-    color: color.semantico.accion,
+    color: color.semantico.accion_hover,
     fontSize: tipografia.escala.cuerpo,
     textDecorationLine: 'underline',
   },

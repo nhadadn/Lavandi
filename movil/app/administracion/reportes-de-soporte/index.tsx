@@ -33,7 +33,8 @@ import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
 import { Pestanas } from '../../../src/piezas/Pestanas';
 import { letra } from '../../../src/tema/letra';
-import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
+import { TARJETA } from '../../../src/piezas/tarjeta';
+import { accesibilidad, color, espaciado, tipografia } from '../../../src/tema/theme';
 
 export default function ReportesDeSoporte() {
   const router = useRouter();
@@ -160,10 +161,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   filaPresionada: {
     backgroundColor: color.semantico.superficie_hundida,

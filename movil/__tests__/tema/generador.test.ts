@@ -134,6 +134,12 @@ describe('ADR-0013: el script de tokens genera theme.ts', () => {
       expect(exportado.color.pedido).toEqual({ confirmado: '#0A0A02' });
     });
 
+    test('ADR-0013 — de los translúcidos pasa el valor del modo claro, con su transparencia, y los degradados pasan tal cual', () => {
+      expect(exportado.color.translucido).toEqual({ panel: '#0A0A04E0' });
+      expect(exportado.degradado).toEqual({ accion: 'linear-gradient(180deg, #0A0A05 0%, #0A0A06 100%)' });
+      expect(codigo).not.toContain('#0B0B04');
+    });
+
     test('ADR-0013 — la rampa neutra, los espacios, los radios, las sombras y los tiempos pasan tal cual', () => {
       const { color, espaciado, radio, elevacion, duracion } = exportado;
 
@@ -190,6 +196,7 @@ describe('ADR-0013: el script de tokens genera theme.ts', () => {
         grosor: exportado.grosor,
         alto: exportado.alto,
         elevacion: exportado.elevacion,
+        degradado: exportado.degradado,
         duracion: exportado.duracion,
         curva: exportado.curva,
         accesibilidad: exportado.accesibilidad,
@@ -215,6 +222,8 @@ describe('ADR-0013: el script de tokens genera theme.ts', () => {
       ['un color no es hexadecimal', ['color', 'semantico', 'claro', 'fondo'], 'azul', 'color.semantico.claro.fondo'],
       ['a un color de marca le falta el hexadecimal', ['color', 'marca', 'primario', 'hex'], undefined, 'color.marca.primario.hex'],
       ['a un estado le falta el modo claro', ['color', 'estado', 'exito', 'claro'], undefined, 'color.estado.exito.claro'],
+      ['a un translúcido le falta su transparencia', ['color', 'translucido', 'panel', 'claro'], '#0A0A04', 'color.translucido.panel.claro'],
+      ['faltan los degradados', ['degradado'], undefined, 'degradado'],
       ['una medida no es número', ['espaciado', '1'], '4px', 'espaciado.1'],
       ['un espaciado de letra no está en em', ['tipografia', 'espaciado_letra', 'titular'], '1px', 'tipografia.espaciado_letra.titular'],
       ['una curva no es cubic-bezier', ['curva', 'estandar'], 'ease-in', 'curva.estandar'],
@@ -368,6 +377,7 @@ describe('ADR-0013: el script de tokens genera tokens.css, las variables CSS de 
       '--ds-color-estado-error: #0A0A03;',
       '--ds-color-semantico-fondo: #FAFAFA;',
       '--ds-color-semantico-texto: #101010;',
+      '--ds-color-translucido-panel: #0A0A04E0;',
       '--ds-color-pedido-confirmado: #0A0A02;',
       '--ds-color-marca-extendida-hueso: #F1F2F3;',
       '--ds-tipografia-familia-titulares: Fuente Uno, system-ui, sans-serif;',
@@ -388,6 +398,7 @@ describe('ADR-0013: el script de tokens genera tokens.css, las variables CSS de 
       '--ds-alto-boton-principal: 60px;',
       '--ds-elevacion-0: none;',
       '--ds-elevacion-1: 0 1px 2px rgba(0,0,0,.08);',
+      '--ds-degradado-accion: linear-gradient(180deg, #0A0A05 0%, #0A0A06 100%);',
       '--ds-duracion-rapida: 120ms;',
       '--ds-curva-estandar: cubic-bezier(.2,0,0,1);',
       '--ds-accesibilidad-contraste-minimo-texto-normal: 4.5;',

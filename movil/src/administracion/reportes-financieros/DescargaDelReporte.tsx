@@ -14,7 +14,8 @@ import { useState, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Boton } from '../../piezas/Boton';
-import { color, espaciado, grosor, radio } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { espaciado } from '../../tema/theme';
 import type { CodigoDelReporte, Granularidad } from '../descargas/api';
 import { PedirDescarga } from '../descargas/PedirDescarga';
 import { TEXTOS_DE_LAS_DESCARGAS } from '../descargas/textos';
@@ -86,10 +87,7 @@ const estilos = StyleSheet.create({
   // Como las tarjetas del módulo (.tarj).
   tarjeta: {
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   // Los dos botones en un renglón, del mismo ancho (.botones-fila).
   fila: {

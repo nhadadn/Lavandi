@@ -288,6 +288,23 @@ export const MUNICIPIOS = [
   { codigo: '10005', nombre: 'Durango', estado: { codigo: '10', nombre: 'Durango' } },
 ];
 
+/** Las colonias de dos códigos postales de prueba, cada una con su municipio (direcciones-E19). Otro no tiene. */
+const COLONIAS: Record<string, { nombre: string; tipo: string; municipio: { codigo: string; nombre: string } }[]> = {
+  '34000': [
+    { nombre: 'Zona Centro', tipo: 'Colonia', municipio: { codigo: '10005', nombre: 'Durango' } },
+    { nombre: 'Fraccionamiento de prueba', tipo: 'Fraccionamiento', municipio: { codigo: '10005', nombre: 'Durango' } },
+  ],
+  '27000': [{ nombre: 'Colonia de Torreón', tipo: 'Colonia', municipio: { codigo: '05035', nombre: 'Torreón' } }],
+};
+
+/** Una sugerencia de la calle y sus señas, como las da el servidor (direcciones-E21 y E22). */
+export interface SugerenciaDePrueba {
+  id_lugar: string;
+  principal: string;
+  secundario: string;
+  senas: Record<string, unknown>;
+}
+
 /** Los nombres de los tipos de servicio del catálogo del servidor (tipos_servicio). */
 const NOMBRES_DE_SERVICIO: Record<string, string> = {
   estandar: 'Lavado estándar',
@@ -443,6 +460,8 @@ export class ServidorDeLaLavanderia {
   misRepartidores: RepartidorPropioDePrueba[] = [];
   /** Quién reparte cada pedido, por su id_publico. */
   readonly asignaciones = new Map<string, RepartidorDelPedidoDePrueba>();
+  /** Lo que sugiere el servidor mientras se escribe la calle del negocio (alta-lavanderias-E42): por omisión, nada. */
+  sugerencias: SugerenciaDePrueba[] = [];
   /** Los días de asueto de su lavandería (agenda-E14 a E16). */
   asuetos: AsuetoDePrueba[] = copia(ASUETOS_DE_PRUEBA);
   /** Cuántos pedidos activos tiene con recolección cada día: cerrar ese día responde 409 (agenda-E16). */
@@ -497,6 +516,13 @@ export class ServidorDeLaLavanderia {
       .map(({ ruta, cuerpo }) => ({ ruta, cuerpo }));
   }
 
+  /** Lo que la app mandó al unir una lavandería (alta-lavanderias-E40). */
+  registrosDelSocio(): unknown[] {
+    return this.peticiones()
+      .filter(({ metodo, ruta }) => metodo === 'POST' && ruta === '/socio/registro')
+      .map(({ cuerpo }) => cuerpo);
+  }
+
   /** Lo que la app mandó a la lavandería de la cuenta: el registro y sus cambios, con su método y su cuerpo. */
   envios(): Pick<Peticion, 'metodo' | 'ruta' | 'cuerpo' | 'multipart'>[] {
     return this.peticiones()
@@ -511,6 +537,10 @@ export class ServidorDeLaLavanderia {
       return interceptada;
     }
     const { metodo, ruta, cuerpo, autorizacion } = peticion;
+    // Pública: quien une su lavandería crea su cuenta y abre su sesión (alta-lavanderias-E40).
+    if (metodo === 'POST' && ruta === '/socio/registro') {
+      return respuesta(201, { token: TOKEN, usuario: this.cuenta });
+    }
     if (metodo === 'POST' && ruta === '/sesion') {
       return respuesta(200, { token: TOKEN, usuario: this.cuenta });
     }
@@ -537,6 +567,22 @@ export class ServidorDeLaLavanderia {
     }
     if (this.cuenta.rol !== 'lavanderia') {
       return respuesta(403, { message: 'Esta cuenta no tiene acceso.' });
+    }
+    // La ayuda para la dirección del negocio (alta-lavanderias-E42 y E43).
+    const deColonias = /^\/codigos-postales\/(\d{5})\/colonias$/.exec(ruta);
+    if (metodo === 'GET' && deColonias) {
+      return respuesta(200, { codigo_postal: deColonias[1], colonias: COLONIAS[deColonias[1]] ?? [] });
+    }
+    if (metodo === 'GET' && ruta.startsWith('/direcciones/sugerencias/elegida?')) {
+      const id = new URLSearchParams(ruta.split('?')[1]).get('id_lugar');
+      return respuesta(200, { sugerencia: this.sugerencias.find(({ id_lugar }) => id_lugar === id)?.senas ?? {} });
+    }
+    if (metodo === 'GET' && ruta.startsWith('/direcciones/sugerencias?')) {
+      return respuesta(200, {
+        activo: true,
+        fuente: 'openstreetmap',
+        sugerencias: this.sugerencias.map(({ id_lugar, principal, secundario }) => ({ id_lugar, principal, secundario })),
+      });
     }
     if (ruta.startsWith(RUTA_DEL_SOCIO)) {
       return this.lavanderiaDelSocio(metodo, ruta, cuerpo);

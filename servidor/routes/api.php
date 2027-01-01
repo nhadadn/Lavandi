@@ -24,6 +24,7 @@ use App\Http\Controllers\Api\PerfilController;
 use App\Http\Controllers\Api\PerfilDeLavanderiaController;
 use App\Http\Controllers\Api\RecuperacionController;
 use App\Http\Controllers\Api\RegistroController;
+use App\Http\Controllers\Api\RegistroDeSocioController;
 use App\Http\Controllers\Api\RepartidorController;
 use App\Http\Controllers\Api\RepartidoresDeLaLavanderiaController;
 use App\Http\Controllers\Api\RepeticionesController;
@@ -41,9 +42,9 @@ use Illuminate\Support\Facades\Route;
  */
 
 // Públicas: las que abren una sesión (registro-e-inicio-de-sesion).
-// Las tres con su límite de intentos, como el inicio de sesión (B8 de la auditoría del 2026-12-07; C-263).
+// Todas con su límite de intentos, como el inicio de sesión (B8 de la auditoría del 2026-12-07; C-263).
 Route::post('registro', RegistroController::class)
-    ->middleware('throttle:registro')
+    ->middleware(['throttle:registro', 'throttle:registros-por-direccion'])
     ->name('registro');
 Route::post('sesion', [SesionController::class, 'iniciar'])
     ->middleware('throttle:inicio-de-sesion')
@@ -54,8 +55,12 @@ Route::post('sesion/google', SesionConGoogleController::class)
 // Pública: el registro del repartidor, que crea su cuenta pendiente de alta (repartidor-E01). El contrato está en el
 // controlador. Con su límite de intentos, como el registro.
 Route::post('repartidor/registro', [RepartidorController::class, 'registrar'])
-    ->middleware('throttle:registro-de-repartidor')
+    ->middleware(['throttle:registro-de-repartidor', 'throttle:registros-por-direccion'])
     ->name('repartidor.registro');
+// Pública: la cuenta del socio lavandería, que después registra su lavandería con su sesión (alta-lavanderias-E40).
+Route::post('socio/registro', RegistroDeSocioController::class)
+    ->middleware(['throttle:registro-de-socio', 'throttle:registros-por-direccion'])
+    ->name('socio.registro');
 
 // Pública: la petición del enlace de recuperación, con su límite por correo y por dirección (registro-E31).
 Route::post('contrasena/olvido', RecuperacionController::class)
@@ -90,6 +95,15 @@ Route::middleware(['auth:sanctum', 'autorizar:usuario,lavanderia,repartidor'])->
     // Sin where en el código postal a propósito: uno que no son cinco números responde 422, no 404 (direcciones-E20).
     Route::get('codigos-postales/{codigo_postal}/colonias', [CatalogoDelTerritorioController::class, 'colonias'])
         ->name('codigos-postales.colonias');
+});
+
+// Las sugerencias mientras se escribe la calle, y la elegida (C-292), con su límite por cuenta: en la dirección del pedido
+// y en la del negocio que registra o edita la lavandería (C-358; alta-lavanderias-E42). El contrato está en el controlador.
+Route::middleware(['auth:sanctum', 'autorizar:usuario,lavanderia', 'throttle:sugerencias-de-direccion'])->group(function () {
+    Route::get('direcciones/sugerencias', [SugerenciasDeDireccionController::class, 'paraElTexto'])
+        ->name('direcciones.sugerencias');
+    Route::get('direcciones/sugerencias/elegida', [SugerenciasDeDireccionController::class, 'elegida'])
+        ->name('direcciones.sugerencias.elegida');
 });
 
 // El token de Firebase del teléfono que recibe los avisos de la cuenta (avisos). El contrato está en el controlador; se
@@ -130,13 +144,6 @@ Route::middleware(['auth:sanctum', 'autorizar:usuario'])->group(function () {
     Route::get('direcciones/sugerencia-del-punto', [SugerenciasDeDireccionController::class, 'delPunto'])
         ->middleware('throttle:sugerencia-del-punto')
         ->name('direcciones.sugerencia-del-punto');
-    // Las sugerencias mientras se escribe la calle, y la elegida (C-292), con su límite por cuenta.
-    Route::get('direcciones/sugerencias', [SugerenciasDeDireccionController::class, 'paraElTexto'])
-        ->middleware('throttle:sugerencias-de-direccion')
-        ->name('direcciones.sugerencias');
-    Route::get('direcciones/sugerencias/elegida', [SugerenciasDeDireccionController::class, 'elegida'])
-        ->middleware('throttle:sugerencias-de-direccion')
-        ->name('direcciones.sugerencias.elegida');
     // Una dirección de la cuenta, por su ULID. La de otra cuenta responde igual que una que no existe (direcciones-E14).
     Route::get('direcciones/{direccion}', [DireccionesController::class, 'mostrar'])
         ->whereUlid('direccion')
@@ -218,7 +225,7 @@ Route::middleware(['auth:sanctum', 'autorizar:lavanderia'])->prefix('socio')->gr
         ->name('socio.lavanderias.repartidores.lista');
     Route::post('lavanderias/{lavanderia}/repartidores', [RepartidoresDeLaLavanderiaController::class, 'registrar'])
         ->whereUlid('lavanderia')
-        ->middleware('throttle:repartidores-de-la-lavanderia')
+        ->middleware(['throttle:repartidores-de-la-lavanderia', 'throttle:registros-por-direccion'])
         ->name('socio.lavanderias.repartidores.registrar');
 });
 

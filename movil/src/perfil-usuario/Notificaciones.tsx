@@ -25,6 +25,7 @@ import {
 } from '../avisos/permiso';
 import { registrarElTelefonoDeNuevo } from '../avisos/telefono';
 import { Boton } from '../piezas/Boton';
+import { Grupo } from '../piezas/Grupo';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { letra } from '../tema/letra';
 import { color, espaciado, tipografia } from '../tema/theme';
@@ -92,32 +93,36 @@ function SeccionDeNotificaciones() {
   return (
     <View style={estilos.seccion} testID="notificaciones">
       <TituloDeSeccion>{TEXTOS.notificaciones}</TituloDeSeccion>
-      {permiso === 'concedido' ? (
-        <Text style={[estilos.texto, letra('cuerpo', 'regular')]}>{TEXTOS.avisosActivos}</Text>
-      ) : null}
-      {permiso === 'sin-responder' || permiso === 'negado' ? (
-        <Text style={[estilos.texto, letra('cuerpo', 'regular')]}>{TEXTOS.avisosApagados}</Text>
-      ) : null}
-      {permiso === 'sin-responder' ? (
-        <Boton variante="secundario" ocupado={pidiendo} onPress={activar}>
-          {TEXTOS.activarAvisos}
-        </Boton>
-      ) : null}
-      {permiso === 'negado' ? (
-        <>
-          <Text style={[estilos.suave, letra('cuerpo', 'regular')]}>{TEXTOS.activalosEnLosAjustes}</Text>
-          <Boton variante="secundario" onPress={abrirLosAjustes}>
-            {TEXTOS.abrirAjustes}
-          </Boton>
-        </>
-      ) : null}
+      {permiso === null ? null : (
+        <Grupo>
+          {permiso === 'concedido' ? (
+            <Text style={[estilos.texto, letra('cuerpo', 'regular')]}>{TEXTOS.avisosActivos}</Text>
+          ) : null}
+          {permiso === 'sin-responder' || permiso === 'negado' ? (
+            <Text style={[estilos.texto, letra('cuerpo', 'regular')]}>{TEXTOS.avisosApagados}</Text>
+          ) : null}
+          {permiso === 'sin-responder' ? (
+            <Boton variante="secundario" ocupado={pidiendo} onPress={activar}>
+              {TEXTOS.activarAvisos}
+            </Boton>
+          ) : null}
+          {permiso === 'negado' ? (
+            <>
+              <Text style={[estilos.suave, letra('cuerpo', 'regular')]}>{TEXTOS.activalosEnLosAjustes}</Text>
+              <Boton variante="secundario" onPress={abrirLosAjustes}>
+                {TEXTOS.abrirAjustes}
+              </Boton>
+            </>
+          ) : null}
+        </Grupo>
+      )}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   seccion: {
-    gap: espaciado[2],
+    gap: espaciado[3],
   },
   texto: {
     color: color.semantico.texto,

@@ -28,6 +28,7 @@ import { useCalificacion, type Eleccion } from '../../../src/historial/useCalifi
 import { useRegresar } from '../../../src/navegacion/regresar';
 import { Boton } from '../../../src/piezas/Boton';
 import { CampoDeTexto } from '../../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
@@ -91,25 +92,25 @@ export default function Calificacion() {
       {porCalificar.length > 1 ? <Parrafo alineacion="inicio">{TEXTOS.unoOLosDos}</Parrafo> : null}
       {porCalificar.map((calificado) => {
         const parte = PARTES[calificado];
-        return [
-          <SelectorDeEstrellas
-            key={parte.estrellas}
-            nombre={parte.estrellas}
-            etiqueta={parte.pregunta}
-            elegidas={elegidas[calificado].estrellas}
-            alElegir={(estrellas) => elegir(calificado, { estrellas })}
-            error={calificacion.errorDeLasEstrellas(calificado)}
-          />,
-          <CampoDeTexto
-            key={parte.campo}
-            nombre={parte.campo}
-            etiqueta={parte.comentario}
-            valor={elegidas[calificado].comentario}
-            alCambiar={(comentario) => elegir(calificado, { comentario })}
-            error={calificacion.errorDelComentario(calificado)}
-            multilinea
-          />,
-        ];
+        return (
+          <Grupo key={calificado}>
+            <SelectorDeEstrellas
+              nombre={parte.estrellas}
+              etiqueta={parte.pregunta}
+              elegidas={elegidas[calificado].estrellas}
+              alElegir={(estrellas) => elegir(calificado, { estrellas })}
+              error={calificacion.errorDeLasEstrellas(calificado)}
+            />
+            <CampoDeTexto
+              nombre={parte.campo}
+              etiqueta={parte.comentario}
+              valor={elegidas[calificado].comentario}
+              alCambiar={(comentario) => elegir(calificado, { comentario })}
+              error={calificacion.errorDelComentario(calificado)}
+              multilinea
+            />
+          </Grupo>
+        );
       })}
     </Pantalla>
   );

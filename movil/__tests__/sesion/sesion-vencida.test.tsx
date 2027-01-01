@@ -11,8 +11,9 @@
 import { renderHook } from '@testing-library/react-native';
 import { act, screen, waitFor } from 'expo-router/testing-library';
 
+import { MENSAJES } from '../../src/acceso/mensajes';
 import { pedir } from '../../src/configuracion/api';
-import { leerRol, leerToken } from '../../src/sesion/almacen';
+import { borrarToken, leerRol, leerToken } from '../../src/sesion/almacen';
 import { ProveedorDeSesion, useSesion } from '../../src/sesion/ProveedorDeSesion';
 import {
   abrirLaAppConSesion,
@@ -81,6 +82,49 @@ describe('A12: con la sesión revocada, la app común lleva al inicio de sesión
       expect(revocaciones()).toEqual([`DELETE /sesion Bearer ${TOKEN}`]);
     },
   );
+});
+
+describe('registro-E42: la app dice por qué cerró la sesión', () => {
+  test.each(PLATAFORMAS)(
+    'registro-E42 — (%s) al volver a abrirla con la sesión pasada de su tope sin uso, pide entrar otra vez y lo dice',
+    async (plataforma) => {
+      servidor().interceptar = () => respuesta(401, { message: 'Unauthenticated.' });
+
+      await abrirLaAppConSesion(plataforma);
+
+      await esperarElInicioDeSesion();
+      expect(await screen.findByText(MENSAJES.sesionCerrada)).toBeOnTheScreen();
+    },
+  );
+
+  test.each(PLATAFORMAS)('registro-E42 — (%s) con la app abierta, también lo dice', async (plataforma) => {
+    revocarDespuesDeEntrar();
+
+    await abrirLaAppConSesion(plataforma, RUTA_DE_LOS_PEDIDOS);
+
+    await esperarElInicioDeSesion();
+    expect(await screen.findByText(MENSAJES.sesionCerrada)).toBeOnTheScreen();
+  });
+
+  test('registro-E42 — sin una sesión guardada, el inicio de sesión no dice que se cerró', async () => {
+    await prepararElTelefonoConSesion('android');
+    await borrarToken();
+    const { result } = await renderHook(() => useSesion(), { wrapper: ProveedorDeSesion });
+
+    await waitFor(() => expect(result.current.estado).toBe('sin-sesion'));
+    expect(result.current.aviso).toBeNull();
+  });
+
+  test('registro-E42 — si la persona cierra su sesión, no sale el aviso', async () => {
+    await prepararElTelefonoConSesion('android');
+    const { result } = await renderHook(() => useSesion(), { wrapper: ProveedorDeSesion });
+    await waitFor(() => expect(result.current.estado).toBe('con-sesion'));
+
+    await act(() => result.current.cerrar());
+
+    expect(result.current.estado).toBe('sin-sesion');
+    expect(result.current.aviso).toBeNull();
+  });
 });
 
 describe('A12: solo un 401 con el token de la sesión abierta la cierra', () => {

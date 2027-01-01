@@ -31,6 +31,10 @@ Fase 5. La tarjeta muestra distancia y estado; quién los calcula es arquitectur
 
 El precio aparece como "desde X por kilo". El valor real depende de DD-010, abierta.
 
+**Con foto, en la pantalla principal** (2026-12-29, C-362; cercanas-E29). La tarjeta lleva la foto principal de la
+lavandería, el nombre, la distancia y la calificación. Sin foto, un dibujo con el color de la marca. La lista "Elige tu
+lavandería" conserva la tarjeta sin foto.
+
 ---
 
 ## 2 · Selector de fecha y hora, ventanas de una hora
@@ -120,6 +124,13 @@ le promete al usuario: no es lo mismo "confirmar y pagar" que "confirmar y apart
 
 ## Reglas transversales
 
+- **Una sola tarjeta** (2026-12-29, C-363; base-E16). Todas, en los cuatro módulos, salen de
+  `movil/src/piezas/tarjeta.ts`: translúcidas sobre la luz de fondo, de esquinas amplias y sin contorno gris. La que pide algo
+  lo dice con su contorno: el del color de la acción en el pedido por aceptar, el de atención en lo que está pendiente. Los
+  campos de un formulario van en un grupo con esa misma tarjeta (`movil/src/piezas/Grupo.tsx`).
+- **Se lee sobre la luz** (base-E16). El texto de tamaño normal que va fuera de una tarjeta cumple 4.5:1 aun en el centro de
+  la luz: por eso los enlaces y el nombre del módulo usan `accion_hover`, y `accion` queda para rellenos y para texto dentro de
+  una tarjeta. El nombre del estado en "Tu pedido", de 44, cumple 3:1. Una insignia de estado va siempre en una tarjeta.
 - **El color nunca solo.** Todo estado comunicado por color lleva texto. Un usuario con daltonismo
   no debe perder información.
 - **Foco visible siempre.** Contorno de 3 px con el token `foco`, verificado a 3:1.

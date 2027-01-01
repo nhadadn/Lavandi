@@ -25,6 +25,11 @@ nombre; luego el código mínimo que lo pone en verde; luego la limpieza.
 - [ ] 2.2 bienvenida-E06: cargar el contenido final de EL CLIENTE. Bloqueada por DD-081 — test:
   `movil/__tests__/bienvenida/bienvenida.test.tsx` — tamaño S
 
+## El aspecto del 2026-12-29 (C-362)
+
+- [x] La foto a pantalla completa y el logotipo horizontal en su panel (C-362) — bienvenida-E09:
+  `movil/__tests__/bienvenida/aspecto.test.tsx`
+
 ## Horas
 
 - **Que se pueden hacer hoy:** 2 tareas S = 4 h. **El plan:** 2 h en el sprint 03. La 1.2 suma 2 h: C-225 la

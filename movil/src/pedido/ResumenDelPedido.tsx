@@ -18,6 +18,7 @@ import { eleccionEnTexto } from '../agenda/textos';
 import type { Direccion } from '../direcciones/api';
 import { complementoEnTexto, senasEnTexto } from '../direcciones/textos';
 import { letra } from '../tema/letra';
+import { TARJETA } from '../piezas/tarjeta';
 import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import { TEXTOS_DE_LAS_PRENDAS, TEXTOS_DEL_RESUMEN } from './textos';
 
@@ -176,10 +177,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[4],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   lavanderia: {
     color: color.semantico.texto,

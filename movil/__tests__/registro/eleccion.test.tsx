@@ -1,9 +1,9 @@
 // Spec: openspec/changes/registro-e-inicio-de-sesion/specs/registro/spec.md, registro-E35, y
 // openspec/changes/repartidor/specs/repartidor/spec.md, repartidor-E04. La entrada de cada papel (C-256; A8 de la
-// auditoría del 2026-12-07; lectura provisional de DD-053): al registrarse, la persona elige "¿Quieres pedir o
-// repartir?". "Pedir" es el registro del usuario (Módulo A) y "Repartir" el del repartidor (Módulo C), y cambiar de uno
-// al otro no apila pantallas: "atrás" vuelve al inicio de sesión. La lavandería no se registra aquí: la nota dice que la
-// da de alta la administración (alta-lavanderias-E32).
+// auditoría del 2026-12-07; C-354): al registrarse, la persona elige "¿Qué quieres hacer?". "Pedir" es el registro del
+// usuario (Módulo A), "Repartir" el del repartidor (Módulo C) y "Unir mi lavandería" el del socio lavandería (Módulo B;
+// alta-lavanderias-E40, en alta-lavanderias/entrada.test.tsx). Cambiar de uno a otro no apila pantallas: "atrás" vuelve
+// al inicio de sesión.
 //
 // Se abre la app real, con las rutas de movil/app/ (ADR-0017), en iPhone y en Android, sin sesión, con el servidor
 // simulado del repartidor (__tests__/apoyo/repartidor.ts). Los textos son los del archivo de textos de la entrada.
@@ -26,16 +26,17 @@ async function abrirElRegistroDesdeElInicioDeSesion(plataforma: (typeof PLATAFOR
   await waitFor(() => expect(screen).toHavePathname('/registro'));
 }
 
-describe('registro-E35 y repartidor-E04: el registro pregunta "¿Quieres pedir o repartir?"', () => {
+describe('registro-E35 y repartidor-E04: el registro pregunta "¿Qué quieres hacer?"', () => {
   test.each(PLATAFORMAS)(
-    'registro-E35 — (%s) el registro abre con la pregunta, "Pedir" elegida, y la nota para quien tiene una lavandería',
+    'registro-E35 — (%s) el registro abre con la pregunta, "Pedir" elegida, y las tres opciones',
     async (plataforma) => {
       await abrirElRegistroDesdeElInicioDeSesion(plataforma);
 
-      expect(await screen.findByText(TEXTOS.quieresPedirORepartir)).toBeOnTheScreen();
+      expect(await screen.findByText(TEXTOS.queQuieresHacer)).toBeOnTheScreen();
       expect(screen.getByRole('tab', { name: TEXTOS.pedir, selected: true })).toBeOnTheScreen();
       expect(screen.getByRole('tab', { name: TEXTOS.repartir, selected: false })).toBeOnTheScreen();
-      expect(screen.getByText(TEXTOS.tienesUnaLavanderia)).toBeOnTheScreen();
+      expect(screen.getByRole('tab', { name: TEXTOS.unir, selected: false })).toBeOnTheScreen();
+      expect(screen.getAllByRole('tab')).toHaveLength(3);
       expect(screen.getByRole('header', { name: 'Crea tu cuenta' })).toBeOnTheScreen();
     },
   );

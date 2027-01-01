@@ -40,7 +40,7 @@ const estilos = StyleSheet.create({
     padding: espaciado[3],
     borderWidth: grosor.control,
     borderColor: color.estado.atencion,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
   },
   introduccion: {

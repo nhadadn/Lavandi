@@ -28,7 +28,7 @@ use Illuminate\Support\Arr;
  *       "telefono": "618 123 4567",
  *       "correo": "ruben@ejemplo.com",
  *       "foto": { "url": "https://…", "vence_en": "2026-12-01T19:00:00Z" } | null,   URL firmada que vence (ADR-0006)
- *       "tipo_vehiculo": "Motocicleta",               texto libre
+ *       "tipo_vehiculo": "Motocicleta",               uno de Repartidor::TIPOS_DE_VEHICULO
  *       "estado": "pendiente" | "activo" | "suspendido",
  *       "puede_operar": false,                        true solo si está activo y con su plaza: ve y mueve pedidos
  *       "plaza": null | { "nombre": "Durango" }       la del alta; null mientras está pendiente
@@ -44,7 +44,7 @@ use Illuminate\Support\Arr;
  *     correo          obligatorio: un correo sin cuenta, de hasta 255; se guarda en minúsculas
  *     password        obligatoria, con el mínimo de config/acceso.php
  *     foto            obligatoria: una imagen de los tipos y del peso de config/fotos.php, ya comprimida por la app
- *     tipo_vehiculo   obligatorio, texto libre de hasta 100
+ *     tipo_vehiculo   obligatorio, uno de Repartidor::TIPOS_DE_VEHICULO (repartidor-E58)
  *
  *     Cualquier otro campo, como un estado, una plaza o un rol, se ignora.
  *
@@ -60,7 +60,7 @@ use Illuminate\Support\Arr;
  *            password        "Escribe una contraseña." · "La contraseña debe tener al menos 8 caracteres."
  *            foto            "Toma o elige tu foto de perfil." · "La foto debe ser una imagen: jpg, jpeg, png, webp." ·
  *                            "La foto es muy pesada. Toma otra."
- *            tipo_vehiculo   "Escribe tu tipo de vehículo."
+ *            tipo_vehiculo   "Elige tu tipo de vehículo." · "Elige un tipo de vehículo de la lista."
  *
  * ---------------------------------------------------------------------------------------------------------------------
  *

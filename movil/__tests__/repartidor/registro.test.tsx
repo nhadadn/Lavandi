@@ -33,6 +33,7 @@ import {
   type Plataforma,
 } from '../apoyo/repartidor';
 import { contenidoDelArchivo } from '../apoyo/formulario';
+import { elegirElVehiculo, vehiculoElegido } from '../apoyo/vehiculo';
 
 // La primera pantalla tarda más mientras Jest prepara el entorno.
 jest.setTimeout(60_000);
@@ -68,12 +69,14 @@ async function escribirLosDatos(datos: Partial<typeof DATOS> = DATOS) {
     ['telefono', 'Teléfono'],
     ['correo', 'Correo electrónico'],
     ['password', 'Contraseña'],
-    ['tipo_vehiculo', 'Tipo de vehículo'],
   ];
   for (const [campo, etiqueta] of campos) {
     if (datos[campo] !== undefined) {
       await fireEvent.changeText(screen.getByLabelText(etiqueta), datos[campo]);
     }
+  }
+  if (datos.tipo_vehiculo !== undefined) {
+    await elegirElVehiculo(datos.tipo_vehiculo);
   }
 }
 
@@ -234,7 +237,7 @@ describe('repartidor-E02: un registro incompleto se rechaza', () => {
     expect(await waitFor(() => errorDe('foto'))).toHaveTextContent('Toma o elige tu foto de perfil.');
     expect(errorDe('nombre')).not.toBeOnTheScreen();
     expect(screen.getByLabelText('Nombre')).toHaveDisplayValue(DATOS.nombre);
-    expect(screen.getByLabelText('Tipo de vehículo')).toHaveDisplayValue(DATOS.tipo_vehiculo);
+    expect(vehiculoElegido()).toBe(DATOS.tipo_vehiculo);
     await expect(leerToken()).resolves.toBeNull();
   });
 
@@ -386,7 +389,7 @@ describe('repartidor-E03: un repartidor pendiente no opera', () => {
   });
 });
 
-// La entrada desde el registro, con "¿Quieres pedir o repartir?", la prueba __tests__/registro/eleccion.test.tsx
+// La entrada desde el registro, con "¿Qué quieres hacer?", la prueba __tests__/registro/eleccion.test.tsx
 // (C-256; lectura provisional de DD-053).
 describe('repartidor-E04: la entrada al registro del repartidor', () => {
   test('repartidor-E04 — se llega desde el registro, con la pestaña "Repartir"', async () => {

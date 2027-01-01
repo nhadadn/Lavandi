@@ -46,7 +46,7 @@ export function detalleDeLavanderia({ distancia_metros, calificacion_promedio }:
 }
 
 /** "A 800 m", "A 1.2 km": menos de un kilómetro va en metros. */
-function distanciaEnTexto(distanciaMetros: number): string {
+export function distanciaEnTexto(distanciaMetros: number): string {
   const metros = Math.round(distanciaMetros);
   return metros < METROS_POR_KILOMETRO ? `A ${metros} m` : `A ${(distanciaMetros / METROS_POR_KILOMETRO).toFixed(1)} km`;
 }

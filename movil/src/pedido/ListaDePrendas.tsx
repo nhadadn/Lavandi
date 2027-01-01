@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { letra } from '../tema/letra';
+import { TARJETA } from '../piezas/tarjeta';
 import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import { montoEnTexto } from './kilos';
 import { buscarPrendas, nombreDeLaPrenda, PIEZAS_MAXIMAS, porCategoria, type PrendaDelCatalogo } from './prendas';
@@ -150,7 +151,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espaciado[2],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
     color: color.semantico.texto,
     fontSize: tipografia.escala.cuerpo,
@@ -179,8 +180,9 @@ const estilos = StyleSheet.create({
     color: color.semantico.texto,
     fontSize: tipografia.escala.cuerpo,
   },
+  // Va sobre la luz, sin tarjeta: el azul oscuro es el que se lee ahí (base-E16).
   elegidas: {
-    color: color.semantico.accion,
+    color: color.semantico.accion_hover,
     fontSize: tipografia.escala.menor,
   },
   flecha: {
@@ -193,10 +195,7 @@ const estilos = StyleSheet.create({
     gap: espaciado[3],
     paddingHorizontal: espaciado[3],
     paddingVertical: espaciado[2],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   elegido: {
     borderColor: color.semantico.foco,

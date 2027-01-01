@@ -11,13 +11,14 @@ import Constants from 'expo-constants';
 import * as Location from 'expo-location';
 import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import * as Mapas from 'react-native-maps';
 
 import { marcarBienvenidaVista } from '../../src/bienvenida/vista';
 import { comprobarInstalacion } from '../../src/instalacion/marca';
 import { guardarToken } from '../../src/sesion/almacen';
-import { color } from '../../src/tema/theme';
+import { fraseDelEstado } from '../../src/estados/textos';
+import { color, tipografia } from '../../src/tema/theme';
 import { DialogoDeLaApp, type BotonDelDialogo } from '../../src/piezas/dialogoDeLaApp';
 import { botonDeCerrarSesion } from '../apoyo/perfil';
 
@@ -213,6 +214,8 @@ describe('base-E13: "Intentar de nuevo" en la pantalla principal', () => {
     const aviso = await screen.findByTestId('aviso-de-la-busqueda');
     expect(within(aviso).getByText('No pudimos obtener tu ubicación. Revisa que esté activada.')).toBeOnTheScreen();
     expect(consultasDeCercanas()).toHaveLength(0);
+    // base-E16: sin mapa que tapar, la hoja no pone otra luz encima de la de la pantalla (se veía un corte).
+    expect(screen.getAllByTestId('luz', { includeHiddenElements: true })).toHaveLength(1);
 
     gps.__ubicacion(UBICACION);
     await fireEvent.press(within(aviso).getByRole('button', { name: 'Intentar de nuevo' }));
@@ -248,7 +251,9 @@ describe('cercanas-E12: del pin al perfil', () => {
       const tarjeta = await screen.findByTestId(`tarjeta-${DOS.id_publico}`);
       expect(tarjeta).toBeSelected();
       expect(within(tarjeta).getByText(DOS.nombre)).toBeOnTheScreen();
-      expect(within(tarjeta).getByText('A 1.2 km · Calificación 4.8')).toBeOnTheScreen();
+      expect(within(tarjeta).getByText('A 1.2 km')).toBeOnTheScreen();
+      expect(within(tarjeta).getByText('4.8', { includeHiddenElements: true })).toBeOnTheScreen();
+      expect(tarjeta).toHaveProp('accessibilityLabel', `${DOS.nombre}. A 1.2 km · Calificación 4.8`);
     },
   );
 
@@ -268,7 +273,7 @@ describe('cercanas-E12: del pin al perfil', () => {
 
     await fireEvent.press(await screen.findByTestId(`pin-${UNO.id_publico}`));
 
-    expect(await screen.findByText('A 800 m · Calificación 4.5')).toBeOnTheScreen();
+    expect(await screen.findByText('A 800 m')).toBeOnTheScreen();
   });
 
   test('cercanas-E12 — una lavandería sin calificaciones lo dice, sin promedio', async () => {
@@ -431,7 +436,7 @@ describe('cercanas-E28: el pedido en curso, la barra inferior y el botón que ce
       expect(within(enCurso).getByText('Pedido FOLIO002')).toBeOnTheScreen();
       const oculta = { includeHiddenElements: true };
       expect(within(enCurso).getAllByTestId(/^tramo-/, oculta)).toHaveLength(5);
-      expect(within(enCurso).getByTestId('tramo-confirmado', oculta)).toHaveStyle({ backgroundColor: color.estado.exito });
+      expect(within(enCurso).getByTestId('tramo-confirmado', oculta)).toHaveStyle({ backgroundColor: color.semantico.accion });
       expect(within(enCurso).getByTestId('tramo-listo', oculta)).toHaveStyle({ backgroundColor: color.semantico.borde });
       expect(screen.getByRole('link', { name: 'Ver tus 2 pedidos en curso' })).toBeOnTheScreen();
 
@@ -482,6 +487,69 @@ describe('cercanas-E28: el pedido en curso, la barra inferior y el botón que ce
     await waitFor(() => expect(screen).toHavePathname('/pedidos'));
     await fireEvent.press(screen.getByRole('button', { name: 'Atrás' }));
     await waitFor(() => expect(encuadres()).toBe(alAbrir + 2));
+  });
+});
+
+// La foto principal de cada lavandería (C-362): la da el servidor en la misma consulta, firmada y con vencimiento.
+describe('cercanas-E29: la foto de la lavandería en su tarjeta', () => {
+  const CON_FOTO = { ...UNO, foto: { url: 'https://fotos.prueba.invalid/uno.jpg?firma=x', vence_en: '2026-12-29T18:00:00Z' } };
+  const OCULTA = { includeHiddenElements: true };
+
+  test.each(PLATAFORMAS)('cercanas-E29 — (%s) la tarjeta lleva la foto que da el servidor; sin foto, el dibujo', async (plataforma) => {
+    await abrirLaPantallaPrincipal(plataforma, [CON_FOTO, { ...DOS, foto: null }]);
+
+    const conFoto = within(await screen.findByTestId(`tarjeta-${UNO.id_publico}`));
+    expect(conFoto.getByTestId('foto-de-la-tarjeta', OCULTA).props.source).toEqual({ uri: CON_FOTO.foto.url });
+    const sinFoto = within(screen.getByTestId(`tarjeta-${DOS.id_publico}`));
+    expect(sinFoto.queryByTestId('foto-de-la-tarjeta', OCULTA)).toBeNull();
+    expect(sinFoto.getByTestId('sin-foto', OCULTA)).toBeTruthy();
+  });
+
+  test('cercanas-E29 — si la foto no carga, por ejemplo porque venció, queda el dibujo y no un hueco', async () => {
+    await abrirLaPantallaPrincipal('android', [CON_FOTO]);
+    const tarjeta = within(await screen.findByTestId(`tarjeta-${UNO.id_publico}`));
+
+    await act(async () => {
+      fireEvent(tarjeta.getByTestId('foto-de-la-tarjeta', OCULTA), 'error');
+    });
+
+    expect(tarjeta.queryByTestId('foto-de-la-tarjeta', OCULTA)).toBeNull();
+    expect(tarjeta.getByTestId('sin-foto', OCULTA)).toBeTruthy();
+  });
+
+  test('cercanas-E29 — un servidor que todavía no manda la foto se lee igual que uno sin fotos', async () => {
+    await abrirLaPantallaPrincipal('android', [UNO]);
+
+    const tarjeta = within(await screen.findByTestId(`tarjeta-${UNO.id_publico}`));
+    expect(tarjeta.getByTestId('sin-foto', OCULTA)).toBeTruthy();
+  });
+});
+
+// La muestra que aprobó Arthur el 2026-12-29 (C-362).
+describe('cercanas-E30: el pedido en curso manda y el mapa llega hasta arriba', () => {
+  test('cercanas-E30 — el estado del pedido es lo más grande de su tarjeta, con su color y su frase, y la barra no repite los nombres', async () => {
+    pedidosDeLaPersona = [pedidoDeLaPersona(2, 'recolectado', 'Recolectado')];
+    await abrirLaPantallaPrincipal('android');
+
+    const enCurso = within(await screen.findByTestId(/^en-curso-/));
+    expect(enCurso.getByText('Recolectado')).toHaveStyle({
+      color: color.pedido.recolectado,
+      fontSize: tipografia.escala.titulo_mayor,
+    });
+    expect(enCurso.getByText(fraseDelEstado('recolectado') as string)).toBeOnTheScreen();
+    // El lector de pantalla también la dice.
+    expect(screen.getByRole('button', { name: new RegExp(`Recolectado. ${fraseDelEstado('recolectado')}$`) })).toBeOnTheScreen();
+    expect(enCurso.queryByText('En proceso', { includeHiddenElements: true })).toBeNull();
+  });
+
+  test('cercanas-E30 — el mapa empieza en la orilla de arriba y la hoja se encima sin tapar su crédito', async () => {
+    await abrirLaPantallaPrincipal('android');
+
+    const mapa = await screen.findByTestId('mapa');
+    const encimada = -(StyleSheet.flatten(screen.getByTestId('hoja-de-inicio').props.style).marginTop as number);
+    expect(encimada).toBeGreaterThan(0);
+    expect(mapa.props.mapPadding.bottom).toBeGreaterThanOrEqual(encimada);
+    expect(screen.getByTestId('velo', { includeHiddenElements: true })).toBeTruthy();
   });
 });
 

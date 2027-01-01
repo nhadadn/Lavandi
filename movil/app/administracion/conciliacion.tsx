@@ -48,6 +48,7 @@ import { RUTA_DEL_INICIO_DE_LA_ADMINISTRACION } from '../../src/administracion/r
 import { useRegresar } from '../../src/navegacion/regresar';
 import { Boton } from '../../src/piezas/Boton';
 import { CampoDeTexto } from '../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../src/piezas/Grupo';
 import { MensajeDeError } from '../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { Parrafo } from '../../src/piezas/Parrafo';
@@ -111,17 +112,19 @@ export default function Conciliacion() {
       ) : (
         <>
           <Parrafo alineacion="inicio">{TEXTOS.instrucciones}</Parrafo>
-          {CAMPOS.map((campo) => (
-            <CampoDeTexto
-              key={campo}
-              nombre={campo}
-              etiqueta={TEXTOS[campo]}
-              tipo="fecha"
-              valor={periodo[campo]}
-              alCambiar={(texto) => setPeriodo((anterior) => ({ ...anterior, [campo]: conDiagonales(texto) }))}
-              error={errorDe(campo)}
-            />
-          ))}
+          <Grupo>
+            {CAMPOS.map((campo) => (
+              <CampoDeTexto
+                key={campo}
+                nombre={campo}
+                etiqueta={TEXTOS[campo]}
+                tipo="fecha"
+                valor={periodo[campo]}
+                alCambiar={(texto) => setPeriodo((anterior) => ({ ...anterior, [campo]: conDiagonales(texto) }))}
+                error={errorDe(campo)}
+              />
+            ))}
+          </Grupo>
           <Boton onPress={pedirConfirmacion} ocupado={conciliando}>
             {TEXTOS.conciliarUnPeriodo}
           </Boton>

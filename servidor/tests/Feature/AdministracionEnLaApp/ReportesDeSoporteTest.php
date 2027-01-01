@@ -55,6 +55,7 @@ class ReportesDeSoporteTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->sinTopeSinUso();
 
         config(['app.zona_horaria_sin_plaza' => self::ZONA]);
         $plaza = $this->plazaDePrueba('Plaza de prueba Durango');

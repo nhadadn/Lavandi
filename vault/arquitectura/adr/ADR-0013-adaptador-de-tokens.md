@@ -99,3 +99,28 @@ nativo. La licencia propia de esa fuente queda `SIN VERIFICAR` (grado E).
 - **Regla.** El ícono acompaña a un texto, nunca lo sustituye, y el lector de pantalla no lo lee.
 - **Alcance.** Los módulos de la lavandería y del repartidor, y el diálogo de toda la app. ADR-0022, que armó el tablero
   de la administración sin íconos, sigue como está.
+
+## Adenda del 2026-12-29: la luz, el panel y el relieve
+
+Arthur aprobó un aspecto nuevo para cinco pantallas (C-362). Lo que necesita y no estaba en `tokens.json` entra en la versión
+0.4.0: `color.translucido` (panel, borde y velo, con su transparencia en ocho cifras), `degradado.accion`,
+`elevacion.panel` y `elevacion.accion`, `radio.tarjeta` y `radio.panel`, `alto.barra_inferior` y
+`tipografia.escala.despliegue_mayor`. El generador revisa que un translúcido traiga su transparencia.
+
+- **Quién la decidió.** El pedido es de Arthur Naranjo (C-362 y C-363). El diseño técnico lo propuso y lo asentó Claude, grado
+  D.
+
+- **Sin librerías nuevas.** React Native 0.88 ya pinta degradados (`backgroundImage`) y sombras (`boxShadow`) en Android y en
+  iPhone.
+- **Sin desenfoque.** El vidrio de la muestra desenfoca lo de atrás. En la app el panel es un blanco al 88 %: `expo-blur`
+  agrega código nativo, y su costo en teléfonos sencillos no se midió: se evita por criterio técnico. Si un día se quiere,
+  cambia solo `movil/src/piezas/Panel.tsx`.
+- **Contraste.** `movil/__tests__/tema/tema.test.ts` mide el texto y el texto suave sobre el panel con negro debajo, su
+  peor caso, y el texto del botón en los dos extremos del relieve. También mide el texto que cae sobre la luz, en el centro de cada mancha: la
+  luz bajó de intensidad y los enlaces pasaron de `accion` a `accion_hover` para llegar a 4.5:1. El nombre del estado en "Tu
+  pedido", de 44, va sobre la luz de su propio color y cumple 3:1, el mínimo del texto grande.
+- **Alternativa descartada.** Poner los valores en cada pantalla: rompe la regla de este ADR.
+- **Costo de revertir.** Bajo: son piezas y tokens; ninguna función depende de ellos.
+- **En toda la app** (C-363). `movil/src/piezas/Pantalla.tsx` pone la luz de fondo por omisión, y la tarjeta sale de
+  `movil/src/piezas/tarjeta.ts`: antes el mismo estilo estaba escrito en más de cincuenta lugares. Una prueba
+  (`movil/__tests__/piezas/un-solo-aspecto.test.tsx`) falla si alguien lo vuelve a escribir a mano. No agrega tokens.

@@ -14,6 +14,7 @@ use App\Repartidores\EstadoDelRepartidor;
 use App\Repartidores\TransicionNoPermitida;
 use Database\Factories\RepartidorFactory;
 use Database\Factories\UsuarioFactory;
+use Filament\Forms\Components\Select;
 use Illuminate\Contracts\Filesystem\Filesystem as Disco;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -358,6 +359,23 @@ class GestionEnElPanelTest extends TestCase
             ->assertJsonPath('repartidor.correo', 'despues@ejemplo.com')
             ->assertJsonPath('repartidor.tipo_vehiculo', 'Motocicleta')
             ->assertJsonPath('repartidor.foto.url', fn (string $url): bool => str_contains($url, 'signature='));
+    }
+
+    #[TestDox('repartidor-E58: en el panel, el tipo de vehículo se elige de la lista; con uno guardado antes de la lista, al guardar pide elegir')]
+    public function test_repartidor_e58_el_panel_elige_de_la_lista(): void
+    {
+        $repartidor = Repartidor::factory()->en($this->plaza)->create(['tipo_vehiculo' => 'auto']);
+        $this->comoAdministracion();
+
+        Livewire::test(EditRepartidor::class, ['record' => $repartidor->getRouteKey()])
+            ->assertFormFieldExists('tipo_vehiculo', fn (Select $campo): bool => array_keys($campo->getOptions()) === Repartidor::TIPOS_DE_VEHICULO)
+            ->call('save')
+            ->assertHasFormErrors(['tipo_vehiculo'])
+            ->fillForm(['tipo_vehiculo' => 'Automóvil'])
+            ->call('save')
+            ->assertHasNoFormErrors();
+
+        $this->assertSame('Automóvil', $repartidor->fresh()->tipo_vehiculo);
     }
 
     #[TestDox('repartidor-E08: la edición usa las reglas del registro: un dato vacío, un teléfono que no vale o el correo de otra cuenta se rechazan junto a su campo, y nada cambia; el correo propio sí se conserva')]

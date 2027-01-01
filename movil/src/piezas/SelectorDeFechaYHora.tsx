@@ -23,6 +23,7 @@ import { diaDelMes } from '../agenda/fechas';
 import { diaCorto, fechaDelSelector, fechaEnTexto, TEXTOS_DE_LA_AGENDA, ventanaEnTexto } from '../agenda/textos';
 import { letra } from '../tema/letra';
 import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 import { Boton } from './Boton';
 
 interface Propiedades {
@@ -208,10 +209,7 @@ const estilos = StyleSheet.create({
   selector: {
     gap: espaciado[4],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   dias: {
     gap: espaciado[2],
@@ -225,7 +223,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espaciado[2],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
   },
   diaCorto: {
@@ -262,7 +260,7 @@ const estilos = StyleSheet.create({
     borderWidth: grosor.control,
     borderStyle: 'dashed',
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
   },
   rejilla: {
     gap: espaciado[3],
@@ -285,7 +283,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espaciado[3],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
   },
   textoDeVentana: {

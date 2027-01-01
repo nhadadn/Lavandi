@@ -101,6 +101,11 @@ informativas de la bienvenida mientras EL CLIENTE no entrega sus imágenes (DD-0
 de pantalla los salta, así que no tienen umbral de contraste (WCAG 1.4.11 exceptúa lo decorativo). `tokens.json` pasa a
 la versión 0.3.0.
 
+**Agregado del 2026-12-29 (C-362; ADR-0013, adenda de esa fecha).** Los translúcidos (`panel`, `borde` y `velo`), el degradado
+del botón principal, dos sombras, dos radios, el alto de la barra inferior y la letra de 44, para el aspecto que aprobó
+Arthur en cinco pantallas de la app. El texto y el texto suave sobre el panel, y el del botón, se miden en su peor caso. `tokens.json` pasa a la
+versión 0.4.0.
+
 ## Verificación de contraste — medida, no afirmada
 
 Los 38 pares de color se calcularon con la fórmula de luminancia relativa de WCAG 2.1.

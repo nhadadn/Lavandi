@@ -9,8 +9,8 @@ use Illuminate\Support\Facades\Hash;
 
 /**
  * Da de alta una cuenta con su rol, en una transacción: la de una persona que pide el servicio, siempre con el rol de
- * usuario sin importar lo que traiga la petición (registro-E01), y la del socio lavandería que invita la administración
- * (alta-lavanderias-E32; lectura provisional de DD-053). El registro del repartidor es otro camino
+ * usuario sin importar lo que traiga la petición (registro-E01), y la del socio lavandería, que crea su cuenta desde la
+ * app (alta-lavanderias-E40; C-354) o a quien invita la administración (alta-lavanderias-E32). El registro del repartidor es otro camino
  * (App\Repartidores\RegistroDeRepartidor), porque crea también su fila en repartidores.
  *
  * La de usuario la usan el registro con correo y contraseña y, sin contraseña, la entrada con Google o con Apple
@@ -33,13 +33,16 @@ final class AltaDeCuenta
     }
 
     /**
-     * La cuenta del socio lavandería, sin contraseña: la fija el socio con el enlace de la invitación, la misma página de
-     * la recuperación (App\Identidad\InvitacionDeSocioLavanderia). Mientras no la fije, no inicia sesión. Su lavandería
-     * la registra el socio desde la app, ya con su sesión (alta-lavanderias-E01 y E04).
+     * La cuenta del socio lavandería. Con la contraseña que escribió al unirse desde la app; o sin ella, si lo invitó la
+     * administración: la fija con el enlace de la invitación, la misma página de la recuperación
+     * (App\Identidad\InvitacionDeSocioLavanderia), y mientras no la fije no inicia sesión. Su lavandería la registra el
+     * socio desde la app, ya con su sesión (alta-lavanderias-E01 y E04).
      */
-    public function deSocioLavanderia(string $correo, ?string $nombre): Usuario
+    public function deSocioLavanderia(string $correo, ?string $nombre, ?string $password = null): Usuario
     {
-        return $this->conRol(Rol::LAVANDERIA, $correo, null, $nombre);
+        $hash = $password === null ? null : Hash::make($password);
+
+        return $this->conRol(Rol::LAVANDERIA, $correo, $hash, $nombre);
     }
 
     private function conRol(string $rol, string $correo, ?string $hash, ?string $nombre = null): Usuario

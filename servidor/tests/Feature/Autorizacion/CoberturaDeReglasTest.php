@@ -88,7 +88,7 @@ class CoberturaDeReglasTest extends TestCase
         $registradas = $this->rutasRegistradas();
 
         foreach (['POST api/registro', 'POST api/sesion', 'POST api/sesion/google', 'POST api/contrasena/olvido',
-            'POST api/repartidor/registro', 'GET admin/login', 'GET /'] as $declarada) {
+            'POST api/repartidor/registro', 'POST api/socio/registro', 'GET admin/login', 'GET /'] as $declarada) {
             $this->assertArrayHasKey($declarada, $sinSesion);
         }
 

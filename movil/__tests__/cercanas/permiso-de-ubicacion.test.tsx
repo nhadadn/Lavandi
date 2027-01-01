@@ -39,6 +39,7 @@ const LAVANDERIA = {
   distancia_metros: 700,
   calificacion_promedio: 4.6,
   numero_de_calificaciones: 5,
+  foto: null,
 };
 const PLATAFORMAS = ['ios', 'android'] as const;
 type Plataforma = (typeof PLATAFORMAS)[number];

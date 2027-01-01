@@ -141,6 +141,9 @@ llevan `*`. La habilidad se revisa literal: el token tiene `administracion` en s
 
 La cifra es técnica, de Claude, no del contrato ni del negocio. Vive en configuración.
 
+**Desde el 2026-12-29** se suma un tope sin uso de 24 horas ([[ADR-0018-sesion-y-recuperacion]], adenda; C-368). La fecha de los
+30 días sigue igual.
+
 ### 3. Si la administración entra con Google
 
 | Alternativa | Qué pasa con ella |

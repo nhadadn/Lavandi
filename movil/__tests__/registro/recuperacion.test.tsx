@@ -103,14 +103,14 @@ describe('registro-E26: la pantalla de recuperación en la app', () => {
   });
 
   test('registro-E26 — con demasiadas peticiones, lo dice y no dice que revise su correo', async () => {
-    fetchFalso.mockResolvedValue(respuesta(429, { message: 'Too Many Attempts.' }));
+    fetchFalso.mockResolvedValue(respuesta(429, { message: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.' }));
     const usuario = userEvent.setup();
     await abrir('/recuperar-contrasena');
 
     await usuario.type(await screen.findByLabelText('Correo electrónico'), 'persona@ejemplo.com');
     await usuario.press(screen.getByRole('button', { name: 'Enviar enlace' }));
 
-    expect(await screen.findByText('Demasiados intentos. Espera un minuto e intenta de nuevo.')).toBeOnTheScreen();
+    expect(await screen.findByText('Demasiados intentos. Espera un minuto y vuelve a intentarlo.')).toBeOnTheScreen();
     expect(screen.queryByText('Revisa tu correo')).not.toBeOnTheScreen();
   });
 

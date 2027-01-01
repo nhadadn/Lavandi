@@ -187,7 +187,7 @@ const estilos = StyleSheet.create({
   // El mapa ocupa todo el ancho, con la orilla redonda de las tarjetas, como en la imagen 25.
   marco: {
     height: ALTO_DEL_MAPA,
-    borderRadius: radio.grande,
+    borderRadius: radio.mayor,
     borderWidth: grosor.control,
     borderColor: color.semantico.borde,
     overflow: 'hidden',

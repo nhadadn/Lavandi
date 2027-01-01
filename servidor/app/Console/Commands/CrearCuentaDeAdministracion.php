@@ -70,7 +70,8 @@ final class CrearCuentaDeAdministracion extends Command
         $confirmacion = $this->pedirContrasena('Repite la contraseña');
 
         $errores = Validator::make(
-            ['password' => $password, 'password_confirmation' => $confirmacion],
+            // Con el correo, para rechazar la contraseña que lo repite (registro-E40).
+            ['correo' => $correo, 'password' => $password, 'password_confirmation' => $confirmacion],
             ['password' => [...Contrasena::reglas(), 'confirmed']],
             [...Contrasena::mensajes(), 'password.confirmed' => 'Las dos contraseñas no coinciden.'],
         )->errors();

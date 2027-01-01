@@ -71,6 +71,13 @@ después (ver `design.md`, Open Questions). Este cambio no crea tablas.
   configuración, y cada pin dice el nombre de su lavandería (decisión 11) — test:
   `movil/__tests__/cercanas/encuadre-del-mapa.test.tsx` y `mapa-alterno.test.tsx` — tamaño S
 
+## El aspecto del 2026-12-29 (C-362)
+
+- [x] La foto principal en la consulta y en la tarjeta (C-362) — cercanas-E29:
+  `servidor/tests/Feature/Cercanas/FotoPrincipalTest.php` y `movil/__tests__/cercanas/pantalla-principal.test.tsx`
+- [x] El estado del pedido en grande y el mapa hasta arriba (C-362) — cercanas-E30:
+  `movil/__tests__/cercanas/pantalla-principal.test.tsx` y `movil/__tests__/cercanas/encuadre-del-mapa.test.tsx`
+
 ## Horas
 
 - Listas: 23 h (1.1, 1.2, 1.3, 2.1, 2.2, 3.1 y 4.1). Bloqueadas: 6 h (1.4, 2.3 y 3.2). Total: 29 h.

@@ -83,7 +83,7 @@ const estilos = StyleSheet.create({
   // El mapa ocupa un cuadro, con la orilla redonda de las tarjetas.
   marco: {
     aspectRatio: 1,
-    borderRadius: radio.grande,
+    borderRadius: radio.mayor,
     borderWidth: grosor.control,
     borderColor: color.semantico.borde,
     overflow: 'hidden',

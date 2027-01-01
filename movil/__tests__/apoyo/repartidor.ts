@@ -356,7 +356,7 @@ export const FALTA: Record<string, string> = {
   correo: 'Escribe tu correo.',
   password: 'Escribe una contraseña.',
   foto: 'Toma o elige tu foto de perfil.',
-  tipo_vehiculo: 'Escribe tu tipo de vehículo.',
+  tipo_vehiculo: 'Elige tu tipo de vehículo.',
 };
 
 const RUTA_DEL_MODULO = '/repartidor/';

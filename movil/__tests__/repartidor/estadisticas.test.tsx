@@ -9,7 +9,7 @@
 import { fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 
 import { MENSAJES } from '../../src/acceso/mensajes';
-import { color, grosor, radio } from '../../src/tema/theme';
+import { TARJETA } from '../../src/piezas/tarjeta';
 import {
   abrirLaAppConSesion,
   PLATAFORMAS,
@@ -95,10 +95,7 @@ describe('repartidor-E28: entregas del día y de la semana', () => {
     await abrirLasEstadisticas('ios');
 
     expect(await screen.findByTestId('tarjeta-de-cifras')).toHaveStyle({
-      backgroundColor: color.semantico.superficie,
-      borderColor: color.semantico.borde,
-      borderWidth: grosor.control,
-      borderRadius: radio.grande,
+      ...TARJETA,
     });
     expect(within(screen.getByTestId('entregas-del-dia')).getByText('2')).toHaveStyle({ fontVariant: ['tabular-nums'] });
   });

@@ -11,8 +11,8 @@ export type Alineacion = 'centro' | 'inicio';
 
 interface Propiedades {
   children: string;
-  /** mayor: el nombre del producto en la bienvenida; pantalla: el título grande de las demás. */
-  tamano?: 'mayor' | 'pantalla';
+  /** saludo: el del inicio de sesión (registro-E41); mayor: el nombre del producto en la bienvenida; pantalla: el título grande de las demás. */
+  tamano?: 'saludo' | 'mayor' | 'pantalla';
   alineacion?: Alineacion;
 }
 
@@ -37,6 +37,7 @@ const estilos = StyleSheet.create({
   titulo: {
     color: color.semantico.texto,
   },
+  saludo: escalaDeTitular(tipografia.escala.despliegue),
   mayor: escalaDeTitular(tipografia.escala.titulo_mayor),
   pantalla: escalaDeTitular(tipografia.escala.titulo),
   centro: {

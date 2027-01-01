@@ -2,12 +2,13 @@
 // seis componentes del design system: las pantallas de acceso se arman con los tokens (bienvenida, design.md).
 // Como en las imágenes de la Propuesta 04 (C-230), va a todo lo ancho y el principal lleva la letra fuerte. Las medidas
 // salen de tokens.json (DD-133, punto 5): el principal mide el alto de botón principal; el secundario, el área táctil
-// mínima; los dos llevan el grosor de borde de control y la forma de píldora de esas imágenes (C-325).
+// mínima; los dos llevan el grosor de borde de control y la forma de píldora de esas imágenes (C-325). El principal lleva
+// además un relieve y una sombra de su color, para que se vea primero (base-E14; C-362).
 import type { ReactNode } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 
 import { letra } from '../tema/letra';
-import { accesibilidad, alto, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { accesibilidad, alto, color, degradado, elevacion, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import { Icono, type NombreDeIcono } from './Icono';
 
 type Variante = 'primario' | 'secundario' | 'destructivo';
@@ -62,6 +63,7 @@ export function Boton({
       style={({ pressed }) => [
         estilos.boton,
         aspecto.boton,
+        variante === 'primario' && !pressed && !apagado && estilos.relieve,
         pressed && aspecto.presionado,
         apagado && estilos.deshabilitado,
       ]}
@@ -91,6 +93,10 @@ const estilos = StyleSheet.create({
     minHeight: alto.boton_principal,
     backgroundColor: color.semantico.accion,
     borderColor: color.semantico.accion,
+  },
+  relieve: {
+    backgroundImage: degradado.accion,
+    boxShadow: elevacion.accion,
   },
   primarioPresionado: {
     backgroundColor: color.semantico.accion_hover,

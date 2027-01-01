@@ -16,6 +16,7 @@
 //   o una nueva; la primera es la principal.
 import { MENSAJES } from '../acceso/mensajes';
 import { mensajeDeLaFalla } from '../cercanas/textos';
+import { CAPTURA_INICIAL, SIN_SENAS, type Captura } from '../direcciones/captura';
 import type {
   CambiosDeLaLavanderia,
   DatosDeLaLavanderia,
@@ -71,12 +72,6 @@ export function claveDeVentana(dia: number, horaInicio: string): string {
   return `${dia}-${horaInicio}`;
 }
 
-/** El municipio elegido de la lista: el código que viaja y el texto que muestra el campo. */
-export interface MunicipioElegido {
-  codigo: string;
-  texto: string;
-}
-
 /** La foto del formulario: la guardada, por su URL firmada, o una nueva, ya comprimida en el teléfono. */
 export interface FotoDelFormulario {
   uri: string;
@@ -97,11 +92,11 @@ export interface Formulario {
   nombre: string;
   /** Solo en el perfil y horarios: la descripción del perfil, opcional. */
   descripcion: string;
-  calle: string;
-  numero: string;
-  colonia: string;
-  codigoPostal: string;
-  municipio: MunicipioElegido | null;
+  /**
+   * La dirección, capturada como la del pedido, con sus sugerencias y su catálogo (src/direcciones/captura.ts;
+   * alta-lavanderias-E42 y E43). El número interior y las referencias no son del registro: no se piden ni viajan.
+   */
+  direccion: Captura;
   /** La foto única del registro. */
   foto: FotoDelFormulario | null;
   /** Solo en el perfil y horarios: las fotos del perfil, en su orden; la primera es la principal. */
@@ -117,11 +112,7 @@ export function formularioVacio(): Formulario {
   return {
     nombre: '',
     descripcion: '',
-    calle: '',
-    numero: '',
-    colonia: '',
-    codigoPostal: '',
-    municipio: null,
+    direccion: CAPTURA_INICIAL,
     foto: null,
     fotos: [],
     servicios: Object.fromEntries(SERVICIOS_QUE_SE_REGISTRAN.map(({ tipo }) => [tipo, { ofrece: false, precio: '' }])),
@@ -143,13 +134,24 @@ export function formularioDe(lavanderia: LavanderiaDelSocio): Formulario {
   return {
     nombre: lavanderia.nombre,
     descripcion: lavanderia.descripcion ?? '',
-    calle: direccion.calle,
-    numero: direccion.numero,
-    colonia: direccion.colonia,
-    codigoPostal: direccion.codigo_postal,
-    municipio: municipio
-      ? { codigo: municipio.codigo, texto: [municipio.nombre, municipio.estado].filter(Boolean).join(', ') }
-      : null,
+    direccion: {
+      ...CAPTURA_INICIAL,
+      senas: {
+        ...SIN_SENAS,
+        calle: direccion.calle,
+        numero_exterior: direccion.numero,
+        colonia: direccion.colonia,
+        codigo_postal: direccion.codigo_postal,
+      },
+      // porLaApp: si la persona escribe otro código postal, el municipio y la colonia guardados se quitan con él.
+      municipio: municipio
+        ? {
+            codigo: municipio.codigo,
+            texto: [municipio.nombre, municipio.estado].filter(Boolean).join(', '),
+            porLaApp: true,
+          }
+        : null,
+    },
     foto: lavanderia.foto ? { uri: lavanderia.foto.url, nueva: false } : null,
     fotos: lavanderia.fotos.map((foto, lugar) => ({ uri: foto.url, guardada: lugar })),
     servicios,
@@ -276,14 +278,15 @@ export function primerDiaConVentanas(ventanas: readonly string[]): number {
 
 /** Lo que el formulario manda: los cinco datos del registro, como los pide la API. */
 export function datosDe(formulario: Formulario): DatosDeLaLavanderia {
+  const { senas, municipio } = formulario.direccion;
   return {
     nombre: formulario.nombre,
     direccion: {
-      calle: formulario.calle,
-      numero: formulario.numero,
-      colonia: formulario.colonia,
-      codigo_postal: formulario.codigoPostal,
-      municipio: formulario.municipio?.codigo ?? '',
+      calle: senas.calle,
+      numero: senas.numero_exterior,
+      colonia: senas.colonia,
+      codigo_postal: senas.codigo_postal,
+      municipio: municipio?.codigo ?? '',
     },
     foto: formulario.foto?.nueva ? { uri: formulario.foto.uri } : null,
     servicios: SERVICIOS_QUE_SE_REGISTRAN.filter(({ tipo }) => formulario.servicios[tipo]?.ofrece).map(({ tipo }) => ({

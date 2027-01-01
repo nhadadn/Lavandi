@@ -3,11 +3,13 @@
 namespace App\Http\Requests;
 
 use App\Fotos\ReglasDeLaFoto;
+use App\Models\Repartidor;
 use App\Validacion\Contrasena;
 use App\Validacion\CorreoSinCuenta;
 use Closure;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\Rule;
 
 /**
  * Los datos del registro del repartidor: nombre, teléfono, correo, foto de perfil y tipo de vehículo
@@ -17,7 +19,7 @@ use Illuminate\Http\UploadedFile;
  * App\Http\Controllers\Api\RepartidorController.
  *
  * Solo se leen esos seis campos: cualquier otro, como un estado, una plaza o un rol, se ignora (repartidor-E01). El
- * tipo de vehículo es texto libre (lectura 3). Laravel quita los espacios de los lados y deja vacío lo que queda en
+ * tipo de vehículo es uno de Repartidor::TIPOS_DE_VEHICULO (repartidor-E58; C-364). Laravel quita los espacios de los lados y deja vacío lo que queda en
  * blanco, así que un dato de puros espacios se rechaza igual que uno que falta (repartidor-E02).
  *
  * El teléfono: de 10 a 15 dígitos, que pueden ir con espacios, guiones, paréntesis y un + al frente. Es una regla
@@ -26,6 +28,8 @@ use Illuminate\Http\UploadedFile;
 class RegistroDeRepartidorRequest extends FormRequest
 {
     private const TELEFONO_NO_VALIDO = 'El teléfono no es válido.';
+
+    private const VEHICULO_FUERA_DE_LA_LISTA = 'Elige un tipo de vehículo de la lista.';
 
     public function authorize(): bool
     {
@@ -43,7 +47,7 @@ class RegistroDeRepartidorRequest extends FormRequest
             'nombre' => ['required', 'string', 'max:255'],
             'telefono' => ['bail', 'required', 'string', 'max:20', 'regex:/^\+?[0-9 ()-]+$/', self::digitosDeTelefono(...)],
             'correo' => ['bail', 'required', 'string', 'email', 'max:255'],
-            'tipo_vehiculo' => ['required', 'string', 'max:100'],
+            'tipo_vehiculo' => ['bail', 'required', 'string', Rule::in(Repartidor::TIPOS_DE_VEHICULO)],
             'foto' => ReglasDeLaFoto::reglas(),
         ];
     }
@@ -69,9 +73,9 @@ class RegistroDeRepartidorRequest extends FormRequest
             'correo.string' => 'El correo no es válido.',
             'correo.email' => 'El correo no es válido.',
             'correo.max' => 'El correo no puede tener más de :max caracteres.',
-            'tipo_vehiculo.required' => 'Escribe tu tipo de vehículo.',
-            'tipo_vehiculo.string' => 'El tipo de vehículo va en texto.',
-            'tipo_vehiculo.max' => 'El tipo de vehículo es demasiado largo.',
+            'tipo_vehiculo.required' => 'Elige tu tipo de vehículo.',
+            'tipo_vehiculo.string' => self::VEHICULO_FUERA_DE_LA_LISTA,
+            'tipo_vehiculo.in' => self::VEHICULO_FUERA_DE_LA_LISTA,
             'foto.required' => 'Toma o elige tu foto de perfil.',
             'foto.file' => "La foto debe ser una imagen: {$tipos}.",
             'foto.image' => "La foto debe ser una imagen: {$tipos}.",

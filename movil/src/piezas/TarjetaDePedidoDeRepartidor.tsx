@@ -31,7 +31,8 @@ import {
   TEXTOS_DEL_REPARTIDOR as TEXTOS,
 } from '../repartidor/textos';
 import { letra } from '../tema/letra';
-import { color, elevacion, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { color, espaciado, grosor, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 import { Boton } from './Boton';
 import { colorDelEstado, InsigniaDeEstado } from './InsigniaDeEstado';
 
@@ -179,19 +180,18 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
-    boxShadow: elevacion[1],
+    ...TARJETA,
   },
-  // El pedido que espera respuesta, con la franja de la acción arriba, como en la Propuesta 04.
+  // El pedido que espera respuesta, con el contorno de la acción: se distingue de los demás de un vistazo.
   porResponder: {
-    borderTopWidth: espaciado[1],
-    borderTopColor: color.semantico.accion,
+    borderWidth: grosor.foco,
+    borderColor: color.semantico.accion,
   },
   cabecera: {
-    alignItems: 'flex-start',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: espaciado[2],
   },
   folio: {

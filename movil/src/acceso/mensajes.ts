@@ -6,12 +6,14 @@ import type { Falla } from './api';
 export const MENSAJES = {
   sinConexion: 'No se pudo conectar con el servidor. Revisa tu conexión e intenta de nuevo.',
   servidor: 'Algo salió mal. Intenta de nuevo.',
-  // ADR-0018: 5 intentos por minuto. El texto no repite el número, que vive en la configuración del servidor.
-  demasiadosIntentos: 'Demasiados intentos. Espera un minuto e intenta de nuevo.',
+  // Solo si el servidor no dijo cuál límite se pasó: el suyo dice si hay que esperar un minuto o más (registro-E39).
+  demasiadosIntentos: 'Demasiados intentos. Espera un poco e intenta de nuevo.',
   credenciales: 'El correo o la contraseña no son válidos.',
   google: 'No se pudo entrar con Google. Intenta de nuevo.',
   // Una cuenta sin ningún rol de la app, que no tiene módulo en ella (registro-E33; administracion-app-E09).
   sinAccesoALaApp: 'Esta cuenta no tiene acceso a la app.',
+  // El servidor ya no reconoce la sesión: venció, pasó su tope sin uso o se cerró desde otro lado (registro-E42).
+  sesionCerrada: 'Por seguridad cerramos tu sesión. Inicia sesión otra vez.',
 } as const;
 
 /**
@@ -33,7 +35,7 @@ export function mensajeGeneral(falla: Falla, camposVisibles: readonly string[] =
     case 'sin-sesion':
       return falla.mensaje || MENSAJES.credenciales;
     case 'demasiados-intentos':
-      return MENSAJES.demasiadosIntentos;
+      return falla.mensaje || MENSAJES.demasiadosIntentos;
     case 'sin-conexion':
       return MENSAJES.sinConexion;
     case 'servidor':

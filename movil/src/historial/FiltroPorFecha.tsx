@@ -15,7 +15,8 @@ import { StyleSheet, View } from 'react-native';
 import type { ErroresPorCampo } from '../configuracion/api';
 import { Boton } from '../piezas/Boton';
 import { CampoDeTexto } from '../piezas/CampoDeTexto';
-import { color, espaciado, grosor, radio } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { espaciado } from '../tema/theme';
 import { CONTRATO_DEL_HISTORIAL, type RangoDeFechas } from './api';
 import { conDiagonales, fechaDeTexto } from './fechas';
 import { TEXTOS_DEL_HISTORIAL } from './textos';
@@ -103,10 +104,7 @@ const estilos = StyleSheet.create({
   filtro: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   campos: {
     flexDirection: 'row',

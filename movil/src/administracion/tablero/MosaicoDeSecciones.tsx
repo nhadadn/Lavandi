@@ -20,7 +20,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { TituloDeSeccion } from '../../piezas/TituloDeSeccion';
 import { escalaDeTitular, letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, radio, tipografia } from '../../tema/theme';
 import type { Seccion } from '../rutas';
 import { TEXTOS_DE_LA_ADMINISTRACION } from '../textos';
 
@@ -70,7 +71,7 @@ export function MosaicoDeSecciones({ grupos, renglones, alAbrir }: Propiedades) 
                   />
                 ))}
                 {/* Con un número impar, la última va sola en su columna, de media anchura. */}
-                {par.length === 1 ? <View style={estilos.tarjeta} /> : null}
+                {par.length === 1 ? <View style={[estilos.tarjeta, estilos.hueco]} testID="hueco" /> : null}
               </View>
             ))}
           </View>
@@ -142,6 +143,11 @@ const estilos = StyleSheet.create({
     flexBasis: 0,
     minWidth: 0,
   },
+  // Lo mismo que ocupan los márgenes y el borde de una tarjeta: sin esto, la que va sola sale más ancha que su columna.
+  hueco: {
+    paddingLeft: espaciado[4] + TARJETA.borderWidth,
+    paddingRight: espaciado[2] + TARJETA.borderWidth,
+  },
   conBorde: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -150,10 +156,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espaciado[3],
     paddingLeft: espaciado[4],
     paddingRight: espaciado[2],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   presionada: {
     backgroundColor: color.semantico.superficie_hundida,

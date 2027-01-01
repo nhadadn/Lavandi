@@ -17,9 +17,9 @@
 // abierta, llevan al arranque, que abre la primera del módulo de la cuenta.
 //
 // El registro del repartidor (repartidor-E01) es de la entrada: sin sesión. Se llega a él desde el registro, con la
-// elección "¿Quieres pedir o repartir?" (C-256; repartidor-E04 y registro-E35). La cuenta del socio lavandería la crea la
-// administración, que le manda el enlace para fijar su contraseña; con ella inicia sesión aquí y su módulo le abre el
-// registro de la lavandería (alta-lavanderias-E04 y E32; lectura provisional de DD-053).
+// elección "¿Qué quieres hacer?" (C-256; repartidor-E04 y registro-E35). El socio lavandería crea su cuenta ahí mismo, con
+// "Unir mi lavandería" (C-354; alta-lavanderias-E40), o la administración lo invita y él fija su contraseña
+// (alta-lavanderias-E32). En los dos casos su módulo le abre el registro de la lavandería (alta-lavanderias-E04).
 //
 // Tampoco se muestra ninguna mientras carga la letra de la marca (adenda del 2026-11-21 de ADR-0013): la carga empieza
 // junto con la lectura de la sesión, y si falla, la app sigue con la letra del sistema.
@@ -102,6 +102,7 @@ function Pantallas({ letraLista }: { letraLista: boolean }) {
           <Stack.Screen name="inicio-de-sesion" />
           <Stack.Screen name="recuperar-contrasena" />
           <Stack.Screen name="registro-de-repartidor" />
+          <Stack.Screen name="registro-de-lavanderia" />
         </Stack.Protected>
       </Stack>
     </>

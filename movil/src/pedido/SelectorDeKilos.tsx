@@ -9,6 +9,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
+import { TARJETA } from '../piezas/tarjeta';
 import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import { kilosEnTexto, moverKilosDesdeCero, type LimitesDeKilos } from './kilos';
 import { TEXTOS_DE_LOS_KILOS } from './textos';
@@ -99,10 +100,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   pregunta: {
     color: color.semantico.texto,

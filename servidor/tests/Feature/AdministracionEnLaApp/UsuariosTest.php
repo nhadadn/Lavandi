@@ -98,6 +98,7 @@ class UsuariosTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->sinTopeSinUso();
 
         // La plaza de prepararPedido(), con su zona en (-120, 10); y otra, con su zona en (-118, 10).
         $this->prepararPedido();

@@ -41,7 +41,8 @@ import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
 import { TituloDeSeccion } from '../../../src/piezas/TituloDeSeccion';
 import { letra } from '../../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
+import { TARJETA } from '../../../src/piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../../src/tema/theme';
 
 export default function FichaDelUsuarioEnLaAdministracion() {
   const regresar = useRegresar(RUTA_DE_LOS_USUARIOS);
@@ -202,8 +203,11 @@ const estilos = StyleSheet.create({
     color: color.semantico.texto_suave,
     fontSize: tipografia.escala.cuerpo,
   },
+  // El nombre con su insignia, en su tarjeta: la insignia no se lee igual sobre la luz.
   presentacion: {
     gap: espaciado[3],
+    padding: espaciado[4],
+    ...TARJETA,
   },
   // La insignia no se estira a todo lo ancho.
   insignia: {
@@ -212,10 +216,7 @@ const estilos = StyleSheet.create({
   // La tarjeta de los datos, con un renglón por dato.
   tarjeta: {
     paddingHorizontal: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   dato: {
     flexDirection: 'row',
@@ -242,10 +243,7 @@ const estilos = StyleSheet.create({
   pedido: {
     gap: espaciado[2],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   cabecera: {
     flexDirection: 'row',

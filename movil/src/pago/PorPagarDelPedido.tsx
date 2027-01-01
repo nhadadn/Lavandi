@@ -11,7 +11,8 @@ import { montoEnTexto } from '../pedido/kilos';
 import { RenglonDeMonto } from '../pedido/ResumenDelPedido';
 import { Boton } from '../piezas/Boton';
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import { pagarEnTexto, sinPagoEnTexto, TEXTOS_POR_PAGAR, type PagoPorHacer } from './porPagar';
 
 interface Propiedades {
@@ -47,10 +48,8 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
+    ...TARJETA,
     borderColor: color.estado.atencion,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
   },
   titulo: {
     color: color.semantico.texto,

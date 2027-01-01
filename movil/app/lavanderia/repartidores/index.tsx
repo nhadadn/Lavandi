@@ -22,7 +22,8 @@ import {
   TEXTOS_DE_LOS_REPARTIDORES as TEXTOS,
 } from '../../../src/repartidores-lavanderia/textos';
 import { letra } from '../../../src/tema/letra';
-import { color, elevacion, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
+import { TARJETA } from '../../../src/piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../../src/tema/theme';
 
 export default function MisRepartidores() {
   const router = useRouter();
@@ -84,11 +85,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
-    boxShadow: elevacion[1],
+    ...TARJETA,
   },
   datos: {
     flex: 1,

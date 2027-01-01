@@ -15,6 +15,7 @@ import {
   usarElServidorDeLaLavanderia,
   type Plataforma,
 } from '../apoyo/lavanderia';
+import { elegirElVehiculo } from '../apoyo/vehiculo';
 
 jest.setTimeout(60_000);
 
@@ -28,8 +29,8 @@ const DATOS: [string, string, string][] = [
   ['telefono', 'Teléfono', '618 123 4567'],
   ['correo', 'Correo electrónico', 'dora@ejemplo.com'],
   ['password', 'Contraseña', 'contrasena-de-prueba'],
-  ['tipo_vehiculo', 'Tipo de vehículo', 'Bicicleta'],
 ];
+const VEHICULO = 'Camioneta';
 
 async function abrirMisRepartidores(plataforma: Plataforma = 'android') {
   await abrirLaAppConSesion(plataforma, RUTA_DE_LOS_PEDIDOS);
@@ -44,6 +45,7 @@ async function abrirElRegistroYLlenarlo(plataforma: Plataforma = 'android') {
   for (const [, etiqueta, valor] of DATOS) {
     await fireEvent.changeText(screen.getByLabelText(etiqueta), valor);
   }
+  await elegirElVehiculo(VEHICULO);
   camara.__fotoDeLaCamara({ uri: 'file:///camara/dora.jpg', width: 3000, height: 4000 });
   await fireEvent.press(screen.getByRole('button', { name: 'Tomar foto' }));
   await screen.findByLabelText('Su foto de perfil');
@@ -90,7 +92,7 @@ test.each(PLATAFORMAS)(
       metodo: 'POST',
       ruta: API,
       multipart: true,
-      cuerpo: { ...Object.fromEntries(DATOS.map(([campo, , valor]) => [campo, valor])), foto: { tipo: 'image/jpeg' } },
+      cuerpo: { ...Object.fromEntries(DATOS.map(([campo, , valor]) => [campo, valor])), tipo_vehiculo: VEHICULO, foto: { tipo: 'image/jpeg' } },
     });
   },
 );

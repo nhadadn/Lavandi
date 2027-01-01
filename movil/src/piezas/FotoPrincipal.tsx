@@ -21,6 +21,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
 import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 
 interface Propiedades {
   /** La dirección de la foto principal, como la da el servidor. */
@@ -69,10 +70,7 @@ export function FotoPrincipal({ url, fotos, paraLeer, children, testID = 'foto-p
 const estilos = StyleSheet.create({
   tarjeta: {
     overflow: 'hidden',
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   area: {
     height: ALTO_DE_LA_FOTO,

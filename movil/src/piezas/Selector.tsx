@@ -1,7 +1,7 @@
 // Un campo para elegir de una lista: el municipio del territorio (direcciones-E17) y la colonia de un código postal
 // (direcciones-E19 y E20). Es la pieza que decidió la decisión 29 del acta del 2026-11-20 (design.md de
 // openspec/changes/direcciones, Open Questions): se ve como CampoDeTexto y, al tocarlo, abre una hoja (Modal de React
-// Native) con un buscador y la lista. Sin dependencias nuevas: Modal, TextInput y FlatList.
+// Native) con la lista y, si es larga, un buscador. Sin dependencias nuevas: Modal, TextInput y FlatList.
 //
 // - El campo se anuncia como botón, con su etiqueta, lo que muestra (la elegida o el marcador) y si la hoja está abierta.
 // - Cada opción es de radio, con su estado, y se elige tocando toda la fila, como las opciones de dirección. La
@@ -45,7 +45,8 @@ interface Propiedades {
   /** Lo que muestra el campo: el texto de la elegida o lo que se escribió a mano. Vacío, el marcador. */
   valor: string;
   marcador: string;
-  etiquetaDeLaBusqueda: string;
+  /** El nombre del buscador. Sin él, la hoja va sin buscador: para una lista corta (repartidor-E58). */
+  etiquetaDeLaBusqueda?: string;
   opciones: readonly OpcionDelSelector[];
   /** La clave de la elegida, para anunciarla elegida en la lista. */
   elegida: string | null;
@@ -145,17 +146,19 @@ export function Selector({
               <Text style={[estilos.textoDeCerrar, letra('cuerpo', 'semifuerte')]}>Cerrar</Text>
             </Pressable>
           </View>
-          <TextInput
-            accessibilityLabel={etiquetaDeLaBusqueda}
-            placeholder={etiquetaDeLaBusqueda}
-            placeholderTextColor={color.semantico.texto_suave}
-            value={busqueda}
-            onChangeText={setBusqueda}
-            autoCorrect={false}
-            autoCapitalize="none"
-            returnKeyType="search"
-            style={[estilos.buscador, letra('cuerpo', 'regular')]}
-          />
+          {etiquetaDeLaBusqueda ? (
+            <TextInput
+              accessibilityLabel={etiquetaDeLaBusqueda}
+              placeholder={etiquetaDeLaBusqueda}
+              placeholderTextColor={color.semantico.texto_suave}
+              value={busqueda}
+              onChangeText={setBusqueda}
+              autoCorrect={false}
+              autoCapitalize="none"
+              returnKeyType="search"
+              style={[estilos.buscador, letra('cuerpo', 'regular')]}
+            />
+          ) : null}
           <FlatList
             data={visibles}
             keyExtractor={(opcion) => opcion.clave}
@@ -253,7 +256,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espaciado[2],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
   },
   campoConError: {
@@ -305,7 +308,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: espaciado[2],
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
   },
   cerrarPresionado: {
     backgroundColor: color.semantico.superficie_hundida,
@@ -320,7 +323,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espaciado[2],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
     color: color.semantico.texto,
     fontSize: tipografia.escala.cuerpo,

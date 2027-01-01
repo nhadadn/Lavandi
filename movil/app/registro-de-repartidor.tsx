@@ -10,7 +10,7 @@
 // CLIENTE, en el panel (repartidor-E05). Mientras manda, el botón se bloquea. Sin conexión, sin escenario propio: los
 // mensajes generales de la app, y lo escrito se queda.
 //
-// La persona llega aquí desde el registro, con la elección "¿Quieres pedir o repartir?" (C-256; repartidor-E04 y
+// La persona llega aquí desde el registro, con la elección "¿Qué quieres hacer?" (C-256; repartidor-E04 y
 // registro-E35; src/acceso/EleccionDeRegistro.tsx): este es el registro de "Repartir", y "Pedir" lo cambia por el del
 // usuario sin apilarlo. Es la lectura provisional de DD-053; la DD sigue abierta. "Regresar" vuelve a la pantalla que
 // abrió el registro, o lleva al inicio de sesión si no hay ninguna. Con la sesión abierta no se ve (app/_layout.tsx).

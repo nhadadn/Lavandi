@@ -93,8 +93,8 @@ Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3` (Módulo A #2) y `NSV
 
 ### Requirement: Sesión que se conserva sin volver a escribir la contraseña
 
-El servidor DEBE (MUST) reconocer la sesión por su token de Sanctum hasta que la persona la cierre. La app DEBE (MUST)
-guardar la sesión de forma segura y conservarla al volver a abrirse, sin pedir otra vez el correo ni la contraseña.
+El servidor DEBE (MUST) reconocer la sesión por su token de Sanctum hasta que la persona la cierre o pase su tope sin uso
+(registro-E42). La app DEBE (MUST) guardar la sesión de forma segura y conservarla al volver a abrirse, sin pedir otra vez el correo ni la contraseña.
 
 Cita: A → `NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3` (Control de acceso); D → ADR-0005 y ADR-0018 (dónde se guarda)
 
@@ -109,7 +109,8 @@ Cita: A → `NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3` (Control de acceso); 
 
 - **DADO** que la persona inició sesión y cerró la app
 - **CUANDO** vuelve a abrirla
-- **ENTONCES** entra con su sesión, sin que se le pida el correo ni la contraseña
+- **ENTONCES** entra con su sesión, sin que se le pida el correo ni la contraseña, si no pasó su tope sin uso
+  (registro-E42)
 - **Y** si el servidor ya no reconoce el token, la app lo borra y la lleva a la entrada
 - **Y** con la app abierta, si cualquier pantalla del usuario, de la lavandería o del repartidor recibe un 401 con el
   token de la sesión, la app también lo borra y abre el inicio de sesión como primera pantalla, como la administración
@@ -139,6 +140,28 @@ bienvenida-E01)
 - **Y** lo borra del teléfono y la lleva a la entrada
 - **Y** antes de cerrarla, en el perfil del usuario como en los demás módulos, la app pide confirmarlo ("¿Cerrar
   sesión?"); con "Cancelar" sigue dentro (C-263; hallazgo M1 de la auditoría del 2026-12-07)
+
+### Requirement: La sesión que nadie usa se cierra sola
+
+El servidor DEBE (MUST) dejar de reconocer la sesión de la app que lleva sin usarse más del tope de su papel: 30 días el
+usuario; 24 horas la lavandería, el repartidor y la administración. El tope vive en configuración (`acceso.minutos_sin_uso`)
+y cuenta desde la última petición de esa sesión. Mientras se use, NO DEBE (MUST NOT) pedir otra vez la contraseña.
+
+Cita: A → `NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3` (Control de acceso: "mantiene su sesión abierta de forma segura, sin
+necesidad de que escriba su contraseña cada vez"); A → `NSV-2026-001-v8.pdf:10:Cláusula X` (medidas de seguridad técnicas
+razonables); C → C-368; D → ADR-0018, adenda del 2026-12-29 (las cifras, que son técnicas y no vienen del contrato)
+
+#### Scenario: registro-E42 — Pasado su tope sin uso, la sesión pide entrar otra vez
+
+- **DADO** una sesión de la app abierta en un teléfono
+- **CUANDO** pasa el tope de su papel sin ninguna petición, y después la persona abre la app
+- **ENTONCES** el servidor responde 401 y la app borra la sesión del teléfono
+- **Y** abre el inicio de sesión, que lo explica: "Por seguridad cerramos tu sesión. Inicia sesión otra vez."
+- **Y** si la usó antes de su tope, sigue dentro y el tiempo vuelve a contar desde cero
+- **Y** la sesión de la misma cuenta en otro teléfono, si se usa, sigue abierta
+- **Y** si la persona cierra su sesión, el aviso no sale
+- **Y** los avisos de pedidos siguen llegando al teléfono, que solo dicen el folio: así el repartidor se entera de un pedido
+  nuevo y entra otra vez
 
 ### Requirement: Autorización en un solo componente, con el rol de usuario
 
@@ -309,6 +332,50 @@ Cita: A → `NSV-2026-001-v8.pdf:10:Cláusula X` (medidas de seguridad técnicas
   minuto
 - **ENTONCES** el servidor responde que hay demasiados intentos y no manda otro correo
 
+### Requirement: Límite por dirección de internet
+
+El servidor DEBE (MUST) limitar también por dirección de internet, lleve el correo que lleve cada intento: los intentos
+por minuto del inicio de sesión, de la recuperación y de los registros, y las cuentas nuevas por hora entre todos los
+registros: los tres públicos y el de los repartidores que registra una lavandería. En IPv6 cuenta la red de la conexión
+(/64) y no cada una de sus direcciones. Los límites viven en configuración.
+
+Cita: A → `NSV-2026-001-v8.pdf:10:Cláusula X` (medidas de seguridad técnicas razonables) · D → ADR-0018, adenda del
+2026-12-28 · C → C-355
+
+El ANEXO A no nombra esta medida: es una decisión técnica, pedida en C-355.
+
+#### Scenario: registro-E39 — Cambiar de correo no esquiva el límite
+
+- **DADO** el límite configurado de intentos por minuto y de cuentas nuevas por hora de una dirección
+- **CUANDO** desde esa dirección llega un intento más que el límite, con otro correo cada vez
+- **ENTONCES** el servidor responde que hay demasiados intentos, y pasado el minuto los vuelve a aceptar
+- **Y** al llegar al tope de cuentas nuevas, los registros lo dicen y no crean otra hasta que pase la hora
+- **Y** ningún correo, escrito como sea, reinicia el contador de la dirección
+- **Y** un registro con datos que no valen no gasta el tope de cuentas, quien ya tiene cuenta sigue entrando y otra
+  dirección no se ve afectada
+
+### Requirement: Contraseña que no sea fácil de adivinar
+
+Al crear una contraseña, en un registro, en la recuperación o en el comando de la administración, el servidor DEBE
+(MUST) rechazar la que es fácil de adivinar. Se revisa con una lista del proyecto: la contraseña no se manda a ningún
+servicio externo. Las contraseñas que ya existen siguen sirviendo.
+
+Cita: A → `NSV-2026-001-v8.pdf:10:Cláusula X` (medidas de seguridad técnicas razonables) · D → ADR-0018, adenda del
+2026-12-28 · C → C-355
+
+El ANEXO A no nombra esta medida: es una decisión técnica, pedida en C-355.
+
+#### Scenario: registro-E40 — Una contraseña fácil se rechaza
+
+- **DADO** una persona que crea su contraseña
+- **CUANDO** escribe una de las más usadas, una de caracteres repetidos o seguidos, o una que solo es una palabra común,
+  la marca, su correo o, en los registros, su nombre, con o sin números y signos
+- **ENTONCES** el servidor la rechaza con "Esa contraseña es muy fácil de adivinar. Elige otra." junto al campo
+- **Y** una frase o una combinación que solo contiene una de esas palabras se acepta
+
+En la recuperación no se compara el nombre: contestar distinto según el nombre de la cuenta, sin haber validado el enlace,
+le diría a cualquiera cómo se llama la persona.
+
 ### Requirement: Enlaces a los documentos legales en el registro
 
 La pantalla de registro DEBE (MUST) mostrar los enlaces al aviso de privacidad y a los términos y condiciones que
@@ -359,15 +426,14 @@ C → C-140, con su complemento, la decisión 56 del acta del 2026-11-20 (C-245)
 
 ### Requirement: Cada papel tiene su entrada y entra a su módulo
 
-El registro de la app DEBE (MUST) preguntar si la persona quiere pedir o repartir, y llevarla al registro del usuario o
-al del repartidor; la cuenta del socio lavandería NO DEBE (MUST NOT) salir de este registro, sino de la administración
-(alta-lavanderias-E32). Con su correo y su contraseña, la cuenta de cada papel DEBE (MUST) entrar a su módulo y no al
+El registro de la app DEBE (MUST) preguntar si la persona quiere pedir, repartir o unir su lavandería, y llevarla al
+registro de ese papel (repartidor-E04; alta-lavanderias-E40). Con su correo y su contraseña, la cuenta de cada papel DEBE (MUST) entrar a su módulo y no al
 de otro.
 
 Cita: A → `NSV-2026-001-v8.pdf:21:ANEXO A, Sección A.4.3` (los cuatro módulos accesibles y funcionales); A →
 `NSV-2026-001-v8.pdf:18:ANEXO A, Sección A.3, Módulo C #1` (registro del repartidor); C → C-256 ("al momento del
-registro debemos preguntar que quieres hacer, cliente, repartidor?"; las lavanderías se unen desde la administración);
-D → lectura provisional de DD-053, recomendación de Claude; la DD sigue abierta
+registro debemos preguntar que quieres hacer, cliente, repartidor?") y C-354 (la lavandería también se une desde el
+registro); la DD-053 sigue abierta
 
 #### Scenario: registro-E34 — Las cuentas de prueba de cada papel entran a su módulo
 
@@ -377,14 +443,14 @@ D → lectura provisional de DD-053, recomendación de Claude; la DD sigue abier
 - **ENTONCES** recibe su rol y abre la primera ruta de su módulo, y la de los otros módulos le responde 403
 - **Y** la cuenta de socio sin lavandería entra y no tiene lavandería: la app le abre el registro de la lavandería
 
-#### Scenario: registro-E35 — El registro pregunta "¿Quieres pedir o repartir?"
+#### Scenario: registro-E35 — El registro pregunta "¿Qué quieres hacer?"
 
 - **DADO** la pantalla de registro de la app, sin sesión
 - **CUANDO** se abre
-- **ENTONCES** arriba pregunta "¿Quieres pedir o repartir?", con "Pedir" elegida: es el registro del usuario
-- **Y** "Repartir" la cambia por el registro del repartidor (repartidor-E04), y "Pedir" la regresa, sin apilar
-  pantallas: "atrás" vuelve a la pantalla que abrió el registro
-- **Y** debajo dice que la cuenta de quien tiene una lavandería la da la administración
+- **ENTONCES** arriba pregunta "¿Qué quieres hacer?", con "Pedir" elegida: es el registro del usuario
+- **Y** "Repartir" la cambia por el registro del repartidor (repartidor-E04), "Unir mi lavandería" por el del socio
+  lavandería (alta-lavanderias-E40), y "Pedir" la regresa, sin apilar pantallas: "atrás" vuelve a la pantalla que abrió
+  el registro
 - **Y** los textos viven en el archivo de textos de la entrada, sin el nombre del producto
 
 ### Requirement: El registro pide el nombre
@@ -419,6 +485,16 @@ Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3` (Módulo A #2, el ini
 - **CUANDO** la persona toca el ojo
 - **ENTONCES** lo escrito se ve, y al tocarlo otra vez se oculta, sin perderse
 - **Y** el lector de pantalla lo anuncia como "Mostrar contraseña" u "Ocultar contraseña"
+
+#### Scenario: registro-E41 — El inicio de sesión, con el formulario en su panel
+
+- **DADO** una persona sin sesión
+- **CUANDO** abre el inicio de sesión
+- **ENTONCES** el logotipo y el saludo van arriba, al centro, y el saludo es lo más grande
+- **Y** los campos, "¿Olvidaste tu contraseña?" y "Iniciar sesión" van en un panel sobre la luz de la marca
+- **Y** Google y "Regístrate" quedan debajo del panel, con las mismas funciones
+
+C → C-362.
 
 #### Scenario: registro-E38 — Volver a intentar sin conexión
 

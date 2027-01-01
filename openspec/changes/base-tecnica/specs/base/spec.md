@@ -165,3 +165,47 @@ Cita: A → `NSV-2026-001-v8.pdf:21:ANEXO A, Sección A.4.3` (el recorrido compl
 - **CUANDO** la lectura falla, sin conexión o por el servidor, o el teléfono no da su ubicación
 - **ENTONCES** la pantalla dice qué pasó y ofrece "Intentar de nuevo"
 - **Y** al tocarlo vuelve a pedir la lectura y, si llega, la muestra
+
+### Requirement: Un mismo aspecto con luz, panel y barra
+
+Las pantallas que lo llevan DEBEN (MUST) usar el mismo fondo de luz, el mismo panel y la misma barra inferior, con los
+colores y las medidas de `tokens.json`, sin perder contraste, área táctil ni lo que lee el lector de pantalla.
+
+Cita: C → C-360 a C-363 (`vault/meta/actas/acta-2026-12-29-mejora-visual.md`); D → ADR-0013, adenda del 2026-12-29.
+Es aspecto: no agrega funciones.
+
+#### Scenario: base-E14 — La luz de fondo, el panel y el botón principal
+
+- **DADO** una pantalla con el fondo de luz
+- **CUANDO** se dibuja
+- **ENTONCES** detrás de todo van los colores de ilustración de la marca, difusos, o el color del estado que se le dé, sin
+  recibir toques y sin que el lector de pantalla los lea
+- **Y** lo que va en un panel es translúcido, y el texto y el texto suave cumplen 4.5:1 aunque debajo haya negro
+- **Y** el encabezado va sobre la luz sin su franja blanca, con "‹ Atrás" en su propia píldora, opaca
+- **Y** la que llega hasta arriba lleva un velo detrás de la hora y la batería
+- **Y** el botón principal lleva relieve y sombra, y su texto cumple 4.5:1 en los dos extremos del relieve; apagado, no los
+  lleva
+
+#### Scenario: base-E15 — La barra inferior flota sobre el contenido
+
+- **DADO** una pantalla con la barra inferior
+- **CUANDO** el contenido llega hasta abajo
+- **ENTONCES** la barra es una píldora encima de él, el contenido se desvanece detrás y al final queda libre el lugar de la
+  barra
+- **Y** la entrada elegida se distingue por el color, la letra fuerte y la marca de su ícono, y se anuncia como seleccionada
+- **Y** en una pantalla de adentro, como "Tu pedido", tocar la elegida abre su pantalla
+
+#### Scenario: base-E16 — Un solo aspecto en los cuatro módulos
+
+- **DADO** cualquier pantalla de la app: del usuario, de la lavandería, del repartidor o de la administración
+- **CUANDO** se dibuja
+- **ENTONCES** detrás lleva la luz de fondo, salvo la que pone una foto o el color del estado en su lugar
+- **Y** sus tarjetas salen de un solo estilo: translúcidas, de esquinas amplias, con sombra suave y sin contorno gris
+- **Y** los campos de un formulario, los buscadores y las insignias de estado van dentro de una tarjeta, no sueltos sobre la
+  luz
+- **Y** todo texto de tamaño normal que cae sobre la luz, también el de los enlaces, cumple 4.5:1 en su punto más intenso; el
+  nombre del estado en "Tu pedido", de 44, cumple 3:1
+- **Y** la primera pantalla de la lavandería y la del repartidor abren con el logotipo horizontal (el símbolo y la palabra;
+  provisional hasta DD-059), el nombre del módulo y su título, que es el único encabezado
+- **Y** los accesos de esas dos van en una sola línea; con la letra del teléfono en grande, de dos en dos
+- **Y** el pedido que espera respuesta se distingue por el contorno del color de la acción, además de sus botones

@@ -48,7 +48,7 @@ describe('base: arranque de la app', () => {
   test('base-E09 — la primera pantalla muestra el nombre que dice la configuración', async () => {
     await renderRouter(APP, { initialUrl: '/' });
 
-    expect(await screen.findByText(NOMBRE_DE_PRUEBA)).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: NOMBRE_DE_PRUEBA })).toBeOnTheScreen();
   });
 
   // Desde avisos-E17, index.ts registra primero el manejador de los mensajes de Firebase con la app al fondo, y luego

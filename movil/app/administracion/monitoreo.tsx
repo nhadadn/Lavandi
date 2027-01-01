@@ -60,7 +60,8 @@ import { MensajeDeError } from '../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { TituloDeSeccion } from '../../src/piezas/TituloDeSeccion';
 import { escalaDeTitular, letra } from '../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../src/tema/theme';
+import { TARJETA } from '../../src/piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../src/tema/theme';
 
 export default function MonitoreoDePedidos() {
   const regresar = useRegresar(RUTA_DEL_INICIO_DE_LA_ADMINISTRACION);
@@ -241,10 +242,7 @@ const estilos = StyleSheet.create({
   },
   tarjeta: {
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   // La .resumen de P7-10.
   resumen: {
@@ -278,10 +276,7 @@ const estilos = StyleSheet.create({
   // La .horario de P7-10: una sola tarjeta, con sus filas a todo lo ancho.
   horario: {
     overflow: 'hidden',
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   // Quién reparte el pedido, bajo sus datos: alineado con la columna de los datos de la fila (la hora mide 64 y la
   // separa 12), con el mismo relleno de la fila a la derecha y abajo.

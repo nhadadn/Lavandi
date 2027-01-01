@@ -43,6 +43,7 @@ class LimiteDeIntentosDeLasEntradasTest extends TestCase
         return [
             'el registro' => ['/api/registro', ['correo' => self::CORREO, 'password' => 'corta']],
             'el registro del repartidor' => ['/api/repartidor/registro', ['correo' => self::CORREO]],
+            'el registro del socio lavandería' => ['/api/socio/registro', ['correo' => self::CORREO]],
             'la entrada con Google' => ['/api/sesion/google', []],
         ];
     }
@@ -97,6 +98,7 @@ class LimiteDeIntentosDeLasEntradasTest extends TestCase
         $this->intentar('/api/sesion', ['correo' => self::CORREO, 'password' => 'otra-contrasena'])->assertUnprocessable();
         $this->intentar('/api/sesion/google', [])->assertUnprocessable();
         $this->intentar('/api/repartidor/registro', ['correo' => self::CORREO])->assertUnprocessable();
+        $this->intentar('/api/socio/registro', ['correo' => self::CORREO])->assertUnprocessable();
     }
 
     /**

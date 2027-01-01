@@ -42,6 +42,11 @@ export function registrar({ nombre, ...credenciales }: DatosDelRegistro): Promis
   return pedir<SesionNueva>('registro', { metodo: 'POST', cuerpo: { nombre, ...soloCredenciales(credenciales) } });
 }
 
+/** POST /socio/registro: crea la cuenta de quien une su lavandería y abre su sesión (alta-lavanderias-E40). */
+export function registrarSocio({ nombre, ...credenciales }: DatosDelRegistro): Promise<Resultado<SesionNueva>> {
+  return pedir<SesionNueva>('socio/registro', { metodo: 'POST', cuerpo: { nombre, ...soloCredenciales(credenciales) } });
+}
+
 /** POST /sesion: abre la sesión con el correo y la contraseña (registro-E07 y E09). */
 export function iniciarSesion(credenciales: Credenciales): Promise<ResultadoDeEntrada<SesionNueva>> {
   return pedirLaSesion('sesion', soloCredenciales(credenciales));

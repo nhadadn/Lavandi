@@ -47,6 +47,7 @@ import { CampoDeTexto } from '../../src/piezas/CampoDeTexto';
 import { FallaConReintento } from '../../src/piezas/FallaConReintento';
 import { MensajeDeError } from '../../src/piezas/MensajeDeError';
 import { BarraInferior } from '../../src/piezas/BarraInferior';
+import { Grupo } from '../../src/piezas/Grupo';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { CerrarSesion } from '../../src/sesion/CerrarSesion';
 import { useSesion } from '../../src/sesion/ProveedorDeSesion';
@@ -74,8 +75,10 @@ export default function MiPerfil() {
       ) : null}
       {estado.fase === 'listo' ? (
         <>
-          <FotoDePerfil foto={estado.perfil.foto} alGuardar={actualizar} />
-          <NombreYCorreo perfil={estado.perfil} alGuardar={actualizar} />
+          <Grupo>
+            <FotoDePerfil foto={estado.perfil.foto} alGuardar={actualizar} />
+            <NombreYCorreo perfil={estado.perfil} alGuardar={actualizar} />
+          </Grupo>
           <DireccionesGuardadas favoritas={favoritas} usadas={usadas} />
         </>
       ) : null}

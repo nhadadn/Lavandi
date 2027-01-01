@@ -4,13 +4,12 @@
 //
 // El catálogo ayuda y no bloquea (requisito "La colonia, por código postal"): sin colonias, o si no llegaron, la colonia
 // se escribe a mano.
-import { useEffect, useState } from 'react';
+import { useEffect, useEffectEvent, useState } from 'react';
 
 import { useSesion } from '../sesion/ProveedorDeSesion';
 import { consultarColonias, type ColoniaDelCatalogo } from './api';
+import { LARGO_DEL_CODIGO_POSTAL } from './captura';
 
-/** El código postal de México son cinco números (direcciones-E20). */
-export const LARGO_DEL_CODIGO_POSTAL = 5;
 const CINCO_NUMEROS = new RegExp(`^\\d{${LARGO_DEL_CODIGO_POSTAL}}$`);
 
 /**
@@ -24,11 +23,17 @@ export type EstadoDeLasColonias =
   | { fase: 'sin-colonias' }
   | { fase: 'no-disponibles' };
 
-export function useColonias(codigoPostal: string): EstadoDeLasColonias {
+/** alLlegar recibe las colonias cuando llegan, una vez por código postal, con lo que la pantalla sabe en ese momento. */
+export function useColonias(
+  codigoPostal: string,
+  alLlegar: (colonias: ColoniaDelCatalogo[]) => void,
+): EstadoDeLasColonias {
   const { token } = useSesion();
   const completo = CINCO_NUMEROS.test(codigoPostal);
   // La última respuesta, con el código postal que pidió.
   const [respuesta, setRespuesta] = useState<{ codigo: string; estado: EstadoDeLasColonias } | null>(null);
+
+  const avisar = useEffectEvent(alLlegar);
 
   useEffect(() => {
     if (!token || !completo) {
@@ -44,6 +49,9 @@ export function useColonias(codigoPostal: string): EstadoDeLasColonias {
         estado = resultado.datos.length > 0 ? { fase: 'con-colonias', colonias: resultado.datos } : { fase: 'sin-colonias' };
       }
       setRespuesta({ codigo: codigoPostal, estado });
+      if (estado.fase === 'con-colonias') {
+        avisar(estado.colonias);
+      }
     });
     return () => {
       vigente = false;

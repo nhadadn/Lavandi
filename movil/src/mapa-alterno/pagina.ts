@@ -87,6 +87,8 @@ export interface Encuadre {
   abarcaConUno: number;
   /** El margen entre los puntos de las orillas y el borde del mapa. */
   margen: number;
+  /** Lo que tapa abajo lo que se encima en el mapa: los puntos quedan arriba de eso (cercanas-E30). */
+  tapadoAbajo?: number;
 }
 
 /** Lo que la página le dice a la app. */
@@ -279,7 +281,10 @@ const CODIGO = `
     if (encuadre.puntos.length === 1) {
       mapa.fitBounds(caja(encuadre.puntos[0], encuadre.abarcaConUno));
     } else if (encuadre.puntos.length > 1) {
-      mapa.fitBounds(L.latLngBounds(encuadre.puntos), { padding: [encuadre.margen, encuadre.margen] });
+      mapa.fitBounds(L.latLngBounds(encuadre.puntos), {
+        paddingTopLeft: [encuadre.margen, encuadre.margen],
+        paddingBottomRight: [encuadre.margen, encuadre.margen + (encuadre.tapadoAbajo || 0)]
+      });
     }
   }
 
@@ -320,10 +325,12 @@ const CODIGO = `
 export interface AperturaDelMapa {
   etiqueta: string;
   vista?: Vista;
+  /** Lo que tapa abajo lo que se encima en el mapa, en px: la atribución sube hasta quedar a la vista (cercanas-E30). */
+  tapadoAbajo?: number;
 }
 
 /** La página completa del mapa alterno, con sus datos escapados. */
-export function paginaDelMapaAlterno({ etiqueta, vista }: AperturaDelMapa): string {
+export function paginaDelMapaAlterno({ etiqueta, vista, tapadoAbajo = 0 }: AperturaDelMapa): string {
   const datos = {
     etiqueta,
     vista: vista ?? null,
@@ -338,7 +345,7 @@ export function paginaDelMapaAlterno({ etiqueta, vista }: AperturaDelMapa): stri
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="stylesheet" href="${LEAFLET.css.url}" integrity="${LEAFLET.css.integridad}" crossorigin="anonymous">
-<style>${ESTILOS}</style>
+<style>${ESTILOS}.leaflet-bottom { bottom: ${tapadoAbajo}px; }</style>
 </head>
 <body>
 <div id="mapa" role="application"></div>

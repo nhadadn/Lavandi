@@ -22,7 +22,8 @@ import { MensajeDeError } from '../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { Parrafo } from '../../src/piezas/Parrafo';
 import { letra } from '../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../src/tema/theme';
+import { TARJETA } from '../../src/piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../src/tema/theme';
 
 export default function DiasDeAsueto() {
   const regresar = useRegresar(RUTA_DEL_PERFIL_DE_LA_LAVANDERIA);
@@ -81,10 +82,7 @@ const estilos = StyleSheet.create({
     gap: espaciado[1],
     paddingHorizontal: espaciado[4],
     paddingVertical: espaciado[3],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   fecha: {
     color: color.semantico.texto,

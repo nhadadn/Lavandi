@@ -15,6 +15,7 @@ import { useRegresar } from '../../../../src/navegacion/regresar';
 import { hayMotivo } from '../../../../src/pedidos-lavanderia/useRechazo';
 import { Boton } from '../../../../src/piezas/Boton';
 import { CampoDeTexto } from '../../../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../../src/piezas/Pantalla';
 import { TarjetaDePedidoDeRepartidor } from '../../../../src/piezas/TarjetaDePedidoDeRepartidor';
@@ -37,14 +38,16 @@ export default function RechazoDelPedidoDelRepartidor() {
   return (
     <Pantalla desplazable encabezado={{ titulo: TEXTOS.tituloDelRechazo, alRegresar: regresar }}>
       {pedido ? <TarjetaDePedidoDeRepartidor pedido={pedido} /> : null}
-      <CampoDeTexto
-        nombre="motivo"
-        etiqueta={TEXTOS.motivo}
-        valor={motivo}
-        alCambiar={setMotivo}
-        error={errorDelMotivo}
-        multilinea
-      />
+      <Grupo>
+        <CampoDeTexto
+          nombre="motivo"
+          etiqueta={TEXTOS.motivo}
+          valor={motivo}
+          alCambiar={setMotivo}
+          error={errorDelMotivo}
+          multilinea
+        />
+      </Grupo>
       <MensajeDeError texto={errorGeneral} />
       <Boton ocupado={enviando} deshabilitado={!hayMotivo(motivo)} onPress={() => void confirmar()}>
         {hayMotivo(motivo) ? TEXTOS.rechazarPedido : TEXTOS.escribeElMotivo}

@@ -47,6 +47,8 @@ interface Propiedades {
   elegida?: string | null;
   /** Cada vez que cambia, el mapa vuelve a encuadrar: "Centrar el mapa" y al regresar a la pantalla (cercanas-E28). */
   vez?: number;
+  /** Lo que tapa abajo la hoja que se encima, en px: el crédito y los pines quedan arriba de ella (cercanas-E30). */
+  tapadoAbajo?: number;
 }
 
 function regionAlrededorDe({ latitud, longitud }: Punto): Region {
@@ -57,7 +59,14 @@ export function MapaDeLavanderias(propiedades: Propiedades) {
   return mapaDeLaApp() === 'alterno' ? <ElMapaAlterno {...propiedades} /> : <ElMapaNativo {...propiedades} />;
 }
 
-function ElMapaAlterno({ centro, lavanderias, alElegir, elegida = null, vez = 0 }: Propiedades) {
+function ElMapaAlterno({
+  centro,
+  lavanderias,
+  alElegir,
+  elegida = null,
+  vez = 0,
+  tapadoAbajo = 0,
+}: Propiedades) {
   const encuadre = encuadreDeLasCercanas(centro, lavanderias, lavanderiasAEncuadrar());
   const marcadores: FiguraDelMapa[] = [
     { tipo: 'ubicacion', punto: [centro.latitud, centro.longitud], etiqueta: TEXTOS_DEL_MAPA_ALTERNO.estasAqui },
@@ -82,6 +91,7 @@ function ElMapaAlterno({ centro, lavanderias, alElegir, elegida = null, vez = 0 
       style={estilos.mapa}
       vista={vistaAlrededorDe([centro.latitud, centro.longitud], ABARCA_EN_GRADOS)}
       accessibilityLabel={ETIQUETA}
+      tapadoAbajo={tapadoAbajo}
       figuras={marcadores}
       // Con la persona sola, la caja con que abre; con lavanderías, la persona y las más cercanas.
       encuadre={{
@@ -89,6 +99,7 @@ function ElMapaAlterno({ centro, lavanderias, alElegir, elegida = null, vez = 0 
         puntos: encuadre.puntos.map(({ latitud, longitud }) => [latitud, longitud]),
         abarcaConUno: ABARCA_EN_GRADOS,
         margen: MARGEN_ARRIBA,
+        tapadoAbajo,
       }}
       // Solo se elige una lavandería de la lista: un id que no es de ella se descarta.
       alTocar={(id) => {
@@ -100,7 +111,7 @@ function ElMapaAlterno({ centro, lavanderias, alElegir, elegida = null, vez = 0 
   );
 }
 
-function ElMapaNativo({ centro, lavanderias, alElegir, vez = 0 }: Propiedades) {
+function ElMapaNativo({ centro, lavanderias, alElegir, vez = 0, tapadoAbajo = 0 }: Propiedades) {
   const mapa = useRef<MapView>(null);
   const [listo, setListo] = useState(false);
   const encuadrado = useRef<string | null>(null);
@@ -134,6 +145,7 @@ function ElMapaNativo({ centro, lavanderias, alElegir, vez = 0 }: Propiedades) {
       style={estilos.mapa}
       initialRegion={regionAlrededorDe(centro)}
       showsUserLocation
+      mapPadding={{ top: 0, right: 0, bottom: tapadoAbajo, left: 0 }}
       accessibilityLabel={ETIQUETA}
       onMapReady={() => setListo(true)}
     >

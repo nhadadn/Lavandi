@@ -68,7 +68,8 @@ import { MensajeDeError } from '../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { TablaComparativa } from '../../src/piezas/TablaComparativa';
 import { escalaDeTitular, letra } from '../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../src/tema/theme';
+import { TARJETA } from '../../src/piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../src/tema/theme';
 
 export default function Ingresos() {
   const regresar = useRegresar(RUTA_DEL_INICIO_DE_LA_ADMINISTRACION);
@@ -316,10 +317,7 @@ const estilos = StyleSheet.create({
   // Las tarjetas de la pantalla (.tarj): como la del rango y la de la descarga.
   tarjeta: {
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   total: {
     gap: espaciado[1],

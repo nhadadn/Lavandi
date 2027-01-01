@@ -24,8 +24,6 @@ export const TEXTOS_DE_LA_LAVANDERIA_DEL_SOCIO = {
   codigoPostal: 'Código postal',
   municipio: 'Municipio',
   elegirMunicipio: 'Elige el municipio',
-  cargandoMunicipios: 'Cargando los municipios…',
-  buscarMunicipio: 'Buscar municipio',
   // Sin escenario propio: como en la dirección del pedido (direcciones-E17), sin lista no hay texto libre.
   municipiosNoDisponibles: 'No pudimos cargar la lista de municipios. Intenta de nuevo.',
   foto: 'Foto',

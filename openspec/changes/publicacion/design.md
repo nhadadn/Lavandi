@@ -65,7 +65,8 @@ cumple cada escenario; se pueden rehacer sin tocar los requisitos.
   de configuración en lugar de esconderlo. En los dos casos la petición no se procesa: no abre sesión, no crea token y no
   guarda el aviso de la pasarela. La prueba recorre la tabla del enrutador, así que una ruta nueva entra sola. Si el
   alojamiento de DD-070 termina el https en un proxy, ese proxy se declara de confianza al desplegar (`trustProxies`);
-  `SoloHttps` va después de `TrustProxies` para respetarlo.
+  `SoloHttps` va después de `TrustProxies` para respetarlo. Sin declararlo, además, todas las personas cuentan como una
+  sola dirección y el límite por dirección frena a todas juntas (registro-E39).
 
 ## Decisiones de la implementación de la app
 

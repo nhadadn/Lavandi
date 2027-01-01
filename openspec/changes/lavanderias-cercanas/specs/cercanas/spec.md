@@ -168,6 +168,28 @@ D → `design.md`, decisión 11 (P11 de la auditoría del 2026-12-15; E12 de la 
 
 C → C-329; composición de `mocks/Lavandi - Propuesta 04/Usuario/android/a03-principal-mapa.png`
 
+#### Scenario: cercanas-E29 — La foto de la lavandería en su tarjeta
+
+- **DADO** lavanderías activas, unas con fotos y otras sin ellas
+- **CUANDO** la app consulta las cercanas
+- **ENTONCES** el servidor da de cada una su foto principal, la primera en su orden, con una dirección firmada que vence, o
+  nada si no tiene, sin una consulta más por lavandería
+- **Y** la tarjeta de la pantalla principal muestra esa foto; sin foto, o si no carga, un dibujo con el color de la marca
+- **Y** el lector de pantalla lee el nombre, la distancia y la calificación juntos, y salta la foto
+
+C → C-362. La foto en la tarjeta es la que DD-135, punto 2, dejaba para cuando el perfil tuviera fotos. La lista "Elige tu
+lavandería" sigue sin foto.
+
+#### Scenario: cercanas-E30 — El pedido en curso manda y el mapa llega hasta arriba
+
+- **DADO** una persona con un pedido en curso
+- **CUANDO** abre la pantalla principal
+- **ENTONCES** en la tarjeta del pedido lo más grande es su estado, con su color y su frase; el folio y la lavandería van en
+  chico, y la barra de avance no repite los nombres
+- **Y** el mapa empieza en la orilla de arriba, y la hoja se encima en su final sin tapar el crédito del mapa ni los pines
+
+C → C-362.
+
 #### Scenario: cercanas-E13 — El estado de disponibilidad en la tarjeta
 
 - **DADO** una lavandería de la consulta

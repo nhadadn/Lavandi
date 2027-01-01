@@ -2,7 +2,6 @@
 
 namespace App\Providers;
 
-use App\Models\Usuario;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -22,10 +21,13 @@ class RecuperacionServiceProvider extends ServiceProvider
 {
     public function boot(): void
     {
-        RateLimiter::for('recuperacion', fn (Request $request): Limit => Limit::perMinute(
-            (int) config('acceso.intentos_por_minuto'),
-        )->by(Usuario::normalizarCorreo(is_string($correo = $request->input('correo')) ? $correo : '').'|'.$request->ip())
-            ->response($this->demasiadosIntentos(...)));
+        RateLimiter::for('recuperacion', fn (Request $request): array => [
+            Limit::perMinute((int) config('acceso.intentos_por_minuto'))
+                ->by(AppServiceProvider::correoYDireccion($request))
+                ->response($this->demasiadosIntentos(...)),
+            // Cambiar de correo en cada petición no esquiva el límite (registro-E39).
+            AppServiceProvider::limitePorDireccion($request),
+        ]);
     }
 
     /**

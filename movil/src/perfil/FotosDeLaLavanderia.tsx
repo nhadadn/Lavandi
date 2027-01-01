@@ -1,5 +1,5 @@
-// Las fotos de la lavandería, arriba de su perfil (perfil-lavanderia-E09), como la franja de la imagen a05-lavanderia de
-// la Propuesta 04: se deslizan de lado, una a la vez, y abajo a la derecha el contador dice cuál se ve ("2 / 3"). Van en
+// Las fotos de la lavandería, arriba de su perfil (perfil-lavanderia-E09 y E20; C-362): de orilla a orilla desde lo alto del
+// teléfono, se deslizan de lado, una a la vez, y arriba a la derecha el contador dice cuál se ve ("2 / 3"). Van en
 // el orden que da el servidor; la primera, la principal, es la que se ve al abrir. Cada una se pinta desde su URL
 // firmada (perfil-lavanderia-E03); si vence con la pantalla abierta, la que ya cargó sigue a la vista, y al volver a
 // entrar el perfil se pide otra vez con URLs nuevas (design.md del cambio, Risks). La app no las renueva por su cuenta.
@@ -21,14 +21,15 @@ import {
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { FotoFirmada } from '../configuracion/lectura';
 import { letra } from '../tema/letra';
-import { color, espaciado, radio, tipografia } from '../tema/theme';
+import { color, elevacion, espaciado, radio, tipografia } from '../tema/theme';
 import { contadorDeFotos, fotoParaLeer } from './textos';
 
-// La franja guarda la proporción de la del mock a05-lavanderia.
-const PROPORCION_DE_LAS_FOTOS = 16 / 9;
+// Casi tan altas como anchas: lo de abajo lo tapa el panel que se encima.
+const PROPORCION_DE_LAS_FOTOS = 6 / 5;
 
 export function FotosDeLaLavanderia({ fotos }: { fotos: FotoFirmada[] }) {
   // Cada foto mide lo ancho de la franja, que se sabe al dibujarla.
@@ -79,11 +80,19 @@ export function FotosDeLaLavanderia({ fotos }: { fotos: FotoFirmada[] }) {
         ))}
       </ScrollView>
       {fotos.length > 1 ? (
-        <View style={estilos.contador} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Text style={[estilos.textoDelContador, letra('cuerpo', 'semifuerte')]}>
-            {contadorDeFotos(vista + 1, fotos.length)}
-          </Text>
-        </View>
+        <SafeAreaView
+          edges={['top']}
+          pointerEvents="none"
+          style={estilos.esquina}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <View style={estilos.contador}>
+            <Text style={[estilos.textoDelContador, letra('cuerpo', 'semifuerte')]}>
+              {contadorDeFotos(vista + 1, fotos.length)}
+            </Text>
+          </View>
+        </SafeAreaView>
       ) : null}
     </View>
   );
@@ -92,7 +101,6 @@ export function FotosDeLaLavanderia({ fotos }: { fotos: FotoFirmada[] }) {
 const estilos = StyleSheet.create({
   marco: {
     aspectRatio: PROPORCION_DE_LAS_FOTOS,
-    borderRadius: radio.grande,
     overflow: 'hidden',
     backgroundColor: color.semantico.superficie_hundida,
   },
@@ -102,17 +110,22 @@ const estilos = StyleSheet.create({
   foto: {
     aspectRatio: PROPORCION_DE_LAS_FOTOS,
   },
-  contador: {
+  // Debajo de la hora, a la altura del regreso.
+  esquina: {
     position: 'absolute',
-    right: espaciado[2],
-    bottom: espaciado[2],
-    paddingHorizontal: espaciado[2],
+    top: 0,
+    right: espaciado[4],
+  },
+  contador: {
+    marginTop: espaciado[4],
+    paddingHorizontal: espaciado[3],
     paddingVertical: espaciado[1],
     borderRadius: radio.pildora,
-    backgroundColor: color.semantico.texto,
+    backgroundColor: color.translucido.panel,
+    boxShadow: elevacion[2],
   },
   textoDelContador: {
-    color: color.semantico.texto_inverso,
+    color: color.semantico.texto,
     fontSize: tipografia.escala.menor,
     // Números tabulares, para que el contador no baile al cambiar (componentes.md, reglas transversales).
     fontVariant: ['tabular-nums'],

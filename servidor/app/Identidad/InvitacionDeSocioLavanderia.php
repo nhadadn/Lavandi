@@ -14,7 +14,7 @@ use RuntimeException;
 /**
  * La administración da de alta al socio lavandería: crea su cuenta, con el rol de socio lavandería y sin contraseña, y le
  * manda por correo el enlace para fijarla (NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3, Módulo D #1, "Alta, baja,
- * suspensión y edición de socios."; C-256: las lavanderías se unen desde la administración, no desde el registro;
+ * suspensión y edición de socios."; C-256: las lavanderías se unen desde la administración; con C-354, también desde el registro;
  * alta-lavanderias-E32 a E35).
  *
  * Es la lectura provisional de DD-053, recomendación de Claude; la DD sigue abierta. Con su contraseña, el socio entra a

@@ -17,7 +17,8 @@ use Tests\TestCase;
 
 /**
  * La geocodificación de prueba: fuera de producción y sin la llave de Google, una dirección del municipio de Durango cae
- * en la zona de la plaza de prueba de Durango, para probar el pedido desde un teléfono o el emulador (DD-072). Decide
+ * en la zona de la plaza de prueba de Durango, y una de Torreón, Gómez Palacio, Lerdo o Matamoros, en la de La Laguna
+ * (C-359), para probar desde un teléfono o el emulador (DD-072). Decide
  * por el municipio del catálogo, no por la palabra "durango" en el texto (openspec/changes/direcciones/design.md,
  * decisión 10). Con la llave, o en producción, nada cambia.
  *
@@ -58,13 +59,32 @@ class GeocodificadorDePruebaTest extends TestCase
         );
     }
 
+    #[TestDox('direcciones-E15: fuera de producción y sin llave, una dirección de Torreón, Gómez Palacio, Lerdo o Matamoros cae en la zona de prueba de La Laguna')]
+    public function test_direcciones_e15_las_ciudades_de_la_laguna_caen_en_su_zona_de_prueba(): void
+    {
+        $this->seed(PlazasDePruebaSeeder::class);
+        CatalogoDePrueba::municipio('10012', 'Lerdo', 'Durango');
+
+        foreach (['10007', '10012', '05035', '05017'] as $codigo) {
+            foreach (['Calle de prueba 1', 'Otra calle 45', 'Avenida de prueba 900'] as $texto) {
+                $punto = app(Geocodificador::class)->geocodificar($texto, $this->municipio($codigo));
+
+                $this->assertNotNull($punto, $codigo);
+                $this->assertSame(
+                    'Plaza de prueba La Laguna',
+                    app(ResolucionDePunto::class)->resolver($punto->latitud, $punto->longitud)?->plaza->nombre,
+                    $codigo,
+                );
+            }
+        }
+    }
+
     #[TestDox('direcciones-E15: fuera de producción y sin llave, una dirección de otro municipio no se encuentra, aunque su texto diga Durango')]
     public function test_direcciones_e15_otro_municipio_no_se_encuentra(): void
     {
-        // Gómez Palacio y Torreón, con "Durango" en el texto; y un municipio que se llama Durango en otro estado.
+        // Un municipio de Durango sin zona de prueba, con "Durango" en el texto; y uno que se llama Durango en otro estado.
         $casos = [
-            'Calle de prueba 1, Col. Centro, 35000 Gómez Palacio, Durango' => $this->municipio(CatalogoDePrueba::GOMEZ_PALACIO),
-            'Calle Durango 1, Col. Centro, Torreón, Coahuila de Zaragoza' => $this->municipio(CatalogoDePrueba::TORREON),
+            'Calle de prueba 1, Col. Centro, Canatlán, Durango' => CatalogoDePrueba::municipio('10001', 'Canatlán', 'Durango'),
             'Calle de prueba 1, Col. Centro, Durango, Estado de prueba' => CatalogoDePrueba::municipio('99002', 'Durango'),
         ];
 
@@ -73,7 +93,7 @@ class GeocodificadorDePruebaTest extends TestCase
         }
     }
 
-    #[TestDox('direcciones-E15: guardar desde la API una dirección escrita en Durango, sin llave, la deja en la plaza de prueba de Durango; una de Gómez Palacio no se encuentra')]
+    #[TestDox('direcciones-E15: guardar desde la API una dirección escrita en Durango, sin llave, la deja en la plaza de prueba de Durango; una de Canatlán, sin zona de prueba, no se encuentra')]
     public function test_direcciones_e15_desde_la_api_una_direccion_de_durango_queda_en_la_plaza_de_prueba(): void
     {
         $this->seed(PlazasDePruebaSeeder::class);
@@ -87,8 +107,9 @@ class GeocodificadorDePruebaTest extends TestCase
 
         $this->assertSame('Plaza de prueba Durango', Direccion::sole()->plaza->nombre);
 
+        $canatlan = CatalogoDePrueba::municipio('10001', 'Canatlán', 'Durango');
         $this->comoCuenta($cuenta)
-            ->postJson('/api/direcciones', $this->direccionEscrita(['municipio' => CatalogoDePrueba::GOMEZ_PALACIO]))
+            ->postJson('/api/direcciones', $this->direccionEscrita(['municipio' => $canatlan->codigo]))
             ->assertUnprocessable()
             ->assertJsonPath('motivo', 'direccion_no_encontrada');
 

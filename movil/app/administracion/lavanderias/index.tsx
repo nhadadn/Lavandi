@@ -51,13 +51,15 @@ import { TEXTOS_DE_LA_ADMINISTRACION } from '../../../src/administracion/textos'
 import { useRegresar } from '../../../src/navegacion/regresar';
 import { Boton } from '../../../src/piezas/Boton';
 import { CampoDeTexto } from '../../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
 import { ResumenPorEstado } from '../../../src/piezas/ResumenPorEstado';
 import { TituloDeGrupo } from '../../../src/piezas/TituloDeGrupo';
 import { letra } from '../../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
+import { TARJETA } from '../../../src/piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../../src/tema/theme';
 
 export default function Lavanderias() {
   const router = useRouter();
@@ -101,7 +103,9 @@ export default function Lavanderias() {
         {TEXTOS.invitarSocio}
       </Boton>
 
-      <CampoDeTexto nombre="buscar" etiqueta={TEXTOS.buscarPorNombre} valor={buscar} alCambiar={setBuscar} />
+      <Grupo>
+        <CampoDeTexto nombre="buscar" etiqueta={TEXTOS.buscarPorNombre} valor={buscar} alCambiar={setBuscar} />
+      </Grupo>
 
       {estado.fase === 'cargando' ? (
         <View style={estilos.cargando}>
@@ -191,9 +195,6 @@ const estilos = StyleSheet.create({
   },
   tarjeta: {
     overflow: 'hidden',
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
 });

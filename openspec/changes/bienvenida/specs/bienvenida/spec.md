@@ -94,3 +94,14 @@ SIN RESPUESTA — bloquea: bienvenida-E06 (DD-081)
 - **Y** cada informativa lleva un dibujo distinto, hecho con los tokens de ilustración, que el lector de pantalla salta
 
 Grado D: lo decide `design.md`, decisión 2. Con este contenido F-A01 sigue sin acreditarse (bienvenida-E06).
+
+#### Scenario: bienvenida-E09 — La foto a pantalla completa y el logotipo en su panel
+
+- **DADO** la primera apertura
+- **CUANDO** se muestra la bienvenida
+- **ENTONCES** la imagen del archivo de contenido llena la pantalla de orilla a orilla, y el lector de pantalla la salta
+- **Y** encima, abajo, un panel lleva el logotipo horizontal, el lema y "Comenzar"
+- **Y** el logotipo es el título de la pantalla: su nombre accesible es el de la configuración (base-E09)
+
+C → C-361 y C-362. La foto es provisional, CC0 según Openverse (grado E, `SIN VERIFICAR`; `vault/marca/visual/foto-de-la-bienvenida.md`): la de EL
+CLIENTE sigue pendiente (DD-081). Que el horizontal lleve el símbolo y la palabra espera a DD-059.

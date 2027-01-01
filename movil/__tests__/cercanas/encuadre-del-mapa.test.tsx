@@ -30,6 +30,7 @@ function lavanderia(numero: number, distancia: number, latitud: number, longitud
     distancia_metros: distancia,
     calificacion_promedio: null,
     numero_de_calificaciones: 0,
+    foto: null,
   };
 }
 
@@ -219,5 +220,23 @@ describe('cercanas-E27: el mapa alterno', () => {
     expect(pagina).toContain('titulo.textContent = figura.titulo');
     expect(pagina).toContain("permanent: true, direction: 'top'");
     expect(pagina).toContain("titulo.setAttribute('aria-hidden', 'true')");
+  });
+});
+
+// La hoja de la pantalla principal se encima en el final del mapa (C-362): el crédito de OpenStreetMap, que su política
+// pide a la vista, y los pines quedan arriba de lo que tapa.
+describe('cercanas-E30: lo que la hoja tapa del mapa', () => {
+  test('cercanas-E30 — la página sube la atribución lo que tapa la hoja, y sin nada encima no la mueve', () => {
+    expect(paginaDelMapaAlterno({ etiqueta: 'Mapa de prueba', tapadoAbajo: 32 })).toContain('.leaflet-bottom { bottom: 32px; }');
+    expect(paginaDelMapaAlterno({ etiqueta: 'Mapa de prueba' })).toContain('.leaflet-bottom { bottom: 0px; }');
+  });
+
+  test('cercanas-E30 — el encuadre deja arriba de la hoja los puntos de abajo', async () => {
+    enAndroid({ conLlave: false });
+    await render(<MapaDeLavanderias centro={CENTRO} lavanderias={[lavanderia(1, 800, 25.55, -103.41)]} alElegir={() => {}} tapadoAbajo={32} />);
+    await laPaginaEstaLista();
+
+    expect(encuadrados().at(-1)).toContain('"tapadoAbajo":32');
+    expect(paginaDelMapaAlterno({ etiqueta: 'Mapa de prueba' })).toContain('encuadre.margen + (encuadre.tapadoAbajo || 0)');
   });
 });

@@ -73,6 +73,11 @@ fábrica.
 - [x] 5.2 repartidor-E50 a E52: "Mis repartidores" en la app de la lavandería — test: `movil/__tests__/lavanderia/repartidores.test.tsx` — tamaño S
 - [x] repartidor-E53: la asignación dice de quién es cada repartidor — test: `movil/__tests__/asignacion/` — tamaño S
 
+## 6. El tipo de vehículo, de una lista (2026-12-29; C-364)
+
+- [x] 6.1 repartidor-E58: la lista en la API y en el panel — tests: `servidor/tests/Feature/Repartidor/RegistroTest.php`, `RepartidoresDeLaLavanderiaTest.php` y `GestionEnElPanelTest.php` — tamaño S
+- [x] 6.2 repartidor-E58: el selector en los tres formularios de la app — test: `movil/__tests__/repartidor/tipo-de-vehiculo.test.tsx` — tamaño S
+
 ## Horas
 
 - **Este archivo:** 60 h listas para entrar y 25 h bloqueadas, 85 h en total.

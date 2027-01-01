@@ -1,5 +1,5 @@
 // La tarjeta de algo que espera a la administración en una lista (design.md, sección 5, «Las piezas nuevas»; ADR-0022,
-// adenda del 2026-11-26), con la forma de la Propuesta 07 (.pendiente de P7-08): el borde de atención a la izquierda,
+// adenda del 2026-11-26), con la forma de la Propuesta 07 (.pendiente de P7-08): el contorno de atención,
 // su nombre, su insignia con un detalle al lado ("Sin plaza") y un botón secundario ("Revisar y dar de alta"). La usan
 // los repartidores por dar de alta (administracion-app-E78): el botón abre su ficha, donde se elige la plaza
 // (administracion-app-E20); la tarjeta no da de alta.
@@ -17,9 +17,10 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { color, espaciado, grosor, tipografia } from '../tema/theme';
 import { Boton } from './Boton';
 import { InsigniaDeEstado } from './InsigniaDeEstado';
+import { TARJETA } from './tarjeta';
 
 /** El estado de la insignia: su código, su nombre escrito y su tono. */
 export interface EstadoDelPendiente {
@@ -75,12 +76,9 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderLeftWidth: espaciado[1],
-    borderLeftColor: color.estado.atencion,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
+    borderWidth: grosor.foco,
+    borderColor: color.estado.atencion,
   },
   datos: {
     gap: espaciado[1],

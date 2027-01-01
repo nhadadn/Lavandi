@@ -100,7 +100,7 @@ use Illuminate\Support\Str;
  *       - telefono: de 10 a 15 dígitos, que pueden ir con espacios, guiones, paréntesis y un + al frente;
  *       - correo: un correo, hasta 255 caracteres, que no sea de otra cuenta; el suyo propio, aunque cambie de
  *         mayúsculas, no choca;
- *       - tipo_vehiculo: texto, hasta 100 caracteres;
+ *       - tipo_vehiculo: uno de Repartidor::TIPOS_DE_VEHICULO (repartidor-E58);
  *       - foto: una imagen de los tipos de config/fotos.php y de hasta su peso máximo; reemplaza a la anterior.
  *     Sin los espacios de las orillas; uno vacío o de puros espacios se rechaza como si faltara. Cualquier otro campo se
  *     ignora. La contraseña no se edita. Sin foto, en JSON. Con foto, en multipart/form-data por POST con el campo

@@ -9,7 +9,8 @@ import { Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../tema/theme';
 import { MarcaPorConfirmar, porConfirmar } from '../MarcaPorConfirmar';
 
 /** Un renglón con su cifra, o uno cuya regla espera esas DD. La clave nombra su testID: `renglon-<clave>`. */
@@ -58,10 +59,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     paddingHorizontal: espaciado[4],
     paddingVertical: espaciado[2],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   renglon: {
     flexDirection: 'row',

@@ -35,7 +35,7 @@ const estilos = StyleSheet.create({
   aviso: {
     gap: espaciado[2],
     padding: espaciado[3],
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: fondoDe(color.estado.atencion),
   },
   titulo: {

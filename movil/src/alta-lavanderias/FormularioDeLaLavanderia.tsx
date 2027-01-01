@@ -1,7 +1,7 @@
 // Los campos de la lavandería, los mismos en su registro (alta-lavanderias-E03) y en su perfil y horarios
 // (alta-lavanderias-E19), con los cinco datos del Módulo B #1 (NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3): el nombre;
-// la dirección, con el municipio de la lista del territorio (GET /api/catalogos/municipios, con la pieza Selector, como
-// la dirección del pedido, direcciones-E17); la foto, tomada o elegida y comprimida (src/alta-lavanderias/foto.ts); los
+// la dirección, con la misma ayuda de la del pedido (src/direcciones/useDireccionAsistida.ts): sugerencias mientras se
+// escribe la calle, y con el código postal, sus colonias y su municipio (alta-lavanderias-E42 y E43; C-358); la foto, tomada o elegida y comprimida (src/alta-lavanderias/foto.ts); los
 // servicios, cada uno con su precio por kilo; y el horario de recolección de cada día de la semana. Cada error del
 // servidor va junto a su campo; los de la dirección, de los servicios y del horario que no son de un solo campo, al
 // final de su sección.
@@ -27,14 +27,17 @@
 import { useState, type Dispatch, type SetStateAction } from 'react';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { municipioEnTexto } from '../direcciones/textos';
-import { LARGO_DEL_CODIGO_POSTAL } from '../direcciones/useColonias';
-import { useMunicipios } from '../direcciones/useMunicipios';
+import { AvisoDeLaSugerencia } from '../direcciones/AvisoDeLaSugerencia';
+import { CampoDeLaColonia, CampoDelMunicipio } from '../direcciones/CamposDelTerritorio';
+import { ListaDeSugerencias } from '../direcciones/ListaDeSugerencias';
+import { TEXTOS_DE_DIRECCIONES } from '../direcciones/textos';
+import { useDireccionAsistida } from '../direcciones/useDireccionAsistida';
 import { Boton } from '../piezas/Boton';
 import { CampoDeTexto } from '../piezas/CampoDeTexto';
 import { Interruptor } from '../piezas/Interruptor';
 import { Parrafo } from '../piezas/Parrafo';
 import { Selector } from '../piezas/Selector';
+import { TARJETA } from '../piezas/tarjeta';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { letra } from '../tema/letra';
 import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
@@ -79,14 +82,12 @@ interface Propiedades {
   edicion?: { maximoDeFotos: number };
   /** Los textos que le hablan a quien edita, si no es el socio (TextosDeQuienEdita, abajo). Sin ellos, los del socio. */
   textos?: TextosDeQuienEdita;
+  /**
+   * Si la dirección trae sugerencias de la calle y las colonias del código postal. La administración edita sin ellas: sus
+   * rutas son del usuario y de la lavandería (ADR-0022, decisión 6; ADR-0009, adenda del 2026-12-28).
+   */
+  conAyuda?: boolean;
 }
-
-// Las partes de la dirección que se escriben, con su nombre en la API.
-const PARTES_DE_LA_DIRECCION = [
-  { parte: 'calle', campo: 'direccion.calle', etiqueta: TEXTOS.calle },
-  { parte: 'numero', campo: 'direccion.numero', etiqueta: TEXTOS.numero },
-  { parte: 'colonia', campo: 'direccion.colonia', etiqueta: TEXTOS.colonia },
-] as const;
 
 // La foto se ve en la proporción de la cámara de los teléfonos, a todo lo ancho.
 const PROPORCION_DE_LA_FOTO = 4 / 3;
@@ -97,8 +98,15 @@ export function FormularioDeLaLavanderia({
   errores,
   edicion,
   textos = TEXTOS_DEL_SOCIO,
+  conAyuda = true,
 }: Propiedades) {
-  const municipios = useMunicipios();
+  const { senas } = formulario.direccion;
+  // La misma ayuda de la dirección del pedido (alta-lavanderias-E42 y E43).
+  const asistida = useDireccionAsistida(
+    formulario.direccion,
+    (cambio) => alCambiar((anterior) => ({ ...anterior, direccion: cambio(anterior.direccion) })),
+    { etiquetaDelMunicipio: TEXTOS.municipio, conSugerencias: conAyuda, conColonias: conAyuda },
+  );
   // El día cuyas ventanas se ven: al abrir, el primero que tiene alguna.
   const [dia, setDia] = useState(() => primerDiaConVentanas(formulario.ventanas));
   // Lo que pasó con la foto en el teléfono: se prepara, o no se pudo.
@@ -133,14 +141,6 @@ export function FormularioDeLaLavanderia({
       setErrorDeLaFoto(TEXTOS.fotoNoPreparada);
     }
   }
-
-  // Solo números, hasta cinco (direcciones-E20).
-  function cambiarElCodigoPostal(texto: string) {
-    cambiar('codigoPostal', texto.replace(/\D/g, '').slice(0, LARGO_DEL_CODIGO_POSTAL));
-  }
-
-  const { estado: listaDeMunicipios, reintentar } = municipios;
-  const sinMunicipios = listaDeMunicipios.fase === 'no-disponibles';
 
   // Tomar o elegir la foto: la única del registro, o una más de la lista del perfil.
   const botonesDeLaFoto = (
@@ -189,46 +189,48 @@ export function FormularioDeLaLavanderia({
 
       <View style={estilos.seccion}>
         <TituloDeSeccion>{TEXTOS.direccion}</TituloDeSeccion>
-        {PARTES_DE_LA_DIRECCION.map(({ parte, campo, etiqueta }) => (
-          <CampoDeTexto
-            key={parte}
-            nombre={campo}
-            etiqueta={etiqueta}
-            valor={formulario[parte]}
-            alCambiar={(texto) => cambiar(parte, texto)}
-            error={errores[campo]}
-          />
-        ))}
+        <CampoDeTexto
+          nombre="direccion.calle"
+          etiqueta={TEXTOS.calle}
+          valor={senas.calle}
+          alCambiar={(texto) => asistida.escribir('calle', texto)}
+          error={errores['direccion.calle']}
+        />
+        <ListaDeSugerencias lugares={asistida.lugares} fuente={asistida.fuente} alElegir={asistida.elegirSugerencia} />
+        <AvisoDeLaSugerencia
+          buscando={asistida.eligiendo}
+          sugerida={formulario.direccion.sugerida}
+          textoAlBuscar={TEXTOS_DE_DIRECCIONES.buscandoLaDireccionElegida}
+        />
+        <CampoDeTexto
+          nombre="direccion.numero"
+          etiqueta={TEXTOS.numero}
+          valor={senas.numero_exterior}
+          alCambiar={(texto) => asistida.escribir('numero_exterior', texto)}
+          error={errores['direccion.numero']}
+        />
         <CampoDeTexto
           nombre="direccion.codigo_postal"
           tipo="codigo-postal"
           etiqueta={TEXTOS.codigoPostal}
-          valor={formulario.codigoPostal}
-          alCambiar={cambiarElCodigoPostal}
+          valor={senas.codigo_postal}
+          alCambiar={asistida.escribirElCodigoPostal}
           error={errores['direccion.codigo_postal']}
         />
-        <Selector
+        <CampoDeLaColonia
+          nombre="direccion.colonia"
+          etiqueta={TEXTOS.colonia}
+          asistida={asistida}
+          error={errores['direccion.colonia']}
+        />
+        <CampoDelMunicipio
           nombre="direccion.municipio"
           etiqueta={TEXTOS.municipio}
-          valor={formulario.municipio?.texto ?? ''}
-          marcador={listaDeMunicipios.fase === 'cargando' ? TEXTOS.cargandoMunicipios : TEXTOS.elegirMunicipio}
-          etiquetaDeLaBusqueda={TEXTOS.buscarMunicipio}
-          opciones={
-            listaDeMunicipios.fase === 'listos'
-              ? listaDeMunicipios.municipios.map((uno) => ({ clave: uno.codigo, texto: municipioEnTexto(uno) }))
-              : []
-          }
-          elegida={formulario.municipio?.codigo ?? null}
-          alElegir={({ clave, texto }) => cambiar('municipio', { codigo: clave, texto })}
-          // El error del servidor manda; sin él, el aviso de la lista que no llegó.
-          error={errores['direccion.municipio'] ?? (sinMunicipios ? TEXTOS.municipiosNoDisponibles : undefined)}
-          deshabilitado={listaDeMunicipios.fase !== 'listos'}
+          asistida={asistida}
+          error={errores['direccion.municipio']}
+          marcador={TEXTOS.elegirMunicipio}
+          sinLista={TEXTOS.municipiosNoDisponibles}
         />
-        {sinMunicipios ? (
-          <Boton variante="secundario" onPress={reintentar}>
-            {TEXTOS.intentarDeNuevo}
-          </Boton>
-        ) : null}
         <AvisoDeLaSeccion testID="campo-direccion" texto={errores.direccion} />
       </View>
 
@@ -490,10 +492,13 @@ function AvisoDeLaSeccion({ testID, texto }: { testID?: string; texto?: string }
 
 const estilos = StyleSheet.create({
   formulario: {
-    gap: espaciado[6],
+    gap: espaciado[4],
   },
+  // Cada parte del formulario en su tarjeta (base-E16).
   seccion: {
     gap: espaciado[3],
+    padding: espaciado[4],
+    ...TARJETA,
   },
   servicio: {
     gap: espaciado[2],
@@ -501,7 +506,7 @@ const estilos = StyleSheet.create({
   foto: {
     width: '100%',
     aspectRatio: PROPORCION_DE_LA_FOTO,
-    borderRadius: radio.grande,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie_hundida,
   },
   fotoDeLaLista: {
@@ -524,9 +529,11 @@ const estilos = StyleSheet.create({
     fontSize: tipografia.escala.cuerpo,
   },
   // Los siete días en una fila, cada uno del mismo ancho y con el área táctil mínima de alto.
+  // Ocupan casi todo el ancho de la tarjeta, para que cada uno se toque sin apuntar.
   dias: {
     flexDirection: 'row',
     gap: espaciado[1],
+    marginHorizontal: -espaciado[3],
   },
   dia: {
     flex: 1,
@@ -535,7 +542,7 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     borderWidth: grosor.control,
     borderColor: color.semantico.borde,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
   },
   // Un día con recolección lleva el borde más marcado; el elegido, el color de acción.

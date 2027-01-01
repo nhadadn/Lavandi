@@ -37,6 +37,7 @@ import { ActivityIndicator, Image, StyleSheet, Text, View } from 'react-native';
 import { CabezaDelModulo } from '../../../src/piezas/CabezaDelModulo';
 import { EntradasConIcono } from '../../../src/piezas/EntradasConIcono';
 import { FiltrosConConteo } from '../../../src/piezas/FiltrosConConteo';
+import { TARJETA } from '../../../src/piezas/tarjeta';
 import { TarjetaDePedidoCerrado } from '../../../src/piezas/TarjetaDePedidoCerrado';
 import { FallaConReintento } from '../../../src/piezas/FallaConReintento';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
@@ -163,7 +164,7 @@ export default function PedidosDelRepartidor() {
 }
 
 // La cabecera con sus datos (repartidor-E08): la foto en un círculo, a la izquierda, y a su lado el nombre y, debajo,
-// el teléfono, el correo y el tipo de vehículo, cada uno con su etiqueta en el tono suave.
+// el teléfono, el correo y el tipo de vehículo, cada uno con su etiqueta en el tono suave. En su tarjeta (base-E16).
 function DatosDelRepartidor({ repartidor }: { repartidor: PerfilDelRepartidor }) {
   const { nombre, foto, telefono, correo, tipo_vehiculo: tipoDeVehiculo } = repartidor;
   return (
@@ -179,7 +180,7 @@ function DatosDelRepartidor({ repartidor }: { repartidor: PerfilDelRepartidor })
         />
       ) : null}
       <View style={estilos.datos}>
-        <Text style={[estilos.nombre, letra('cuerpo', 'semifuerte')]}>{nombre}</Text>
+        <Text style={[estilos.nombre, letra('titulares', 'fuerte')]}>{nombre}</Text>
         <DatoDelRepartidor etiqueta={TEXTOS.telefono} valor={telefono} />
         <DatoDelRepartidor etiqueta={TEXTOS.correo} valor={correo} />
         <DatoDelRepartidor etiqueta={TEXTOS.tipoDeVehiculo} valor={tipoDeVehiculo} />
@@ -202,7 +203,9 @@ const estilos = StyleSheet.create({
   cabecera: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: espaciado[3],
+    gap: espaciado[4],
+    padding: espaciado[4],
+    ...TARJETA,
   },
   foto: {
     width: LADO_DE_LA_FOTO,
@@ -216,7 +219,7 @@ const estilos = StyleSheet.create({
   },
   nombre: {
     color: color.semantico.texto,
-    fontSize: tipografia.escala.cuerpo,
+    fontSize: tipografia.escala.cuerpo_grande,
   },
   // La etiqueta y su valor en una línea; si no caben, el valor baja a la siguiente.
   dato: {
@@ -233,7 +236,6 @@ const estilos = StyleSheet.create({
     color: color.semantico.texto,
     fontSize: tipografia.escala.menor,
   },
-  // Las entradas a lo demás del módulo, en una línea; si no caben, bajan a la siguiente.
   cargando: {
     alignItems: 'center',
     gap: espaciado[3],

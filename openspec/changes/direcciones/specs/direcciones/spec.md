@@ -48,12 +48,14 @@ pone en rojo el input pero debería también redirigirme a ese input que falta o
 - **CUANDO** el usuario guarda una dirección escrita en el municipio de Durango
 - **ENTONCES** el servidor la ubica dentro de la zona de la plaza de prueba de Durango (plazas-E16), siempre en el
   mismo punto para el mismo texto
+- **Y** una de Torreón, Gómez Palacio, Lerdo o Matamoros, dentro de la zona de la plaza de prueba de La Laguna
 - **Y** una dirección de otro municipio no se encuentra, como en direcciones-E03
 - **Y** en producción sin llave, el servidor sigue respondiendo que no pudo buscar la dirección
 - **Y** con la llave, en cualquier entorno, se usa el servicio real
 
 Decisión: Claude, por delegación de Arthur (C-236), para probar el pedido completo desde un teléfono o el emulador
-mientras no existan las llaves de prueba de Google (DD-072). No es el territorio inicial ni un punto real.
+mientras no existan las llaves de prueba de Google (DD-072). La Laguna se sumó con C-359. No es el territorio inicial ni un
+punto real.
 
 ### Requirement: Ingreso desde el mapa
 
@@ -334,19 +336,24 @@ Cita: A → `NSV-2026-001-v8.pdf:4:Cláusula I`; A → `NSV-2026-001-v8.pdf:16:A
 ### Requirement: La colonia, por código postal
 
 El formulario DEBE (MUST) pedir el código postal, que es opcional y, si viene, son cinco números. Con un código postal
-del catálogo, la app DEBE (MUST) ofrecer sus colonias para elegir una. El catálogo ayuda y no bloquea: la colonia DEBE
-(MUST) poder escribirse a mano, y el servidor NO DEBE (MUST NOT) rechazar una colonia ni un código postal por no estar
-en el catálogo. La colonia sigue siendo obligatoria (direcciones-E02).
+del catálogo, la app DEBE (MUST) poner su municipio, si es uno solo y la persona no eligió otro, y ofrecer sus colonias
+para elegir una. El catálogo ayuda y no bloquea: la colonia DEBE (MUST) poder escribirse a mano, y el servidor NO DEBE
+(MUST NOT) rechazar una colonia ni un código postal por no estar en el catálogo. La colonia sigue siendo obligatoria
+(direcciones-E02).
 
-Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; C → C-238; D → ADR-0009 (la colonia se captura en el formulario: decisión 4 de `presupuesto-de-mapas.md`, que el ADR adopta)
+Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; C → C-238 y C-358 (el municipio con el código postal); D → ADR-0009 (la colonia se captura en el formulario: decisión 4 de `presupuesto-de-mapas.md`, que el ADR adopta)
 
 #### Scenario: direcciones-E19 — Las colonias de un código postal
 
 - **DADO** el catálogo cargado con las colonias de un código postal
 - **CUANDO** la persona escribe ese código postal en el formulario
 - **ENTONCES** la app pide sus colonias al servidor y las ofrece en una lista, por nombre
+- **Y** si la persona no había elegido municipio, queda puesto el de ese código postal, sin esperar la colonia
+- **Y** si cambia un código postal completo, se quitan la colonia y el municipio que eran de él, y se ponen los del nuevo;
+  si el nuevo no está en el catálogo, o la respuesta no llega, quedan vacíos. Lo que la persona escribió o eligió se queda
+- **Y** si sus colonias fueran de dos municipios, no pone ninguno: queda el de la colonia que elija
 - **Y** al elegir una, el campo de la colonia queda con el nombre del catálogo
-- **Y** si la persona no había elegido municipio, queda elegido el de esa colonia
+- **Y** el municipio que eligió la persona no se cambia
 
 #### Scenario: direcciones-E20 — Un código postal sin catálogo, o una colonia que no aparece, se escribe a mano
 
@@ -368,7 +375,7 @@ número, la colonia, el código postal y el municipio, y la dirección DEBE (MUS
 geocodificarla. Sin servicio o con una falla, la calle DEBE (MUST) seguir siendo texto libre y el resto del formulario
 NO DEBE (MUST NOT) cambiar.
 
-Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; A → `NSV-2026-001-v8.pdf:29:ANEXO B, Sección B.5` (Google retiró el crédito gratuito y cada función tiene su cuota; RN-23); C → C-238; C → C-292 y C-295 (`acta-2026-12-13-cuentas-de-google-y-stripe.md`, en la rama `reporte-cliente/lavandi`); D → ADR-0009, adenda del 2026-11-21 (decisión 7) y adenda del 2026-12-14 sobre las sugerencias al escribir
+Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; A → `NSV-2026-001-v8.pdf:29:ANEXO B, Sección B.5` (Google retiró el crédito gratuito y cada función tiene su cuota; RN-23); C → C-238; C → C-292 y C-295 (`acta-2026-12-13-cuentas-de-google-y-stripe.md`, en la rama `reporte-cliente/lavandi`); D → ADR-0009, adenda del 2026-11-21 (decisión 7) y adenda del 2026-12-14 sobre las sugerencias al escribir; C → C-359 (primero La Laguna y Durango) y D → ADR-0009, adenda del 2026-12-28
 
 #### Scenario: direcciones-E21 — Mientras escribe, la lista de sugerencias del territorio
 
@@ -380,8 +387,21 @@ Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; A → 
   en la caja del territorio; si no, Photon, con solo calles y casas
 - **Y** responde hasta cinco, sin las que caen fuera del territorio (Matamoros, Tamaulipas, no), cada una con su
   colonia, su municipio y su código postal del catálogo cuando se saben
+- **Y** el número de la casa escrito después de la calle no deja la lista vacía
 - **Y** la app las muestra en una lista bajo la calle, con la atribución de su fuente, y la esconde al pasar a otro campo
 - **Y** cada cuenta tiene un límite de consultas por minuto
+
+#### Scenario: direcciones-E32 — Sin un punto cercano, primero La Laguna y Durango
+
+- **DADO** una persona que escribe una calle y la app no conoce un punto cercano, como al registrar una lavandería
+- **CUANDO** el servicio devuelve calles de varios municipios del territorio, con su municipio
+- **ENTONCES** la lista empieza con la mejor calle de cada una de estas ciudades: Torreón, Gómez Palacio, Lerdo,
+  Matamoros y Durango; siguen las demás de esas ciudades y, al final, los otros municipios
+- **Y** los otros municipios del territorio no se quitan: salen cuando hay lugar en la lista
+- **Y** una calle que no lleva lo que la persona escribió no se adelanta por ser de otra ciudad; los números, los signos y
+  las abreviaturas ("Av.", "Blvd.") no cuentan
+- **Y** con la lavandería del pedido no cambia nada: manda lo cercano (direcciones-E21)
+- **Y** las ciudades se configuran en el servidor
 
 #### Scenario: direcciones-E22 — Elegir una sugerencia llena todo y se guarda con su punto
 
@@ -390,7 +410,7 @@ Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; A → 
 - **ENTONCES** el servidor las da con su punto, empatadas con el catálogo: de lo que trajo la lista, sin otra consulta,
   o del detalle del lugar de Google, una sola vez por lugar y sesión, que cierra la sesión
 - **Y** la app llena la calle, el número, la colonia, el código postal y el municipio, como al mover el pin: reemplaza lo
-  escrito y respeta lo que la persona corrija después
+  escrito y respeta lo que la persona corrija después; un código postal escrito mientras llegan conserva su municipio
 - **Y** al guardar, la app manda el lugar elegido con su sesión, y el servidor guarda la dirección con ese punto, sin
   geocodificar, si esa cuenta lo eligió en esa sesión y su municipio es el que se guarda; si no, geocodifica como en
   direcciones-E01
@@ -405,7 +425,7 @@ Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #8`; A → 
   sugerencias para esa dirección
 - **Y** si el servicio falla, la lista viene vacía, sin error, y la persona sigue escribiendo
 - **Y** si las señas de la sugerencia elegida no llegan, la calle queda con su texto y la dirección se geocodifica al
-  guardarla
+  guardarla; de una dirección anterior, guardada o de otra sugerencia, no queda nada
 - **Y** el resto del formulario no cambia
 
 SIN RESPUESTA — bloquea: encender Google Places en producción (DD-137, el gasto a nombre de EL CLIENTE; DD-072, la

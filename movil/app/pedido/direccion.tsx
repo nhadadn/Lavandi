@@ -61,6 +61,7 @@ import { Boton } from '../../src/piezas/Boton';
 import { Enlace } from '../../src/piezas/Enlace';
 import { Interruptor } from '../../src/piezas/Interruptor';
 import { FallaConReintento } from '../../src/piezas/FallaConReintento';
+import { Grupo } from '../../src/piezas/Grupo';
 import { MensajeDeError } from '../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { Titulo } from '../../src/piezas/Titulo';
@@ -204,7 +205,9 @@ export default function PasoDeLaDireccion() {
       {lista('recogida')}
       <View style={estilos.division} />
       <TituloDeSeccion>{TEXTOS_DE_DIRECCIONES.entrega}</TituloDeSeccion>
-      <Interruptor etiqueta={TEXTOS_DE_DIRECCIONES.mismaDireccion} valor={misma} alCambiar={setMisma} />
+      <Grupo>
+        <Interruptor etiqueta={TEXTOS_DE_DIRECCIONES.mismaDireccion} valor={misma} alCambiar={setMisma} />
+      </Grupo>
       {misma ? null : (
         <>
           <Text style={[estilos.pregunta, letra('titulares', 'fuerte')]}>{TEXTOS_DE_DIRECCIONES.tituloDeLaEntrega}</Text>
@@ -368,7 +371,7 @@ const estilos = StyleSheet.create({
     padding: espaciado[3],
     borderWidth: grosor.control,
     borderColor: color.estado.error,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
   },
   division: {

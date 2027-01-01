@@ -27,7 +27,8 @@ import { Enlace } from '../piezas/Enlace';
 import { MensajeDeError } from '../piezas/MensajeDeError';
 import { useSesion } from '../sesion/ProveedorDeSesion';
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import { CANCELADO, cancelarPedido, type FallaAlCancelar, type PedidoEnSeguimiento } from './api';
 import {
   comoVaLaDevolucion,
@@ -153,10 +154,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   titulo: {
     color: color.semantico.texto,

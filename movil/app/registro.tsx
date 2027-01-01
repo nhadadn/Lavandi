@@ -8,9 +8,9 @@
 // botón de Google el mismo mensaje que en el inicio de sesión (administracion-app-E08). Nada de esta pantalla lleva al
 // panel web (administracion-app-E09).
 //
-// Arriba, la elección "¿Quieres pedir o repartir?" (C-256; registro-E35): este es el registro de "Pedir", el del
-// usuario; "Repartir" lo cambia por el del repartidor (src/acceso/EleccionDeRegistro.tsx). La lavandería no se registra
-// aquí: la da de alta la administración (alta-lavanderias-E32), y la nota de la elección lo dice.
+// Arriba, la elección "¿Qué quieres hacer?" (C-256 y C-354; registro-E35): este es el registro de "Pedir", el del
+// usuario; "Repartir" lo cambia por el del repartidor y "Unir mi lavandería" por el de la cuenta del socio
+// (src/acceso/EleccionDeRegistro.tsx; alta-lavanderias-E40).
 //
 // El aspecto es el de la imagen a02-registro de la Propuesta 04 de los mocks (tarea 2.3, C-230): encabezado con
 // regreso, título grande, subtítulo, Google arriba con la "G" de Google en lugar de la de relleno del mock (DD-133, punto
@@ -33,6 +33,7 @@ import { CampoDeTexto } from '../src/piezas/CampoDeTexto';
 import { Enlace } from '../src/piezas/Enlace';
 import { FallaConReintento } from '../src/piezas/FallaConReintento';
 import { MensajeDeError } from '../src/piezas/MensajeDeError';
+import { Panel } from '../src/piezas/Panel';
 import { Pantalla } from '../src/piezas/Pantalla';
 import { Presentacion } from '../src/piezas/Presentacion';
 import { Separador } from '../src/piezas/Separador';
@@ -63,45 +64,47 @@ export default function Registro() {
         texto={conGoogle ? 'Con tu correo o con tu cuenta de Google.' : 'Con tu correo.'}
         alineacion="inicio"
       />
-      {conGoogle ? (
-        <>
-          <View style={estilos.conGoogle}>
-            <BotonDeGoogle onPress={entrarConGoogle} />
-            <MensajeDeError texto={errorDe('id_token')} />
-          </View>
-          <Separador texto="o con tu correo" />
-        </>
-      ) : null}
-      <CampoDeTexto
-        nombre="nombre"
-        etiqueta={TEXTOS_DE_LA_ENTRADA.nombre}
-        tipo="nombre"
-        valor={nombre}
-        alCambiar={setNombre}
-        error={errorDe('nombre')}
-      />
-      <CampoDeTexto
-        nombre="correo"
-        etiqueta="Correo electrónico"
-        tipo="correo"
-        valor={correo}
-        alCambiar={setCorreo}
-        error={errorDe('correo')}
-      />
-      <CampoDeTexto
-        nombre="password"
-        etiqueta="Contraseña"
-        tipo="contrasena-nueva"
-        valor={password}
-        alCambiar={setPassword}
-        error={errorDe('password')}
-      />
-      {/* Los dos enlaces legales en una línea, donde el mock pone la casilla. */}
-      <EnlacesLegales enLinea />
-      <FallaConReintento texto={errorGeneral} alReintentar={sinConexion ? enviar : undefined} />
-      <Boton ocupado={enviando} onPress={enviar}>
-        Crear cuenta
-      </Boton>
+      <Panel>
+        {conGoogle ? (
+          <>
+            <View style={estilos.conGoogle}>
+              <BotonDeGoogle onPress={entrarConGoogle} />
+              <MensajeDeError texto={errorDe('id_token')} />
+            </View>
+            <Separador texto="o con tu correo" />
+          </>
+        ) : null}
+        <CampoDeTexto
+          nombre="nombre"
+          etiqueta={TEXTOS_DE_LA_ENTRADA.nombre}
+          tipo="nombre"
+          valor={nombre}
+          alCambiar={setNombre}
+          error={errorDe('nombre')}
+        />
+        <CampoDeTexto
+          nombre="correo"
+          etiqueta="Correo electrónico"
+          tipo="correo"
+          valor={correo}
+          alCambiar={setCorreo}
+          error={errorDe('correo')}
+        />
+        <CampoDeTexto
+          nombre="password"
+          etiqueta="Contraseña"
+          tipo="contrasena-nueva"
+          valor={password}
+          alCambiar={setPassword}
+          error={errorDe('password')}
+        />
+        {/* Los dos enlaces legales en una línea, donde el mock pone la casilla. */}
+        <EnlacesLegales enLinea />
+        <FallaConReintento texto={errorGeneral} alReintentar={sinConexion ? enviar : undefined} />
+        <Boton ocupado={enviando} onPress={enviar}>
+          Crear cuenta
+        </Boton>
+      </Panel>
       <Enlace
         pregunta="¿Ya tienes cuenta?"
         texto="Inicia sesión"

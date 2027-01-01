@@ -130,6 +130,13 @@ class RepartidoresDeLaLavanderiaTest extends TestCase
         $this->registrarloComoLaLavanderia(['correo' => $this->socio->correo])
             ->assertUnprocessable()
             ->assertJsonPath('errors.correo.0', 'Ese correo ya tiene una cuenta.');
+        $this->registrarloComoLaLavanderia(['tipo_vehiculo' => null])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.tipo_vehiculo', ['Elige su tipo de vehículo.']);
+        // repartidor-E58: la lavandería elige de la misma lista.
+        $this->registrarloComoLaLavanderia(['tipo_vehiculo' => 'auto'])
+            ->assertUnprocessable()
+            ->assertJsonPath('errors.tipo_vehiculo', ['Elige un tipo de vehículo de la lista.']);
 
         $this->assertSame($cuentas, Usuario::query()->count());
         $this->assertSame(0, Repartidor::query()->count());
@@ -165,6 +172,17 @@ class RepartidoresDeLaLavanderiaTest extends TestCase
     /**
      * @param  array<string, mixed>  $datos
      */
+    #[TestDox('registro-E39: los repartidores que registra una lavandería cuentan en el tope de cuentas nuevas de su dirección')]
+    public function test_registro_e39_los_repartidores_de_la_lavanderia_cuentan_en_el_tope_de_cuentas(): void
+    {
+        config(['acceso.cuentas_nuevas_por_direccion_por_hora' => 1]);
+
+        $this->registrarloComoLaLavanderia()->assertCreated();
+        $this->registrarloComoLaLavanderia(['correo' => 'otro.repartidor@ejemplo.com'])->assertTooManyRequests();
+
+        $this->assertSame(1, Repartidor::query()->count());
+    }
+
     private function registrarloComoLaLavanderia(array $datos = []): TestResponse
     {
         return $this->comoElSocio()->postJson($this->ruta(), $this->datosDelRegistro($datos));

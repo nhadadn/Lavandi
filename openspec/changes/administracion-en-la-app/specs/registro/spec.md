@@ -2,9 +2,11 @@
 
 ### Requirement: Sesión que se conserva sin volver a escribir la contraseña
 
-El servidor DEBE (MUST) reconocer la sesión por su token de Sanctum hasta que la persona la cierre. El token de la
+El servidor DEBE (MUST) reconocer la sesión por su token de Sanctum hasta que la persona la cierre o pase su tope sin uso
+(registro-E42). El token de la
 cuenta de administración DEBE (MUST), además, vencer a los días de `acceso.dias_del_token_de_administracion` (30 por
-omisión) contados desde que se abre la sesión (administracion-app-E01 y E05); los de los demás roles no vencen. La app
+omisión) contados desde que se abre la sesión (administracion-app-E01 y E05), aunque se use a diario; los
+de los demás roles no tienen fecha. La app
 DEBE (MUST) guardar la sesión de forma segura y conservarla al volver a abrirse, sin pedir otra vez el correo ni la
 contraseña.
 
@@ -24,7 +26,8 @@ vencimiento del token de administración, que es técnico y no viene del contrat
 
 - **DADO** que la persona inició sesión y cerró la app
 - **CUANDO** vuelve a abrirla
-- **ENTONCES** entra con su sesión, sin que se le pida el correo ni la contraseña
+- **ENTONCES** entra con su sesión, sin que se le pida el correo ni la contraseña, si no pasó su tope sin uso
+  (registro-E42)
 - **Y** si el servidor ya no reconoce el token, la app lo borra y la lleva a la entrada
 
 #### Scenario: registro-E32 — Al reinstalar la app, la sesión no sobrevive

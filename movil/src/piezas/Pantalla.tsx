@@ -17,6 +17,11 @@
 // En una tableta, la pantalla que lo pide pone su contenido y sus botones fijos en una columna centrada de lectura; el
 // encabezado sigue a todo el ancho, como una barra (C-314 y C-318; openspec/changes/pedidos-de-la-lavanderia/design.md,
 // "La tableta"). En un celular no cambia nada.
+//
+// Detrás de todo va la luz de la marca, en todas las pantallas; la que lo pide pone otra cosa, como una foto o la luz con
+// el color del estado. El encabezado va encima, sin superficie. La que llega hasta arriba empieza en la orilla del
+// teléfono: lleva un velo detrás de la hora y la batería, y su encabezado flota sobre el contenido (base-E14 y E16;
+// C-362).
 import { useEffect, useMemo, useRef, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
   Keyboard,
@@ -34,6 +39,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ANCHO_DE_LECTURA, usePantallaAncha } from '../tema/ancho';
 import { color, espaciado } from '../tema/theme';
+import { Ambiente } from './Ambiente';
+import { SOBRE_EL_CONTENIDO } from './BarraInferior';
 import { Encabezado } from './Encabezado';
 
 interface Props {
@@ -44,7 +51,7 @@ interface Props {
   /** Si el contenido se desplaza: las pantallas con campos de texto. */
   desplazable?: boolean;
   /** El encabezado con el título y, si hay a dónde, "‹ Atrás": registro, inicio de sesión y recuperación. */
-  encabezado?: { titulo: string; alRegresar?: () => void };
+  encabezado?: { titulo?: string; alRegresar?: () => void };
   /** Los botones fijos abajo, fuera del contenido: la bienvenida y las informativas. */
   acciones?: ReactNode;
   /** El desplazamiento de una pantalla desplazable, para llevar la vista a un campo, como al primero con error (C-295). */
@@ -55,7 +62,13 @@ interface Props {
   barra?: ReactNode;
   /** El contenido, sin márgenes ni separación: el mapa de la pantalla principal llega a las orillas. */
   alBorde?: boolean;
+  /** Lo que va detrás de todo, a pantalla completa, en lugar de la luz de la marca: una foto, o la luz con un tono. */
+  fondo?: ReactNode;
+  /** El contenido empieza en la orilla de arriba del teléfono, detrás de la hora, y el encabezado flota encima. */
+  hastaArriba?: boolean;
 }
+
+const ORILLAS = ['top', 'right', 'bottom', 'left'] as const;
 
 // Lo que queda entre el campo con el foco y el borde de arriba del teclado.
 const MARGEN_SOBRE_EL_TECLADO = espaciado[4];
@@ -144,6 +157,8 @@ export function Pantalla({
   columnaDeLectura = false,
   barra,
   alBorde = false,
+  fondo = <Ambiente />,
+  hastaArriba = false,
 }: Props) {
   const propio = useDesplazamiento(desplazable);
   const enColumna = usePantallaAncha() && columnaDeLectura;
@@ -154,7 +169,8 @@ export function Pantalla({
     <View
       style={[
         alBorde ? null : estilos.contenido,
-        encabezado ? estilos.bajoElEncabezado : null,
+        encabezado && !hastaArriba && !alBorde ? estilos.bajoElEncabezado : null,
+        barra && !alBorde ? estilos.sobreLaBarra : null,
         desplazable ? estilos.crece : estilos.ocupa,
         enColumna ? estilos.columna : null,
         { justifyContent: justificar },
@@ -166,9 +182,24 @@ export function Pantalla({
   );
 
   return (
-    <SafeAreaView edges={barra ? ['top', 'left', 'right'] : undefined} style={estilos.marco} testID={testID}>
+    <SafeAreaView edges={ORILLAS.filter((orilla) => !(hastaArriba && orilla === 'top') && !(barra && orilla === 'bottom'))} style={estilos.marco} testID={testID}>
+      <View pointerEvents="none" style={estilos.detras}>
+        {fondo}
+      </View>
       <KeyboardAvoidingView behavior="padding" style={estilos.ocupa} testID="sobre-el-teclado">
-        {encabezado ? <Encabezado titulo={encabezado.titulo} alRegresar={encabezado.alRegresar} /> : null}
+        {hastaArriba ? (
+          <SafeAreaView edges={['top']} pointerEvents="box-none" style={estilos.flotante}>
+            <View
+              testID="velo"
+              pointerEvents="none"
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+              style={estilos.velo}
+            />
+            {encabezado ? <Encabezado {...encabezado} /> : null}
+          </SafeAreaView>
+        ) : null}
+        {encabezado && !hastaArriba ? <Encabezado {...encabezado} /> : null}
         {desplazable ? (
           <ScrollView
             ref={refDelDesplazamiento}
@@ -220,6 +251,34 @@ const estilos = StyleSheet.create({
   },
   bajoElEncabezado: {
     paddingTop: espaciado[3],
+  },
+  // La barra inferior flota sobre el final del contenido: se deja su lugar (base-E15).
+  sobreLaBarra: {
+    paddingBottom: espaciado[5] + SOBRE_EL_CONTENIDO,
+  },
+  // Cubre la pantalla completa, también debajo de la barra del sistema.
+  detras: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
+  // Lo que va encima del contenido que llega hasta arriba. Va antes que él en el árbol, para leerse primero.
+  flotante: {
+    position: 'absolute',
+    zIndex: 1,
+    top: 0,
+    right: 0,
+    left: 0,
+  },
+  velo: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundImage: `linear-gradient(180deg, ${color.translucido.velo} 0%, ${color.translucido.velo.slice(0, 7)}00 100%)`,
   },
   acciones: {
     paddingHorizontal: espaciado[4],

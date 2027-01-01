@@ -35,4 +35,11 @@ return [
     */
     'caja' => ['sur' => 22.3, 'oeste' => -107.3, 'norte' => 26.9, 'este' => -102.4],
 
+    /*
+    | Los municipios cuyas calles salen primero cuando la persona escribe una dirección y no hay un punto cercano (C-359;
+    | direcciones-E32): Torreón, Gómez Palacio, Lerdo y Matamoros, que son La Laguna, y Durango. Solo ordena: los demás
+    | municipios del territorio siguen saliendo, después. Son claves del catálogo, estado y municipio juntos.
+    */
+    'primero' => ['05035', '10007', '10012', '05017', '10005'],
+
 ];

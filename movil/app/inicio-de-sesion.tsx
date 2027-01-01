@@ -15,7 +15,8 @@
 // con regreso, el logotipo arriba y al centro (su archivo es de nombre neutro: C-237), el saludo con el nombre de la
 // configuración, los campos, "¿Olvidaste tu contraseña?" a la derecha, el botón, "o" y Google abajo, con la "G" de Google
 // en lugar de la de relleno del mock (DD-133, punto 3). El ojo para ver la contraseña es el de CampoDeTexto (registro-E37;
-// C-321). Sin conexión, el mensaje trae "Intentar de nuevo" (registro-E38).
+// C-321). Sin conexión, el mensaje trae "Intentar de nuevo" (registro-E38). Desde el 2026-12-29 (registro-E41; C-362), la
+// luz de la marca va detrás, el logotipo y el saludo son más grandes y el formulario va en un panel.
 //
 // La cuenta de administración inicia sesión aquí, como los otros roles, y entra a su módulo (administracion-app-E02); con
 // Google no entra, y el mensaje del servidor va bajo el botón de Google, como en la imagen 02-inicio-de-sesion-google de
@@ -38,6 +39,7 @@ import { Enlace } from '../src/piezas/Enlace';
 import { FallaConReintento } from '../src/piezas/FallaConReintento';
 import { Logotipo } from '../src/piezas/Logotipo';
 import { MensajeDeError } from '../src/piezas/MensajeDeError';
+import { Panel } from '../src/piezas/Panel';
 import { Pantalla } from '../src/piezas/Pantalla';
 import { Presentacion } from '../src/piezas/Presentacion';
 import { Separador } from '../src/piezas/Separador';
@@ -60,38 +62,40 @@ export default function InicioDeSesion() {
       <Logotipo />
       {quienLlega ? (
         <>
-          <Presentacion titulo={textos.bienvenida} texto={textos.paraQuienLlega(nombreDeLaApp())} />
+          <Presentacion tamano="saludo" titulo={textos.bienvenida} texto={textos.paraQuienLlega(nombreDeLaApp())} />
           <Boton onPress={registrarse}>{textos.crearCuenta}</Boton>
           <Separador texto={textos.oEntra} />
         </>
       ) : (
-        <Presentacion titulo={textos.holaDeNuevo} texto={textos.paraQuienVuelve(nombreDeLaApp())} />
+        <Presentacion tamano="saludo" titulo={textos.holaDeNuevo} texto={textos.paraQuienVuelve(nombreDeLaApp())} />
       )}
-      <CampoDeTexto
-        nombre="correo"
-        etiqueta="Correo electrónico"
-        tipo="correo"
-        valor={correo}
-        alCambiar={setCorreo}
-        error={errorDe('correo')}
-      />
-      <CampoDeTexto
-        nombre="password"
-        etiqueta="Contraseña"
-        tipo="contrasena"
-        valor={password}
-        alCambiar={setPassword}
-        error={errorDe('password')}
-      />
-      <Enlace texto="¿Olvidaste tu contraseña?" alinear="fin" alTocar={() => router.push('/recuperar-contrasena')} />
-      <FallaConReintento texto={errorGeneral} alReintentar={sinConexion ? entrar : undefined} />
-      <Boton
-        variante={quienLlega ? 'secundario' : 'primario'}
-        ocupado={enviando}
-        onPress={entrar}
-      >
-        Iniciar sesión
-      </Boton>
+      <Panel testID="panel-de-la-entrada">
+        <CampoDeTexto
+          nombre="correo"
+          etiqueta="Correo electrónico"
+          tipo="correo"
+          valor={correo}
+          alCambiar={setCorreo}
+          error={errorDe('correo')}
+        />
+        <CampoDeTexto
+          nombre="password"
+          etiqueta="Contraseña"
+          tipo="contrasena"
+          valor={password}
+          alCambiar={setPassword}
+          error={errorDe('password')}
+        />
+        <Enlace texto="¿Olvidaste tu contraseña?" alinear="fin" alTocar={() => router.push('/recuperar-contrasena')} />
+        <FallaConReintento texto={errorGeneral} alReintentar={sinConexion ? entrar : undefined} />
+        <Boton
+          variante={quienLlega ? 'secundario' : 'primario'}
+          ocupado={enviando}
+          onPress={entrar}
+        >
+          Iniciar sesión
+        </Boton>
+      </Panel>
       {googleDisponible() ? (
         <>
           <Separador texto="o" />

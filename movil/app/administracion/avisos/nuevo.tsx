@@ -40,6 +40,7 @@ import { useGrupoDelAviso } from '../../../src/administracion/avisos/useGrupoDel
 import { useRegresar } from '../../../src/navegacion/regresar';
 import { Boton } from '../../../src/piezas/Boton';
 import { CampoDeTexto } from '../../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Selector, type OpcionDelSelector } from '../../../src/piezas/Selector';
@@ -91,56 +92,58 @@ export default function AvisoNuevo() {
         </>
       }
     >
-      <CampoConTope
-        nombre={CONTRATO_DE_LOS_AVISOS.titulo}
-        etiqueta={TEXTOS.etiquetaDelTitulo}
-        valor={titulo}
-        alCambiar={setTitulo}
-        error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.titulo)}
-        tope={TOPE_DEL_TITULO}
-      />
-      <CampoConTope
-        nombre={CONTRATO_DE_LOS_AVISOS.mensaje}
-        etiqueta={TEXTOS.etiquetaDelTexto}
-        valor={mensaje}
-        alCambiar={setMensaje}
-        error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.mensaje)}
-        tope={TOPE_DEL_MENSAJE}
-        multilinea
-      />
-      <Selector
-        nombre={CONTRATO_DE_LOS_AVISOS.papel}
-        etiqueta={TEXTOS.paraQuien}
-        valor={papel === null ? TEXTOS.eligeParaQuien : NOMBRES_DE_LOS_PAPELES[papel]}
-        marcador={TEXTOS.eligeParaQuien}
-        etiquetaDeLaBusqueda={TEXTOS.buscarPapel}
-        opciones={OPCIONES_DE_PAPEL}
-        elegida={papel ?? TODOS}
-        alElegir={({ clave }) => setPapel(clave === TODOS ? null : (clave as Papel))}
-        error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.papel)}
-      />
-      <Selector
-        nombre={CONTRATO_DE_LOS_AVISOS.plaza}
-        etiqueta={TEXTOS.plaza}
-        valor={plaza ?? TEXTOS.todasLasPlazas}
-        marcador={TEXTOS.todasLasPlazas}
-        etiquetaDeLaBusqueda={TEXTOS.buscarPlaza}
-        opciones={opcionesDePlaza}
-        elegida={plaza ?? TODOS}
-        alElegir={({ clave }) => setPlaza(clave === TODOS ? null : clave)}
-        error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.plaza)}
-        deshabilitado={grupo.plazas === null}
-      />
-      <View style={estilos.dato}>
-        <Text style={[estilos.etiquetaDelDato, letra('cuerpo', 'regular')]}>{TEXTOS.aQuienLeLlega}</Text>
-        <Text
-          style={[estilos.valorDelDato, letra('cuerpo', 'regular')]}
-          accessibilityLiveRegion="polite"
-          testID="a-quien-le-llega"
-        >
-          {aQuien}
-        </Text>
-      </View>
+      <Grupo>
+        <CampoConTope
+          nombre={CONTRATO_DE_LOS_AVISOS.titulo}
+          etiqueta={TEXTOS.etiquetaDelTitulo}
+          valor={titulo}
+          alCambiar={setTitulo}
+          error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.titulo)}
+          tope={TOPE_DEL_TITULO}
+        />
+        <CampoConTope
+          nombre={CONTRATO_DE_LOS_AVISOS.mensaje}
+          etiqueta={TEXTOS.etiquetaDelTexto}
+          valor={mensaje}
+          alCambiar={setMensaje}
+          error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.mensaje)}
+          tope={TOPE_DEL_MENSAJE}
+          multilinea
+        />
+        <Selector
+          nombre={CONTRATO_DE_LOS_AVISOS.papel}
+          etiqueta={TEXTOS.paraQuien}
+          valor={papel === null ? TEXTOS.eligeParaQuien : NOMBRES_DE_LOS_PAPELES[papel]}
+          marcador={TEXTOS.eligeParaQuien}
+          etiquetaDeLaBusqueda={TEXTOS.buscarPapel}
+          opciones={OPCIONES_DE_PAPEL}
+          elegida={papel ?? TODOS}
+          alElegir={({ clave }) => setPapel(clave === TODOS ? null : (clave as Papel))}
+          error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.papel)}
+        />
+        <Selector
+          nombre={CONTRATO_DE_LOS_AVISOS.plaza}
+          etiqueta={TEXTOS.plaza}
+          valor={plaza ?? TEXTOS.todasLasPlazas}
+          marcador={TEXTOS.todasLasPlazas}
+          etiquetaDeLaBusqueda={TEXTOS.buscarPlaza}
+          opciones={opcionesDePlaza}
+          elegida={plaza ?? TODOS}
+          alElegir={({ clave }) => setPlaza(clave === TODOS ? null : clave)}
+          error={envio.errorDe(CONTRATO_DE_LOS_AVISOS.plaza)}
+          deshabilitado={grupo.plazas === null}
+        />
+        <View style={estilos.dato}>
+          <Text style={[estilos.etiquetaDelDato, letra('cuerpo', 'regular')]}>{TEXTOS.aQuienLeLlega}</Text>
+          <Text
+            style={[estilos.valorDelDato, letra('cuerpo', 'regular')]}
+            accessibilityLiveRegion="polite"
+            testID="a-quien-le-llega"
+          >
+            {aQuien}
+          </Text>
+        </View>
+      </Grupo>
     </Pantalla>
   );
 }

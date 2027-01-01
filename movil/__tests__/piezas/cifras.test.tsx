@@ -23,6 +23,7 @@ import { Boton } from '../../src/piezas/Boton';
 import { ComparacionDePeriodos, type PeriodoComparado } from '../../src/piezas/ComparacionDePeriodos';
 import { Esqueleto } from '../../src/piezas/Esqueleto';
 import { InsigniaDeEstado } from '../../src/piezas/InsigniaDeEstado';
+import { TARJETA } from '../../src/piezas/tarjeta';
 import { ALTO_DE_LA_CABECERA, ALTO_MINIMO_DE_LA_TARJETA, TarjetaDeCifra } from '../../src/piezas/TarjetaDeCifra';
 import { letra } from '../../src/tema/letra';
 import { tema } from '../../src/tema/theme';
@@ -177,10 +178,7 @@ describe('administracion-app-E64 (tarea 24.2): la tarjeta de cifra, con su cifra
     await render(<TarjetaDeCifra {...PEDIDOS_ACTIVOS} />);
 
     expect(screen.getByTestId('tarjeta-de-cifra')).toHaveStyle({
-      backgroundColor: color.semantico.superficie,
-      borderWidth: grosor.control,
-      borderColor: color.semantico.borde,
-      borderRadius: radio.grande,
+      ...TARJETA,
       // El aire de la .kpi de P7-01 en la escala del tema: doce arriba y abajo, dieciséis a la izquierda y ocho a la
       // derecha, donde la flecha ya deja el suyo.
       paddingTop: espaciado[3],

@@ -18,7 +18,8 @@ import { FallaConReintento } from '../piezas/FallaConReintento';
 import { MensajeDeError } from '../piezas/MensajeDeError';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { letra } from '../tema/letra';
-import { color, espaciado, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import { TEXTOS_DEL_PERFIL_DE_USUARIO as TEXTOS } from './textos';
 import { enlaceDelSoporte, type EstadoDelSoporte } from './useSoporte';
 import { abrirWhatsApp } from './whatsapp';
@@ -63,10 +64,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: 1,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   fila: {
     flexDirection: 'row',

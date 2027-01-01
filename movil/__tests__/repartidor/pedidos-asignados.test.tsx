@@ -15,7 +15,8 @@ import { act, screen, waitFor, within } from 'expo-router/testing-library';
 import { AppState, type AppStateStatus, type NativeEventSubscription } from 'react-native';
 
 import { MENSAJES } from '../../src/acceso/mensajes';
-import { color, radio } from '../../src/tema/theme';
+import { TARJETA } from '../../src/piezas/tarjeta';
+import { color, grosor, radio } from '../../src/tema/theme';
 import {
   abrirLaAppConSesion,
   MENSAJES_SIN_ACCESO,
@@ -180,15 +181,16 @@ describe('repartidor-E10: el repartidor ve sus pedidos asignados', () => {
     expect(within(enTransito).getByText('En tránsito')).toHaveStyle({ color: color.pedido.recolectado });
   });
 
-  test('repartidor-E10 — la tarjeta va en la superficie, con el borde y el radio del design system', async () => {
+  test('repartidor-E10 — la tarjeta es la del design system, la misma en toda la app', async () => {
     servidor().ofrecer(PRIMERO);
 
     await abrirLosPedidos('android');
 
     expect(await screen.findByTestId(`pedido-${PRIMERO.id_publico}`)).toHaveStyle({
-      backgroundColor: color.semantico.superficie,
-      borderColor: color.semantico.borde,
-      borderRadius: radio.grande,
+      ...TARJETA,
+      // Este espera respuesta: se distingue por el contorno de la acción (base-E16).
+      borderWidth: grosor.foco,
+      borderColor: color.semantico.accion,
     });
   });
 

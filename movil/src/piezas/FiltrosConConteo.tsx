@@ -4,7 +4,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
-import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { accesibilidad, color, degradado, espaciado, grosor, radio, tipografia } from '../tema/theme';
 
 interface Propiedades<Clave extends string> {
   /** cuantos en null: todavía no se sabe, y no se dice. */
@@ -58,13 +58,14 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: espaciado[4],
     borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
+    borderColor: color.translucido.borde,
     borderRadius: radio.pildora,
-    backgroundColor: color.semantico.superficie,
+    backgroundColor: color.translucido.panel,
   },
   elegido: {
     borderColor: color.semantico.accion,
     backgroundColor: color.semantico.accion,
+    backgroundImage: degradado.accion,
   },
   presionado: {
     backgroundColor: color.semantico.superficie_hundida,

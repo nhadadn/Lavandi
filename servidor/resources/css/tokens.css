@@ -1,6 +1,6 @@
 /*
  * ARCHIVO GENERADO: no se edita a mano.
- * Sale de vault/design-system/tokens.json (versión 0.3.0, 2026-12-15) con
+ * Sale de vault/design-system/tokens.json (versión 0.4.0, 2026-12-29) con
  * herramientas/tokens/generar.js (ADR-0013). Para cambiar un valor se cambia tokens.json y se corre el script.
  * Solo modo claro (C-141). Los componentes usan --ds-color-semantico-*, nunca --ds-color-marca-* directo
  * (design-system.md, Decisión 3). Las medidas van en px, y los tamaños de letra en rem sobre 16 px.
@@ -44,6 +44,9 @@
     --ds-color-semantico-ilustracion-fondo: #A8D5E2;
     --ds-color-semantico-ilustracion-trazo: #2E86AB;
     --ds-color-semantico-ilustracion-acento: #E8C547;
+    --ds-color-translucido-panel: #FFFFFFE0;
+    --ds-color-translucido-borde: #FFFFFFE6;
+    --ds-color-translucido-velo: #FFFFFFB3;
     --ds-color-pedido-confirmado: #1F5C8C;
     --ds-color-pedido-recolectado: #5A4B8A;
     --ds-color-pedido-en-proceso: #8A5A00;
@@ -65,6 +68,7 @@
     --ds-tipografia-escala-titulo: 1.5rem;
     --ds-tipografia-escala-titulo-mayor: 1.875rem;
     --ds-tipografia-escala-despliegue: 2.25rem;
+    --ds-tipografia-escala-despliegue-mayor: 2.75rem;
     --ds-tipografia-peso-regular: 400;
     --ds-tipografia-peso-medio: 500;
     --ds-tipografia-peso-semifuerte: 600;
@@ -89,14 +93,20 @@
     --ds-radio-medio: 8px;
     --ds-radio-grande: 12px;
     --ds-radio-mayor: 16px;
+    --ds-radio-tarjeta: 24px;
+    --ds-radio-panel: 32px;
     --ds-radio-pildora: 999px;
     --ds-grosor-control: 1px;
     --ds-grosor-foco: 3px;
     --ds-alto-boton-principal: 52px;
+    --ds-alto-barra-inferior: 64px;
     --ds-elevacion-0: none;
     --ds-elevacion-1: 0 1px 2px rgba(14,18,22,.08);
     --ds-elevacion-2: 0 2px 8px rgba(14,18,22,.10);
     --ds-elevacion-3: 0 8px 24px rgba(14,18,22,.14);
+    --ds-elevacion-panel: 0 2px 6px rgba(31,90,115,.08), 0 16px 40px rgba(31,90,115,.18);
+    --ds-elevacion-accion: 0 8px 24px rgba(41,120,153,.36);
+    --ds-degradado-accion: linear-gradient(180deg, #2C7F9F 0%, #22698A 100%);
     --ds-duracion-instantanea: 0ms;
     --ds-duracion-rapida: 120ms;
     --ds-duracion-base: 200ms;

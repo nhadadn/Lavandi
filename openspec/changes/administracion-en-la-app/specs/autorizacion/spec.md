@@ -8,7 +8,8 @@ lavandería (Módulo B), socio repartidor (Módulo C) o administración (Módulo
 roles sin devolver datos. La consulta de la propia cuenta, el cierre de la sesión y la lista de municipios del catálogo
 del territorio son comunes a los cuatro roles: la administración elige de esa lista el municipio de una lavandería al
 editarla (administracion-app-E14). Las colonias por código postal, solo a los tres que las usan (usuario, socio
-lavandería y socio repartidor).
+lavandería y socio repartidor). Las sugerencias de la calle, solo a los dos que escriben una dirección con ellas: el
+usuario, en su pedido, y el socio lavandería, en su negocio (alta-lavanderias-E42).
 
 Cita: A → `NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3`, `NSV-2026-001-v8.pdf:21:ANEXO A, Sección A.4.3` (los cuatro
 módulos), `NSV-2026-001-v8.pdf:18:ANEXO A, Sección A.3` (Módulo C #1), `NSV-2026-001-v8.pdf:19:ANEXO A, Sección A.3`
@@ -17,7 +18,8 @@ negocio") · A → `NSV-2026-001-v8.pdf:3:Cláusula I` ("Aplicación única para
 módulo de socio lavandería, módulo de socio repartidor y panel de administración") · D → ADR-0005, ADR-0003 y ADR-0022
 (decisiones 6, 7, 8 y 18, y la adenda del 2026-11-26 de la decisión 6) · C → C-247 y decisión 69 de
 `acta-2026-11-20-modelo-y-pasarela.md`, que reemplazan la vista reducida de C-140 y la decisión 56; C → C-245 (la
-adenda, por delegación de Arthur). Que el panel web quede como respaldo viene de C-247, no del contrato
+adenda, por delegación de Arthur) y C-358 (la ayuda en la dirección de la
+lavandería) · D → ADR-0009, adenda del 2026-12-28 (las sugerencias, solo a usuario y lavandería). Que el panel web quede como respaldo viene de C-247, no del contrato
 
 #### Scenario: autorizacion-E02 — Ningún rol entra al módulo de otro
 
@@ -28,6 +30,7 @@ adenda, por delegación de Arthur). Que el panel web quede como respaldo viene d
 - **Y** cada cuenta sí llega a las rutas de su propio módulo: la administración, a las de `/api/administracion`
 - **Y** la consulta de la cuenta, el cierre de la sesión y la lista de municipios admiten a los cuatro roles, y las
   colonias por código postal solo al usuario, a la lavandería y al repartidor
+- **Y** las sugerencias de la calle, solo al usuario y a la lavandería
 - **Y** cada llamada de la prueba lleva un token real de su cuenta, creado por la misma pieza que crea los tokens de la
   app (ADR-0022, decisión 3), no uno simulado
 

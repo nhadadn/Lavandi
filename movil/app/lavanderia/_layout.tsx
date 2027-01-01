@@ -8,9 +8,9 @@
 // (historial-de-la-lavanderia), su perfil y horarios (alta-lavanderias-E19), sus días de asueto (agenda-E14) y sus repartidores (repartidor-E50 y E51), y el
 // registro ya no se abre. Las pantallas de una y otra llevan a la que corresponde.
 // Mientras se lee no se muestra ninguna; si no llega, sin escenario propio, lo dice con los mensajes generales de la
-// app, deja intentarlo de nuevo y cerrar la sesión. La cuenta la crea la administración con su invitación por correo;
-// con la contraseña que fija el socio, inicia sesión y llega aquí, al registro (alta-lavanderias-E04 y E32; lectura
-// provisional de DD-053).
+// app, deja intentarlo de nuevo y cerrar la sesión. La cuenta la crea el socio desde la entrada de
+// la app (C-354; alta-lavanderias-E40), o la administración con su invitación por correo (alta-lavanderias-E32); con su
+// sesión llega aquí, al registro (alta-lavanderias-E04).
 import { Stack } from 'expo-router';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 

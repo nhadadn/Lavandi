@@ -26,7 +26,8 @@ import { Esqueleto, type BloqueDelEsqueleto } from '../../piezas/Esqueleto';
 import { MensajeDeError } from '../../piezas/MensajeDeError';
 import { TituloDeSeccion } from '../../piezas/TituloDeSeccion';
 import { letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../tema/theme';
 import { horaDelTelefono } from '../fechas';
 import { contarLosPedidosActivos } from '../monitoreo/conteos';
 import { PorEstadoYPorPlaza } from '../monitoreo/PorEstadoYPorPlaza';
@@ -115,10 +116,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   parrafo: {
     color: color.semantico.texto,

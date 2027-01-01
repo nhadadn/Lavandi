@@ -13,13 +13,14 @@ import path from 'node:path';
 
 import { fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { MENSAJES } from '../../src/acceso/mensajes';
 import { marcarBienvenidaVista } from '../../src/bienvenida/vista';
 import { cuandoEnLaPlaza } from '../../src/estados/seguimiento';
+import { luzDeFondo } from '../../src/piezas/Ambiente';
 import { colorDelEstado } from '../../src/piezas/InsigniaDeEstado';
-import { color } from '../../src/tema/theme';
+import { color, tipografia } from '../../src/tema/theme';
 import { comprobarInstalacion } from '../../src/instalacion/marca';
 import { guardarToken } from '../../src/sesion/almacen';
 
@@ -448,7 +449,7 @@ describe('estados-E33: la barra y la frase del estado actual', () => {
   }
 
   test.each(CASOS)(
-    'estados-E33 — (%s) con el pedido en %s, la barra tiene un tramo por estado con su nombre: cumplidos en verde, el actual en su color y los pendientes en gris',
+    'estados-E33 — (%s) con el pedido en %s, la barra tiene un tramo por estado: los cumplidos en el color de acción, el actual en el suyo y los pendientes en gris',
     async (plataforma, _nombre, actual) => {
       conElPedido(pedidoEn(CINCO[actual].codigo));
 
@@ -456,18 +457,19 @@ describe('estados-E33: la barra y la frase del estado actual', () => {
 
       const tramos = within(barra()).getAllByTestId(/^tramo-/, { includeHiddenElements: true });
       expect(tramos.map((elemento) => elemento.props.testID)).toEqual(CINCO.map(({ codigo }) => `tramo-${codigo}`));
-      CINCO.forEach(({ codigo, nombre }, indice) => {
-        expect(within(barra()).getByText(nombre, { includeHiddenElements: true })).toBeTruthy();
+      CINCO.forEach(({ codigo }, indice) => {
         const tono =
-          indice < actual ? color.estado.exito : indice === actual ? colorDelEstado(codigo) : color.semantico.borde;
+          indice < actual ? color.semantico.accion : indice === actual ? colorDelEstado(codigo) : color.semantico.borde;
         expect(tramo(codigo)).toHaveStyle({ backgroundColor: tono });
       });
-      // La palomita va solo en los cumplidos.
-      expect(within(barra()).queryAllByText('✓', { includeHiddenElements: true })).toHaveLength(actual);
+      // Sin nombres: el estado va escrito en grande arriba, y los cinco, en el detalle (C-362).
+      expect(within(barra()).queryByText(/.+/, { includeHiddenElements: true })).toBeNull();
+      // La palomita va solo en los cumplidos del detalle.
+      expect(screen.queryAllByText('✓', { includeHiddenElements: true })).toHaveLength(actual);
     },
   );
 
-  test.each(CASOS)('estados-E33 — (%s) con el pedido en %s, debajo de la barra va la frase de ese estado', async (plataforma, _nombre, actual) => {
+  test.each(CASOS)('estados-E33 — (%s) con el pedido en %s, junto a la barra va la frase de ese estado', async (plataforma, _nombre, actual) => {
     const { codigo } = CINCO[actual];
     conElPedido(pedidoEn(codigo));
 
@@ -499,6 +501,45 @@ describe('estados-E33: la barra y la frase del estado actual', () => {
     // La lista sí se lee, con su título.
     expect(screen.getByText('Detalle')).toBeOnTheScreen();
     expect(paso('recolectado')).toHaveAccessibleName('Recolectado, estado actual, 10:05');
+  });
+});
+
+// La muestra que aprobó Arthur el 2026-12-29 (C-362).
+describe('estados-E36: el estado se lee de lejos', () => {
+  test.each(CASOS)('estados-E36 — (%s) con el pedido en %s, el estado es lo más grande de la pantalla, con su color, y la luz lo toma', async (plataforma, nombre, actual) => {
+    const tono = colorDelEstado(CINCO[actual].codigo);
+    conElPedido(pedidoEn(CINCO[actual].codigo));
+
+    await abrirElSeguimiento(plataforma);
+
+    expect(within(screen.getByTestId('estado-actual')).getByText(nombre)).toHaveStyle({
+      color: tono,
+      fontSize: tipografia.escala.despliegue_mayor,
+    });
+    const luz = screen.getByTestId('luz', { includeHiddenElements: true });
+    expect(StyleSheet.flatten(luz.props.style).backgroundImage).toContain(tono);
+  });
+
+  test('estados-E36 — con el pedido que espera su pago no se nombra ningún estado, y la luz es la de la marca', async () => {
+    conElPedido(POR_PAGAR);
+
+    await abrirElSeguimiento('android');
+
+    expect(screen.queryByTestId('estado-actual')).not.toBeOnTheScreen();
+    const luz = screen.getByTestId('luz', { includeHiddenElements: true });
+    expect(StyleSheet.flatten(luz.props.style).backgroundImage).toBe(luzDeFondo());
+  });
+
+  test('estados-E36 — el detalle va en su panel, y la barra inferior dice Pedidos y abre "Mis pedidos"', async () => {
+    await abrirElSeguimiento('android');
+
+    const detalle = within(screen.getByTestId('detalle-del-pedido'));
+    expect(detalle.getByRole('header', { name: 'Detalle' })).toBeOnTheScreen();
+    expect(detalle.getAllByTestId(/^paso-/)).toHaveLength(5);
+    const pedidos = screen.getByRole('link', { name: 'Mis pedidos' });
+    expect(pedidos).toBeSelected();
+    await fireEvent.press(pedidos);
+    await waitFor(() => expect(screen).toHavePathname('/pedidos'));
   });
 });
 

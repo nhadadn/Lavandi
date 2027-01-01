@@ -24,8 +24,18 @@ export function contadorDeFotos(numero: number, total: number): string {
 }
 
 /** El precio de un servicio en su unidad, como lo entrega el servidor: "$45.00 por kilo" (perfil-lavanderia-E05). */
-export function precioEnTexto({ precio, unidad }: Pick<ServicioDeLavanderia, 'precio' | 'unidad'>): string {
-  return `$${precio} por ${unidad.nombre}`;
+export function precioEnTexto(servicio: Pick<ServicioDeLavanderia, 'precio' | 'unidad'>): string {
+  return `${montoEnTexto(servicio)} ${unidadEnTexto(servicio)}`;
+}
+
+/** Solo el monto, "$45.00", donde va con más peso que su unidad. */
+export function montoEnTexto({ precio }: Pick<ServicioDeLavanderia, 'precio'>): string {
+  return `$${precio}`;
+}
+
+/** Solo la unidad: "por kilo". */
+export function unidadEnTexto({ unidad }: Pick<ServicioDeLavanderia, 'unidad'>): string {
+  return `por ${unidad.nombre}`;
 }
 
 /**
@@ -36,8 +46,12 @@ export function calificacionDelPerfil(promedio: number | null, numeroDeCalificac
   if (promedio === null) {
     return calificacionEnTexto(null);
   }
-  const cuantas = numeroDeCalificaciones === 1 ? '1 calificación' : `${numeroDeCalificaciones} calificaciones`;
-  return `${calificacionEnTexto(promedio)} · ${cuantas}`;
+  return `${calificacionEnTexto(promedio)} · ${cuantasCalificaciones(numeroDeCalificaciones)}`;
+}
+
+/** "1 calificación", "12 calificaciones". */
+export function cuantasCalificaciones(numero: number): string {
+  return numero === 1 ? '1 calificación' : `${numero} calificaciones`;
 }
 
 /** Las estrellas de una reseña a la vista: llenas las que tiene, vacías las que le faltan para 5. */

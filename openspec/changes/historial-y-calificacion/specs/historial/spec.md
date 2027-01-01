@@ -90,7 +90,8 @@ Criterio: SEG-3
 #### Scenario: historial-E24 — En qué va cada pedido, desde la lista
 - **DADO** un usuario con un pedido en curso y otro entregado
 - **CUANDO** abre "Mis pedidos"
-- **ENTONCES** el pedido en curso lleva la barra de los cinco estados, la misma de su seguimiento, y la frase del actual
+- **ENTONCES** el pedido en curso lleva la barra de los cinco estados, con el nombre de cada uno y la palomita en
+  los cumplidos, y la frase del actual
 - **Y** el entregado, el cancelado, el rechazado y el que espera su pago van sin barra
 - **Y** la lista se consulta cada 30 segundos mientras se ve; si una consulta no llega, se queda la que había
 

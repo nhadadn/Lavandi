@@ -8,7 +8,8 @@ import { Fragment } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { color, espaciado, grosor, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 
 /** Una cifra de la tarjeta: lo que cuenta, su valor y su testID. El valor puede ir ya escrito, como "4.5 de 5". */
 export interface Cifra {
@@ -43,10 +44,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     paddingHorizontal: espaciado[4],
     paddingVertical: espaciado[2],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   fila: {
     flexDirection: 'row',

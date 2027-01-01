@@ -31,6 +31,7 @@ import { RUTA_DEL_RESUMEN } from '../../../src/pedido/rutas';
 import { notaDelPrecioEstimado, TEXTOS_DE_LAS_PRENDAS } from '../../../src/pedido/textos';
 import { usePedido } from '../../../src/pedido/usePedido';
 import { Boton } from '../../../src/piezas/Boton';
+import { Grupo } from '../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
@@ -61,16 +62,18 @@ export default function Pago() {
       }
     >
       <Titulo alineacion="inicio">{TEXTOS_DEL_PAGO.titulo}</Titulo>
-      {pedido.fase === 'listo' && monto ? (
-        <RenglonDeMonto
-          testID="total-a-pagar"
-          etiqueta={TEXTOS_DEL_PAGO.totalAPagar}
-          cifra={monto}
-          nota={notaDelPrecioEstimado(pedido.pedido)}
-        />
-      ) : null}
-      {/* Cuándo se paga, sin ambigüedad (C-299): ahora, antes de que la lavandería acepte y se recolecte. */}
-      <Parrafo alineacion="inicio">{TEXTOS_DE_LAS_PRENDAS.cuandoPagas}</Parrafo>
+      <Grupo testID="lo-que-pagas">
+        {pedido.fase === 'listo' && monto ? (
+          <RenglonDeMonto
+            testID="total-a-pagar"
+            etiqueta={TEXTOS_DEL_PAGO.totalAPagar}
+            cifra={monto}
+            nota={notaDelPrecioEstimado(pedido.pedido)}
+          />
+        ) : null}
+        {/* Cuándo se paga, sin ambigüedad (C-299): ahora, antes de que la lavandería acepte y se recolecte. */}
+        <Parrafo alineacion="inicio">{TEXTOS_DE_LAS_PRENDAS.cuandoPagas}</Parrafo>
+      </Grupo>
       <Parrafo alineacion="inicio">{TEXTOS_DEL_PAGO.dondeSePaga}</Parrafo>
       <Parrafo alineacion="inicio">{TEXTOS_DEL_PAGO.sinDatosDeTarjeta}</Parrafo>
     </Pantalla>

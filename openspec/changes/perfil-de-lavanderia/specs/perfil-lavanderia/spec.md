@@ -119,6 +119,16 @@ Cita: A → `NSV-2026-001-v8.pdf:16:ANEXO A, Sección A.3, Módulo A #5` y `NSV-
 
 Criterio: A43-6 (F-A05)
 
+#### Scenario: perfil-lavanderia-E20 — La foto al frente y lo demás en su panel
+
+- **DADO** el perfil de una lavandería con fotos
+- **CUANDO** se abre su pantalla
+- **ENTONCES** la foto empieza en la orilla de arriba del teléfono, con "‹ Atrás" y el contador encima
+- **Y** un panel se encima en su final con el nombre, que es el título, la calificación, la descripción y los precios
+- **Y** sin fotos, el encabezado va en su lugar, con su título, y nada se encima
+
+C → C-362.
+
 #### Scenario: perfil-lavanderia-E10 — Sin calificaciones, sin número
 
 - **DADO** el perfil de una lavandería de prueba sin calificaciones

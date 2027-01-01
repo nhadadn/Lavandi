@@ -10,7 +10,7 @@ interface Propiedades {
   titulo: string;
   /** El subtítulo, el lema o el texto de una informativa. */
   texto?: string;
-  tamano?: 'mayor' | 'pantalla';
+  tamano?: 'saludo' | 'mayor' | 'pantalla';
   alineacion?: Alineacion;
 }
 

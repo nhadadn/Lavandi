@@ -19,7 +19,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { TituloDeSeccion } from '../../piezas/TituloDeSeccion';
 import { letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../tema/theme';
 import { FilaParaAtender, type PropiedadesDeLaFila } from './FilaParaAtender';
 import { TEXTOS_DEL_TABLERO as TEXTOS } from './textos';
 
@@ -75,10 +76,7 @@ const estilos = StyleSheet.create({
     gap: espaciado[3],
   },
   lista: {
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
     overflow: 'hidden',
   },
   conLinea: {

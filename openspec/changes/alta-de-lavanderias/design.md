@@ -216,11 +216,36 @@ Durango; cualquier otro municipio responde `direccion_no_encontrada`. Para regis
 local, la dirección va en Durango, con el catálogo del territorio ya cargado (`php artisan direcciones:cargar-catalogo`,
 con los archivos de Correos de México que no se versionan, DD-138): sin él, ningún municipio pasa la validación.
 
+## El socio se une desde la app
+
+Adenda del 2026-12-28 (C-354, que cambia C-256). Decisiones técnicas grado D:
+
+1. **Una ruta propia,** `POST /api/socio/registro`, y no un rol en `POST /api/registro`: el registro del usuario sigue
+   ignorando cualquier rol (registro-E01). Reusa `RegistroRequest` y `AltaDeCuenta`, con su propio límite de intentos.
+2. **Crear la cuenta no aprueba nada.** La lavandería nace pendiente (E12) y la administración la da de alta (E11).
+3. **Sin Google:** la cuenta que nace con Google es de usuario (registro-E16).
+4. **La invitación se conserva** (E32 a E35).
+
+## La ayuda para escribir la dirección
+
+Adenda del 2026-12-28 (C-358; E42 y E43). Decisiones técnicas grado D:
+
+1. **Una sola pieza para las dos direcciones.** La ayuda vivía dentro de la pantalla de la dirección del pedido. Sale a
+   `useDireccionAsistida` y a `CamposDelTerritorio`, y la usan el pedido, el registro y el perfil. El código postal pasa
+   a ir antes de la colonia, porque de él sale la lista.
+2. **El punto de la sugerencia no se guarda.** En la dirección del pedido sí (direcciones-E22). Aquí el servidor sigue
+   ubicando la dirección al guardarla, ya con el número que la persona escribió: en las cinco búsquedas de prueba con
+   Photon, la elegida trajo la calle sin número
+   (`vault/evidencias/direcciones/consultas-a-nominatim-y-photon.md`, 2026-12-28).
+3. **La administración edita sin esta ayuda.** Las colonias siguen cerradas para ella (ADR-0022, decisión 6 y su adenda del
+   2026-11-26), y las sugerencias también (ADR-0009, adenda del 2026-12-28).
+
 ## La invitación del socio
 
 Adenda del 2026-12-15, con el hallazgo A7 de la auditoría del 2026-12-07: en producción nadie podía tener la cuenta de
 un socio lavandería, porque el alta de cuentas solo creaba usuarios y el panel no creaba socios. C-256 dice que las
-lavanderías se unen desde la administración, no desde el registro de la app, y pregunta "como abriran sesion, se les
+lavanderías se unen desde la administración, no desde el registro de la app (C-354 lo cambió el 2026-12-28: también desde el
+registro), y pregunta "como abriran sesion, se les
 dara una cuenta o como sera?".
 
 **Implementación provisional, recomendación de Claude; DD-053 sigue abierta.** Son decisiones técnicas grado D de esta
@@ -246,8 +271,8 @@ spec, no del contrato ni del cliente:
    su validación (`validar()`) y su alta (`invitar()`); el permiso lo da el componente de autorización
    (`Autorizacion::puedeInvitarSociosLavanderia()`): solo la administración.
 
-Si DD-053 decide otra entrada (por ejemplo, que la lavandería se registre sola desde la entrada de la app, o que la
-administración capture la lavandería completa), cambian E04 y E32 a E35; el registro del Módulo B (E01 a E03) no cambia.
+Desde el 2026-12-28 la lavandería también se registra sola desde la entrada de la app (C-354; E40 y E41). Si DD-053 decide
+otra entrada, cambian E04, E32 a E35, E40 y E41; el registro del Módulo B (E01 a E03) no cambia.
 
 ## La suspensión y la baja de un socio
 

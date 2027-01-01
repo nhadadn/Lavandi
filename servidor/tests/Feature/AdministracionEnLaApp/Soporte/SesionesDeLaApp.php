@@ -73,6 +73,15 @@ trait SesionesDeLaApp
     }
 
     /**
+     * Quita el tope sin uso de las sesiones (registro-E42), para las pruebas que adelantan el reloj días enteros entre dos
+     * llamadas y no prueban la sesión. Va en su setUp() o al empezar la prueba.
+     */
+    protected function sinTopeSinUso(): void
+    {
+        config(['acceso.minutos_sin_uso' => []]);
+    }
+
+    /**
      * Una cuenta de ese rol que opera en su módulo: la de usuario; la que administra una lavandería activa; o la de un
      * repartidor activo con su plaza.
      */

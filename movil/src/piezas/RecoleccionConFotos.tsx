@@ -19,6 +19,7 @@ import {
 } from '../estados/fotosDeEvidencia';
 import { Boton } from './Boton';
 import { CampoDeFotos } from './CampoDeFotos';
+import { Grupo } from './Grupo';
 import { MensajeDeError } from './MensajeDeError';
 import { Parrafo } from './Parrafo';
 
@@ -61,25 +62,27 @@ export function RecoleccionConFotos({
   return (
     <>
       <Parrafo alineacion="inicio">{delPaso.paraQue}</Parrafo>
-      <CampoDeFotos
-        nombre="fotos"
-        textos={{
-          titulo: delPaso.fotos,
-          cuantas: cuantasFotos(fotosQuePide),
-          laFoto: delPaso.laFoto,
-          quitar: TEXTOS.quitar,
-          quitarLaFoto,
-          tomarFoto: TEXTOS.tomarFoto,
-          tomarOtraFoto: TEXTOS.tomarOtraFoto,
-          sinPermisoDeLaCamara: TEXTOS.sinPermisoDeLaCamara,
-          fotoNoPreparada: TEXTOS.fotoNoPreparada,
-        }}
-        fotos={fotos}
-        maximo={fotosQuePide.maximo}
-        alCambiar={setFotos}
-        error={errorDeLasFotos}
-        deshabilitado={enviando}
-      />
+      <Grupo>
+        <CampoDeFotos
+          nombre="fotos"
+          textos={{
+            titulo: delPaso.fotos,
+            cuantas: cuantasFotos(fotosQuePide),
+            laFoto: delPaso.laFoto,
+            quitar: TEXTOS.quitar,
+            quitarLaFoto,
+            tomarFoto: TEXTOS.tomarFoto,
+            tomarOtraFoto: TEXTOS.tomarOtraFoto,
+            sinPermisoDeLaCamara: TEXTOS.sinPermisoDeLaCamara,
+            fotoNoPreparada: TEXTOS.fotoNoPreparada,
+          }}
+          fotos={fotos}
+          maximo={fotosQuePide.maximo}
+          alCambiar={setFotos}
+          error={errorDeLasFotos}
+          deshabilitado={enviando}
+        />
+      </Grupo>
       <MensajeDeError texto={errorGeneral} />
       <Boton ocupado={enviando} deshabilitado={!completas} onPress={() => void terminar()}>
         {completas ? delPaso.terminar : delPaso.faltanFotos(fotosQuePide.minimo)}

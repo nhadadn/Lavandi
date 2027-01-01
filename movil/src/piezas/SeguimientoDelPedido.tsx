@@ -1,7 +1,8 @@
 // El seguimiento del estado del pedido, componente 3 del design system (vault/design-system/componentes.md;
 // NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3, Módulo A #12). Los cinco estados son literales del contrato y llegan del
-// servidor: no se renombran, no se agrupan y no se agrega un sexto. Arriba, el folio y la lavandería del pedido, y el
-// estado actual en su insignia, con su nombre escrito y el color propio de color.pedido. Debajo, los cinco en orden:
+// servidor: no se renombran, no se agrupan y no se agrega un sexto. Arriba, el folio y la lavandería del pedido y, en
+// grande y con el color propio de color.pedido, el estado actual, su frase y la barra (estados-E36; C-362). Debajo, en su
+// panel, los cinco en orden:
 //
 // - cumplido: la marca llena con la palomita y la hora en que el pedido llegó a él (estados-E24);
 // - actual: la marca con el color del estado, el nombre en fuerte y su hora;
@@ -31,10 +32,12 @@ import {
   pedidoConFolio,
   TEXTOS_DEL_SEGUIMIENTO,
 } from '../estados/textos';
-import { letra } from '../tema/letra';
+import { escalaDeTitular, letra } from '../tema/letra';
 import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
 import { BarraDeAvance } from './BarraDeAvance';
-import { colorDelEstado, InsigniaDeEstado } from './InsigniaDeEstado';
+import { colorDelEstado, fondoDe } from './InsigniaDeEstado';
+import { Panel } from './Panel';
+import { TituloDeSeccion } from './TituloDeSeccion';
 
 interface Propiedades {
   /** Vacío hasta Confirmado: sin él no hay "Pedido …". */
@@ -51,30 +54,38 @@ export function SeguimientoDelPedido({ folio, lavanderia, pasos, actualizadoEn =
   const actual = pasos.find((paso) => paso.situacion === 'actual');
   const frase = actual ? fraseDelEstado(actual.codigo) : null;
   return (
-    <View style={estilos.tarjeta} testID="seguimiento">
+    <View style={estilos.seguimiento} testID="seguimiento">
       <View style={estilos.cabecera}>
-        <View style={estilos.identidad}>
-          {folio ? <Text style={[estilos.folio, letra('titulares', 'fuerte')]}>{pedidoConFolio(folio)}</Text> : null}
+        <View>
+          {folio ? <Text style={[estilos.folio, letra('cuerpo', 'semifuerte')]}>{pedidoConFolio(folio)}</Text> : null}
           <Text style={[estilos.lavanderia, letra('cuerpo', 'regular')]}>{lavanderia}</Text>
         </View>
-        {/* El estado actual, con el punto y el nombre en el color del estado. */}
-        {actual ? <InsigniaDeEstado codigo={actual.codigo} nombre={actual.nombre} testID="estado-actual" /> : null}
+        {/* El estado actual, lo más grande de la pantalla. */}
+        {actual ? (
+          <View testID="estado-actual">
+            <Text style={[estilos.estado, letra('titulares', 'fuerte'), { color: colorDelEstado(actual.codigo) }]}>
+              {actual.nombre}
+            </Text>
+          </View>
+        ) : null}
+        {frase ? (
+          <Text testID="frase-del-estado" style={[estilos.frase, letra('cuerpo', 'regular')]}>
+            {frase}
+          </Text>
+        ) : null}
+        <View style={estilos.barra}>
+          <BarraDeAvance pasos={pasos} conNombres={false} />
+        </View>
       </View>
-      <BarraDeAvance pasos={pasos} />
-      {frase ? (
-        <Text testID="frase-del-estado" style={[estilos.frase, letra('cuerpo', 'regular')]}>
-          {frase}
-        </Text>
-      ) : null}
+      <Panel testID="detalle-del-pedido">
+        <TituloDeSeccion>{TEXTOS_DEL_SEGUIMIENTO.detalle}</TituloDeSeccion>
+        <View>
+          {pasos.map((paso, indice) => (
+            <Paso key={paso.codigo} paso={paso} ultimo={indice === pasos.length - 1} />
+          ))}
+        </View>
+      </Panel>
       {actualizadoEn !== null ? <ActualizadoHace desde={actualizadoEn} /> : null}
-      <Text accessibilityRole="header" style={[estilos.tituloDelDetalle, letra('cuerpo', 'fuerte')]}>
-        {TEXTOS_DEL_SEGUIMIENTO.detalle}
-      </Text>
-      <View>
-        {pasos.map((paso, indice) => (
-          <Paso key={paso.codigo} paso={paso} ultimo={indice === pasos.length - 1} />
-        ))}
-      </View>
     </View>
   );
 }
@@ -89,7 +100,15 @@ function Paso({ paso, ultimo }: { paso: PasoALaVista; ultimo: boolean }) {
         {ultimo ? null : <View style={[estilos.linea, situacion === 'cumplido' ? estilos.lineaCumplida : null]} />}
       </View>
       <View style={[estilos.textoDelPaso, ultimo ? null : estilos.separacion]}>
-        <Text style={[estilos.nombre, estiloDelNombre(situacion)]}>{nombre}</Text>
+        <Text
+          style={[
+            estilos.nombre,
+            estiloDelNombre(situacion),
+            situacion === 'actual' ? { color: colorDelEstado(codigo) } : null,
+          ]}
+        >
+          {nombre}
+        </Text>
         {detalle ? <Text style={[estilos.detalle, letra('cuerpo', 'regular')]}>{detalle}</Text> : null}
       </View>
     </View>
@@ -134,7 +153,7 @@ function Marca({ codigo, situacion }: Pick<PasoALaVista, 'codigo' | 'situacion'>
   if (situacion === 'actual') {
     const tono = colorDelEstado(codigo);
     return (
-      <View style={[estilos.marca, { borderColor: tono }]}>
+      <View style={[estilos.marca, { borderColor: tono, boxShadow: `0 0 0 ${espaciado[1]}px ${fondoDe(tono)}` }]}>
         <View style={[estilos.punto, { backgroundColor: tono }]} />
       </View>
     );
@@ -149,38 +168,31 @@ function estiloDelNombre(situacion: Situacion) {
     case 'cumplido':
       return [estilos.nombreCumplido, letra('cuerpo', 'semifuerte')];
     case 'actual':
-      return [estilos.nombreActual, letra('cuerpo', 'fuerte')];
+      return letra('cuerpo', 'fuerte');
     case 'pendiente':
       return [estilos.nombrePendiente, letra('cuerpo', 'regular')];
   }
 }
 
 const estilos = StyleSheet.create({
-  tarjeta: {
-    gap: espaciado[4],
-    padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+  seguimiento: {
+    gap: espaciado[5],
   },
   cabecera: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'space-between',
-    gap: espaciado[3],
-  },
-  identidad: {
-    flex: 1,
     gap: espaciado[1],
+    paddingHorizontal: espaciado[2],
   },
   folio: {
     color: color.semantico.texto,
-    fontSize: tipografia.escala.cuerpo_grande,
+    fontSize: tipografia.escala.cuerpo,
   },
   lavanderia: {
     color: color.semantico.texto_suave,
     fontSize: tipografia.escala.cuerpo,
+  },
+  estado: escalaDeTitular(tipografia.escala.despliegue_mayor),
+  barra: {
+    paddingTop: espaciado[4],
   },
   punto: {
     width: espaciado[2],
@@ -206,8 +218,8 @@ const estilos = StyleSheet.create({
     backgroundColor: color.semantico.superficie,
   },
   marcaCumplida: {
-    borderColor: color.estado.exito,
-    backgroundColor: color.estado.exito,
+    borderColor: color.semantico.accion,
+    backgroundColor: color.semantico.accion,
   },
   palomita: {
     color: color.semantico.texto_inverso,
@@ -223,11 +235,16 @@ const estilos = StyleSheet.create({
     backgroundColor: color.semantico.borde,
   },
   lineaCumplida: {
-    backgroundColor: color.estado.exito,
+    backgroundColor: color.semantico.accion,
   },
+  // El nombre y su hora en un renglón; con la letra del teléfono muy grande, la hora baja al siguiente.
   textoDelPaso: {
     flex: 1,
-    gap: espaciado[1],
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    columnGap: espaciado[3],
   },
   separacion: {
     paddingBottom: espaciado[4],
@@ -237,9 +254,6 @@ const estilos = StyleSheet.create({
     lineHeight: tipografia.escala.cuerpo_grande * tipografia.interlineado.apretado,
   },
   nombreCumplido: {
-    color: color.semantico.texto,
-  },
-  nombreActual: {
     color: color.semantico.texto,
   },
   nombrePendiente: {
@@ -252,15 +266,14 @@ const estilos = StyleSheet.create({
   },
   frase: {
     color: color.semantico.texto,
-    fontSize: tipografia.escala.cuerpo,
+    fontSize: tipografia.escala.cuerpo_grande,
+    lineHeight: tipografia.escala.cuerpo_grande * tipografia.interlineado.normal,
   },
   actualizado: {
+    alignSelf: 'center',
+    textAlign: 'center',
     color: color.semantico.texto_suave,
     fontSize: tipografia.escala.menor,
     fontVariant: ['tabular-nums'],
-  },
-  tituloDelDetalle: {
-    color: color.semantico.texto,
-    fontSize: tipografia.escala.cuerpo_grande,
   },
 });

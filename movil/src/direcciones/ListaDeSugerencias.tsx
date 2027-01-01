@@ -45,7 +45,7 @@ const estilos = StyleSheet.create({
   lista: {
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.grande,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
     overflow: 'hidden',
   },

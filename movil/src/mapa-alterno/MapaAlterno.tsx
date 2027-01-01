@@ -43,6 +43,8 @@ interface Propiedades {
   style?: StyleProp<ViewStyle>;
   /** La caja con la que abre; sin ella, el mundo entero. Solo cuenta al abrir. */
   vista?: Vista;
+  /** Lo que tapa abajo lo que se encima en el mapa, en px (cercanas-E30). Solo cuenta al abrir. */
+  tapadoAbajo?: number;
   figuras?: FiguraDelMapa[];
   /** Se encuadra una vez por firma, cuando hay puntos. */
   encuadre?: Encuadre & { firma: string };
@@ -72,6 +74,7 @@ export function MapaAlterno({
   accessibilityLabel,
   style,
   vista,
+  tapadoAbajo,
   figuras,
   encuadre,
   alMover,
@@ -80,7 +83,7 @@ export function MapaAlterno({
 }: Propiedades) {
   // Con ComponentRef: los tipos de la librería no aceptan useRef<WebView> como ref con los de React 19.
   const webView = useRef<ComponentRef<typeof WebView>>(null);
-  const [pagina] = useState(() => paginaDelMapaAlterno({ etiqueta: accessibilityLabel, vista }));
+  const [pagina] = useState(() => paginaDelMapaAlterno({ etiqueta: accessibilityLabel, vista, tapadoAbajo }));
   // Cada intento monta otro WebView, que vuelve a cargar la página.
   const [intento, setIntento] = useState(0);
   const [estado, setEstado] = useState<'cargando' | 'listo' | 'falla'>('cargando');

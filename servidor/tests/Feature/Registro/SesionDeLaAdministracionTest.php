@@ -183,17 +183,22 @@ class SesionDeLaAdministracionTest extends TestCase
         $this->consultarCuenta($tableta)->assertOk()->assertJsonPath('usuario.rol', Rol::ADMINISTRACION);
     }
 
-    #[TestDox('administracion-app-E05: un token de administración vencido recibe 401; uno que todavía no vence sigue sirviendo, sin pedir otra vez la contraseña')]
+    #[TestDox('administracion-app-E05: un token de administración vencido recibe 401, aunque se use a diario; uno que todavía no vence sigue sirviendo, sin pedir otra vez la contraseña')]
     public function test_administracion_app_e05_un_token_vencido_recibe_401_y_uno_vigente_sigue_sirviendo(): void
     {
-        $this->freezeTime();
+        $this->freezeSecond();
         $this->cuentaDeAdministracion(['correo' => self::CORREO]);
         $token = $this->iniciarSesion(self::CORREO, UsuarioFactory::CONTRASENA)->assertOk()->json('token');
 
-        $this->travel(29)->days();
-        $this->consultarCuenta($token)->assertOk();
+        // Se usa dos veces al día, antes de su tope sin uso (registro-E42): lo que la cierra aquí es la fecha.
+        foreach (range(1, 58) as $mediosDias) {
+            $this->travel(12)->hours();
+            $this->consultarCuenta($token)->assertOk();
+        }
 
-        $this->travelTo(now()->addDay()->addSecond());
+        $this->travel(12)->hours();
+        $this->consultarCuenta($token)->assertOk();
+        $this->travelTo(now()->addHours(12)->addSecond());
         $this->consultarCuenta($token)->assertUnauthorized()->assertJsonMissingPath('usuario');
         $this->llamarConToken($token, 'DELETE', '/api/sesion')->assertUnauthorized();
     }

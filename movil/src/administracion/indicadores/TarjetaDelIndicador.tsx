@@ -21,7 +21,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { Enlace } from '../../piezas/Enlace';
 import { letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../tema/theme';
 import type { CodigoDelReporte } from '../descargas/api';
 import { PedirDescarga } from '../descargas/PedirDescarga';
 import { TEXTOS_DE_LAS_DESCARGAS } from '../descargas/textos';
@@ -98,10 +99,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   // El nombre a la izquierda y "Descargar" a la derecha (.cab).
   cabecera: {

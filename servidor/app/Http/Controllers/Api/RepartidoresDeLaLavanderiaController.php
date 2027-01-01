@@ -51,7 +51,7 @@ class RepartidoresDeLaLavanderiaController extends Controller
         'nombre.required' => 'Escribe su nombre.',
         'telefono.required' => 'Escribe su teléfono.',
         'correo.required' => 'Escribe su correo.',
-        'tipo_vehiculo.required' => 'Escribe su tipo de vehículo.',
+        'tipo_vehiculo.required' => 'Elige su tipo de vehículo.',
         'foto.required' => 'Toma o elige su foto de perfil.',
     ];
 

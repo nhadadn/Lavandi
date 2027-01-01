@@ -18,6 +18,7 @@ import { TEXTOS_DE_LOS_PEDIDOS_DE_LA_LAVANDERIA as TEXTOS } from '../../../../sr
 import { hayMotivo, useRechazo } from '../../../../src/pedidos-lavanderia/useRechazo';
 import { Boton } from '../../../../src/piezas/Boton';
 import { CampoDeTexto } from '../../../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../../src/piezas/Pantalla';
 import { ParDeColumnas } from '../../../../src/piezas/ParDeColumnas';
@@ -41,14 +42,16 @@ export default function RechazoDelPedido() {
         izquierda={pedido ? <TarjetaDePedidoDeLavanderia pedido={pedido} /> : null}
         derecha={
           <>
-            <CampoDeTexto
-              nombre="motivo"
-              etiqueta={TEXTOS.motivo}
-              valor={motivo}
-              alCambiar={setMotivo}
-              error={errorDelMotivo}
-              multilinea
-            />
+            <Grupo>
+              <CampoDeTexto
+                nombre="motivo"
+                etiqueta={TEXTOS.motivo}
+                valor={motivo}
+                alCambiar={setMotivo}
+                error={errorDelMotivo}
+                multilinea
+              />
+            </Grupo>
             <MensajeDeError texto={errorGeneral} />
             <Boton ocupado={enviando} deshabilitado={!hayMotivo(motivo)} onPress={() => void confirmar()}>
               {hayMotivo(motivo) ? TEXTOS.rechazarPedido : TEXTOS.escribeElMotivo}

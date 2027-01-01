@@ -21,6 +21,7 @@ const ICONOS = {
   centrar: 'crosshairs-gps',
   elegido: 'radiobox-marked',
   estadisticas: 'chart-bar',
+  estrella: 'star',
   historial: 'history',
   horarios: 'store-clock-outline',
   inicio: 'home-outline',
@@ -81,7 +82,7 @@ export function Medallon({
   );
 }
 
-/** El ícono del vehículo que escribió el repartidor, que es texto libre; si no se reconoce, el de reparto. */
+/** El ícono del vehículo del repartidor. Reconoce también los escritos antes de la lista (C-364); si no, el de reparto. */
 export function iconoDelVehiculo(vehiculo: string | null): NombreDeIcono {
   const texto = (vehiculo ?? '').toLowerCase();
   if (/moto/.test(texto)) {

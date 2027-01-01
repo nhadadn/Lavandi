@@ -82,6 +82,7 @@ import { TONOS_DEL_SEMAFORO } from '../../../src/piezas/RankingConSemaforo';
 import { TarjetaDeCifra } from '../../../src/piezas/TarjetaDeCifra';
 import { TituloDeSeccion } from '../../../src/piezas/TituloDeSeccion';
 import { letra } from '../../../src/tema/letra';
+import { TARJETA } from '../../../src/piezas/tarjeta';
 import { color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
 
 /**
@@ -463,10 +464,7 @@ const estilos = StyleSheet.create({
     paddingTop: espaciado[3],
     paddingHorizontal: espaciado[4],
     paddingBottom: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   cifras: {
     flexDirection: 'row',
@@ -479,10 +477,7 @@ const estilos = StyleSheet.create({
   },
   tarjeta: {
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   etiqueta: {
     color: color.semantico.texto_suave,
@@ -523,7 +518,7 @@ const estilos = StyleSheet.create({
     height: espaciado[7] + espaciado[2],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie_hundida,
   },
   // Las secundarias, de dos en dos, cada una con la mitad del ancho; sola, a todo lo ancho.

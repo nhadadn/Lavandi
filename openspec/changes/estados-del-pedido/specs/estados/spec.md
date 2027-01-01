@@ -363,13 +363,24 @@ Cita: A → `NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3`, Módulo A #12, y `NS
 
 - **DADO** un pedido del usuario en uno de los cinco estados
 - **CUANDO** el usuario abre su seguimiento
-- **ENTONCES** arriba de la lista ve una barra con un tramo por estado, cada uno con su nombre debajo: los cumplidos en
-  verde y con palomita, el actual en el color de su estado y los pendientes en gris
-- **Y** debajo de la barra, la frase del estado actual: "Tu pedido está confirmado. Pasaremos por tu ropa en la hora que
+- **ENTONCES** arriba de la lista ve una barra con un tramo por estado: los cumplidos en el color de acción, el actual en el
+  color de su estado y los pendientes en gris. Los nombres y las palomitas van en la lista
+- **Y** junto a la barra, la frase del estado actual: "Tu pedido está confirmado. Pasaremos por tu ropa en la hora que
   elegiste.", "Ya recogimos tu ropa. Va camino a la lavandería.", "La lavandería está lavando tu ropa.", "Tu ropa está
   lista. Pronto sale a entregarse." o "Entregamos tu ropa. Gracias por tu pedido."
 - **Y** el pedido que espera su pago, el rechazado y el cancelado no llevan frase
 - **Y** el lector de pantalla no lee la barra: la lista de los cinco ya dice lo mismo
+
+#### Scenario: estados-E36 — El estado se lee de lejos
+
+- **DADO** un pedido del usuario en uno de los cinco estados
+- **CUANDO** el usuario abre su seguimiento
+- **ENTONCES** el nombre del estado actual es lo más grande de la pantalla, con su color, y la luz de fondo lo toma
+- **Y** los cinco estados con su hora van en un panel, "Detalle"
+- **Y** la barra inferior está en Pedidos, y tocarla abre "Mis pedidos"
+- **Y** el pedido que espera su pago no nombra ningún estado, y la luz es la de la marca
+
+C → C-362. Cambia de estados-E33 los nombres debajo de la barra, que repetían la lista, y el verde de los cumplidos.
 
 #### Scenario: estados-E35 — La confirmación, con el diálogo de la app
 

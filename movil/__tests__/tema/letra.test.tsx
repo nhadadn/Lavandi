@@ -17,6 +17,7 @@ import { renderRouter, screen as pantallaDelRouter } from 'expo-router/testing-l
 import { Platform, StyleSheet } from 'react-native';
 import ts from 'typescript';
 
+import { contenidoDeBienvenida } from '../../src/contenido/bienvenida';
 import { Boton } from '../../src/piezas/Boton';
 import { CampoDeTexto } from '../../src/piezas/CampoDeTexto';
 import { Encabezado } from '../../src/piezas/Encabezado';
@@ -187,14 +188,14 @@ describe('ADR-0013 (adenda del 2026-11-21): la primera pantalla espera a la letr
       backgroundColor: color.semantico.fondo,
     });
     expect(pantallaDelRouter.queryByTestId('pantalla-inicial')).not.toBeOnTheScreen();
-    expect(pantallaDelRouter.queryByText(NOMBRE)).not.toBeOnTheScreen();
+    expect(pantallaDelRouter.queryByText(contenidoDeBienvenida.bienvenida.lema)).not.toBeOnTheScreen();
   });
 
   test('ADR-0013 — con las fuentes cargadas, la primera pantalla aparece con la letra de la marca', async () => {
     await renderRouter(APP, { initialUrl: '/' });
 
-    const nombre = await pantallaDelRouter.findByRole('header', { name: NOMBRE });
-    expect(letraDe(nombre)).toEqual(conLaLetra('titulares', 'fuerte'));
+    const lema = await pantallaDelRouter.findByText(contenidoDeBienvenida.bienvenida.lema);
+    expect(letraDe(lema)).toEqual(conLaLetra('cuerpo', 'regular'));
   });
 
   test('ADR-0013 — si las fuentes fallan, la primera pantalla aparece igual, con la letra del sistema', async () => {
@@ -204,7 +205,8 @@ describe('ADR-0013 (adenda del 2026-11-21): la primera pantalla espera a la letr
     await renderRouter(APP, { initialUrl: '/' });
 
     expect(await pantallaDelRouter.findByTestId('pantalla-inicial')).toBeOnTheScreen();
-    expect(letraDe(pantallaDelRouter.getByRole('header', { name: NOMBRE }))).toEqual(conLaDelSistema('fuerte'));
+    const lema = pantallaDelRouter.getByText(contenidoDeBienvenida.bienvenida.lema);
+    expect(letraDe(lema)).toEqual(conLaDelSistema('regular'));
   });
 });
 

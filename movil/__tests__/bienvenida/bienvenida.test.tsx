@@ -82,7 +82,7 @@ describe('bienvenida: la bienvenida y las tres informativas', () => {
     await renderRouter(APP, { initialUrl: '/' });
     await waitFor(() => expect(screen).toHavePathname('/bienvenida'));
 
-    expect(screen.getByText(NOMBRE_DE_PRUEBA)).toBeOnTheScreen();
+    expect(screen.getByRole('header', { name: NOMBRE_DE_PRUEBA })).toBeOnTheScreen();
     expect(screen.getByText('Lema de prueba E05')).toBeOnTheScreen();
     expect(ilustracion('pantalla-inicial')).toEqual({ uri: 'prueba://bienvenida' });
   });
@@ -214,10 +214,10 @@ describe('bienvenida-E05: el contenido provisional vive en su propio archivo', (
     expect(provisional.bienvenida.ilustracion).toBeTruthy();
   });
 
-  // Decisión 20 del acta del 2026-11-20 (C-237): la ilustración provisional de la bienvenida es el logotipo, en su
-  // archivo de nombre neutro; la compilación local lo reemplaza por el de EL CLIENTE.
-  test('bienvenida-E05 — la ilustración provisional de la bienvenida es el logotipo', () => {
-    expect(provisional.bienvenida.ilustracion).toEqual(require('../../assets/marca/logotipo.png'));
+  // La muestra que aprobó Arthur el 2026-12-29 (C-362): una foto de uso libre (CC0), mientras EL CLIENTE entrega la suya
+  // (DD-081). El logotipo ya no hace de ilustración: va en el panel (bienvenida-E09).
+  test('bienvenida-E05 — la ilustración provisional de la bienvenida es la foto de uso libre', () => {
+    expect(provisional.bienvenida.ilustracion).toEqual(require('../../assets/bienvenida/fondo.jpg'));
   });
 
   test('bienvenida-E05 — trae tres informativas, cada una con título, texto e ilustración (C-225)', () => {

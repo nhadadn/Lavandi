@@ -47,6 +47,14 @@ class Repartidor extends Modelo
      */
     public const ESTADOS_SIN_ACCESO = [self::SUSPENDIDO, self::BAJA];
 
+    /**
+     * El catálogo de tipos de vehículo, en el orden en que se ofrece (repartidor-E58; C-364). Se guarda el nombre tal
+     * cual. La app tiene la misma lista en movil/src/piezas/CampoDelVehiculo.tsx, y una prueba de la app compara las dos.
+     *
+     * @var list<string>
+     */
+    public const TIPOS_DE_VEHICULO = ['Motocicleta', 'Automóvil', 'Camioneta'];
+
     /** @use HasFactory<RepartidorFactory> */
     use HasFactory;
 

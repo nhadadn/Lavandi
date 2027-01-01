@@ -6,10 +6,11 @@ use Illuminate\Validation\Rules\Password;
 
 /**
  * La regla de la contraseña de una cuenta: obligatoria, texto y con el mínimo de caracteres de config/acceso.php
- * (ADR-0018, decisión 2). La usan el registro (registro-E03) y la contraseña nueva de la recuperación (registro-E24).
+ * (ADR-0018, decisión 2), y que no sea fácil de adivinar (ContrasenaFacil; registro-E40). La usan los registros
+ * (registro-E03) y la contraseña nueva de la recuperación (registro-E24).
  *
- * El mínimo lo aplica Password::defaults(), que App\Providers\AppServiceProvider arma con la configuración; así
- * también lo usa cualquier pantalla de Filament que pida una contraseña.
+ * Las dos cosas las aplica Password::defaults(), que App\Providers\AppServiceProvider arma con la configuración; así
+ * también las usa cualquier pantalla de Filament que pida una contraseña.
  *
  *     $request->validate(
  *         ['password' => Contrasena::reglas()],

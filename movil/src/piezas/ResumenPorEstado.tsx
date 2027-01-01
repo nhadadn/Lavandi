@@ -24,7 +24,8 @@ import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { color, espaciado, grosor, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 import { InsigniaDeEstado } from './InsigniaDeEstado';
 
 /** Un estado del resumen: su código, su nombre, cuántos lo llevan y el tono de su insignia. */
@@ -100,10 +101,7 @@ const estilos = StyleSheet.create({
   resumen: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   cabeza: {
     flexDirection: 'row',

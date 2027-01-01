@@ -5,7 +5,7 @@ fuente: sesión de Arthur Naranjo del 2026-12-21; acta-2026-12-21-repartidores-y
 fecha: 2026-12-21
 dueño: Arthur Naranjo
 rama: feat/lavanderia-sus-repartidores
-situacion: en-curso
+situacion: terminada
 toca: openspec/changes/repartidor/, openspec/changes/registro-e-inicio-de-sesion/, servidor/app/Repartidores/, servidor/app/Http/Controllers/Api/RepartidoresDeLaLavanderiaController.php, movil/app/lavanderia/, movil/src/repartidores-lavanderia/, movil/src/piezas/
 ---
 # Los repartidores de la lavandería, el ojo de la contraseña y el reintento
@@ -80,3 +80,5 @@ su configuración están en `notas-locales/landing-vista-previa-2026-12-27/`. Fa
 cuatro presentaciones explican los requisitos; la versión anterior quedó en `version-2026-12-25/`. Pasan las 155 pruebas de
 la app de esa parte, con tipos y estilo limpios; no se repitió la suite completa. La hora de entrega está fuera del
 contrato y espera a Nadir (DD-151).
+
+**PR (2026-12-28).** <https://github.com/nhadadn/Lavandi/pull/15>, abierto por Arthur hacia el `main` de Nadir.

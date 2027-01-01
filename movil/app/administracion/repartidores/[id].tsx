@@ -44,12 +44,15 @@ import {
 import { promedioEnTexto } from '../../../src/historial-lavanderia/textos';
 import { useRegresar } from '../../../src/navegacion/regresar';
 import { Boton } from '../../../src/piezas/Boton';
+import { Grupo } from '../../../src/piezas/Grupo';
+import { Icono } from '../../../src/piezas/Icono';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
 import { Selector } from '../../../src/piezas/Selector';
 import { TituloDeSeccion } from '../../../src/piezas/TituloDeSeccion';
 import { letra } from '../../../src/tema/letra';
+import { TARJETA } from '../../../src/piezas/tarjeta';
 import { color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
 
 // El lado del círculo de la foto, con las medidas de tokens.json.
@@ -113,18 +116,20 @@ export default function FichaDelRepartidorEnLaAdministracion() {
           </View>
           {repartidor.transiciones.includes('dar_de_alta') ? (
             <>
-              <Selector
-                nombre="plaza"
-                etiqueta={TEXTOS.plazaParaElAlta}
-                valor={plazaElegida ?? ''}
-                marcador={TEXTOS.eligeLaPlaza}
-                etiquetaDeLaBusqueda={TEXTOS.buscarPlaza}
-                opciones={(ficha.plazas.datos ?? []).map(({ nombre }) => ({ clave: nombre, texto: nombre }))}
-                elegida={plazaElegida}
-                alElegir={({ clave }) => setPlazaElegida(clave)}
-                error={ficha.errorDeLaPlaza}
-                deshabilitado={ficha.plazas.datos === null || ficha.enviando !== null}
-              />
+              <Grupo>
+                <Selector
+                  nombre="plaza"
+                  etiqueta={TEXTOS.plazaParaElAlta}
+                  valor={plazaElegida ?? ''}
+                  marcador={TEXTOS.eligeLaPlaza}
+                  etiquetaDeLaBusqueda={TEXTOS.buscarPlaza}
+                  opciones={(ficha.plazas.datos ?? []).map(({ nombre }) => ({ clave: nombre, texto: nombre }))}
+                  elegida={plazaElegida}
+                  alElegir={({ clave }) => setPlazaElegida(clave)}
+                  error={ficha.errorDeLaPlaza}
+                  deshabilitado={ficha.plazas.datos === null || ficha.enviando !== null}
+                />
+              </Grupo>
               {ficha.plazas.falla ? (
                 <>
                   <MensajeDeError texto={mensajeDeLosRepartidores(ficha.plazas.falla)} />
@@ -149,13 +154,19 @@ export default function FichaDelRepartidorEnLaAdministracion() {
 }
 
 // La foto en un círculo, desde su URL firmada, que se anuncia "Foto de perfil" (imágenes 15 a 19). Sin foto, el círculo
-// queda vacío y el lector de pantalla lo salta, como la foto de perfil del resto de la app
-// (src/perfil-usuario/FotoDePerfil.tsx:16): la silueta de las imágenes es un SVG, y la app no tiene librería para
-// dibujarlo ni un token semántico con su color (#98A1AC; vault/design-system/design-system.md, decisión 3).
+// lleva el ícono de persona, como la foto de perfil del cliente (src/perfil-usuario/FotoDePerfil.tsx), y el lector de
+// pantalla lo salta.
 function FotoDelRepartidor({ foto }: { foto: RepartidorDeLaAdministracion['foto'] }) {
   if (!foto) {
     return (
-      <View style={estilos.foto} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+      <View
+        style={[estilos.foto, estilos.fotoVacia]}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        testID="sin-foto"
+      >
+        <Icono nombre="persona" tamano={espaciado[6]} tono={color.semantico.texto_suave} />
+      </View>
     );
   }
   return (
@@ -284,6 +295,8 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: espaciado[4],
+    padding: espaciado[4],
+    ...TARJETA,
   },
   presentacion: {
     flex: 1,
@@ -297,13 +310,14 @@ const estilos = StyleSheet.create({
     borderColor: color.semantico.borde,
     backgroundColor: color.semantico.superficie_hundida,
   },
+  fotoVacia: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   // La tarjeta de los datos, con un renglón por dato.
   tarjeta: {
     paddingHorizontal: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   // La etiqueta a la izquierda y el valor a la derecha; si no caben, el valor baja al siguiente renglón.
   dato: {

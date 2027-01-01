@@ -11,7 +11,8 @@
 import { screen, waitFor, within } from 'expo-router/testing-library';
 
 import { MENSAJES } from '../../src/acceso/mensajes';
-import { color, radio, tipografia } from '../../src/tema/theme';
+import { TARJETA } from '../../src/piezas/tarjeta';
+import { color, grosor, radio, tipografia } from '../../src/tema/theme';
 import {
   abrirLaAppConSesion,
   NUEVO,
@@ -136,15 +137,16 @@ describe('pedidos-lavanderia-E03: cómo se ve cada pedido en la app', () => {
     expect(within(insignia).getByText('Por aceptar')).toHaveStyle({ color: color.estado.atencion });
   });
 
-  test('pedidos-lavanderia-E03 — la tarjeta va en la superficie, con el borde y el radio del design system', async () => {
+  test('pedidos-lavanderia-E03 — la tarjeta es la del design system, la misma en toda la app', async () => {
     servidor().poner('confirmado', NUEVO);
 
     await abrirLosPedidos('android');
 
     expect(await screen.findByTestId(`pedido-${NUEVO.id_publico}`)).toHaveStyle({
-      backgroundColor: color.semantico.superficie,
-      borderColor: color.semantico.borde,
-      borderRadius: radio.grande,
+      ...TARJETA,
+      // Este espera respuesta: se distingue por el contorno de la acción (base-E16).
+      borderWidth: grosor.foco,
+      borderColor: color.semantico.accion,
     });
   });
 

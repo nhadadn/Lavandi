@@ -176,11 +176,11 @@ const estilos = StyleSheet.create({
   // Como el .entrada de los mocks (Propuesta 04, C-230).
   entrada: {
     minHeight: accesibilidad.area_tactil_minima_dp,
-    paddingHorizontal: espaciado[3],
+    paddingHorizontal: espaciado[4],
     paddingVertical: espaciado[2],
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie,
     color: color.semantico.texto,
     fontSize: tipografia.escala.cuerpo,
@@ -210,7 +210,7 @@ const estilos = StyleSheet.create({
   entradaConFoco: {
     borderWidth: grosor.foco,
     borderColor: color.semantico.foco,
-    paddingHorizontal: espaciado[3] - CRECE_CON_EL_FOCO,
+    paddingHorizontal: espaciado[4] - CRECE_CON_EL_FOCO,
     paddingVertical: espaciado[2] - CRECE_CON_EL_FOCO,
   },
   // El error del campo, al tamaño del cuerpo (M18 de la auditoría del 2026-12-07).

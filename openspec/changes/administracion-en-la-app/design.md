@@ -776,7 +776,7 @@ importan nada de `src/administracion/`.
 | `BarrasHorizontales` | Un renglón por cosa: nombre, barra de un solo color y cifra; una raya si es 0. Tres variantes: una fila aparte bajo una línea, en neutro (Rechazado); la barra sin relleno del periodo en curso; y la de cuatro columnas de Ingresos (periodo, barra, pagos e ingresos) | `movil/src/piezas/` | Tablero, Monitoreo, Ingresos | 24.3 |
 | `ResumenPorEstado` | El total y una `InsigniaDeEstado` con su cuenta por estado; recibe los estados, sus nombres y sus tonos | `movil/src/piezas/` | Lavanderías, Repartidores | 24.3 |
 | `TituloDeGrupo` | El título del grupo con su cuenta en una píldora, sobre `TituloDeSeccion` | `movil/src/piezas/` | Lavanderías, Repartidores, Comisiones | 24.3 |
-| `TarjetaDePendiente` | Borde ámbar a la izquierda, nombre, insignia, un detalle y un botón secundario | `movil/src/piezas/` | Repartidores | 24.4 |
+| `TarjetaDePendiente` | Contorno ámbar, nombre, insignia, un detalle y un botón secundario | `movil/src/piezas/` | Repartidores | 24.4 |
 | `FotoPrincipal` | La foto arriba de la ficha con "1 de N fotos" en un letrero de `superficie`, con `texto` y borde `borde` | `movil/src/piezas/` | Ficha de la lavandería | 24.4 |
 | `DiasDeLaSemana` | Los siete días: con ventanas, llenos del color de acción; sin ellas, con borde | `movil/src/piezas/` | Ficha de la lavandería | 24.4 |
 | `EncabezadoDelTablero` | El título, "Todas las plazas · al día a las HH:MM" o el giro con "Consultando todas las plazas…", y "Actualizar" | `movil/src/administracion/tablero/` | Tablero | 24.12 |

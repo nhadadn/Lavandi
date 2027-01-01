@@ -27,6 +27,8 @@ use Tests\TestCase;
  * - Comunes a los cuatro roles: la cuenta y el cierre de la sesión (registro-E33), y el catálogo de municipios (C-238),
  *   que la administración lee para cambiar el municipio de una lavandería (administracion-app-E14; adenda del 2026-11-26
  *   de ADR-0022, decisión 6). Las colonias de un código postal, a los tres roles de los Módulos A, B y C.
+ * - Las sugerencias de la calle, al usuario y a la lavandería, que también escribe una dirección: la de su negocio
+ *   (alta-lavanderias-E42).
  * - Que cada ruta del panel rechace a los demás roles lo recorre autorizacion-E03.
  *
  * Escenario: autorizacion-E02 · Spec: openspec/changes/autorizacion-por-rol/specs/autorizacion/spec.md, con el delta de
@@ -63,6 +65,18 @@ class RolPorModuloTest extends TestCase
     /** Los roles que registran su teléfono para los avisos. */
     private const ROLES_DE_LOS_AVISOS = [Rol::USUARIO, Rol::REPARTIDOR];
 
+    /**
+     * Las sugerencias mientras se escribe la calle: del usuario, en la dirección de su pedido, y de la lavandería, en la
+     * de su negocio (alta-lavanderias-E42; ADR-0009, adenda del 2026-12-28).
+     */
+    private const DE_LAS_SUGERENCIAS = [
+        'GET api/direcciones/sugerencias',
+        'GET api/direcciones/sugerencias/elegida',
+    ];
+
+    /** Los roles que escriben una dirección con sugerencias. */
+    private const ROLES_DE_LAS_SUGERENCIAS = [Rol::USUARIO, Rol::LAVANDERIA];
+
     /** Las rutas del catálogo del territorio comunes a los tres roles de los Módulos A, B y C: las colonias. */
     private const DEL_CATALOGO = [
         'GET api/codigos-postales/{codigo_postal}/colonias',
@@ -86,7 +100,7 @@ class RolPorModuloTest extends TestCase
         }
     }
 
-    #[TestDox('autorizacion-E02: cada ruta de un módulo admite solo al rol de ese módulo: la del Módulo A al usuario, la del B a la lavandería, la del C al repartidor y la del D a la administración; la cuenta, la sesión y el catálogo de municipios son comunes a los cuatro, y las colonias del catálogo, a los tres de los Módulos A, B y C')]
+    #[TestDox('autorizacion-E02: cada ruta de un módulo admite solo al rol de ese módulo: la del Módulo A al usuario, la del B a la lavandería, la del C al repartidor y la del D a la administración; la cuenta, la sesión y el catálogo de municipios son comunes a los cuatro, las colonias del catálogo, a los tres de los Módulos A, B y C, y las sugerencias de la calle, al usuario y a la lavandería')]
     public function test_autorizacion_e02_cada_ruta_de_un_modulo_admite_solo_a_su_rol(): void
     {
         $fueraDeSuModulo = [];
@@ -99,6 +113,8 @@ class RolPorModuloTest extends TestCase
                 $esperados = self::ROLES_DEL_CATALOGO;
             } elseif (in_array($nombre, self::DE_LOS_AVISOS, true)) {
                 $esperados = self::ROLES_DE_LOS_AVISOS;
+            } elseif (in_array($nombre, self::DE_LAS_SUGERENCIAS, true)) {
+                $esperados = self::ROLES_DE_LAS_SUGERENCIAS;
             } else {
                 $modulo = $this->moduloDe($nombre);
                 $esperados = [self::ROL_DEL_MODULO[$modulo]];
@@ -116,7 +132,7 @@ class RolPorModuloTest extends TestCase
         // primeras rutas, las de las lavanderías (tarea 3.1 de openspec/changes/administracion-en-la-app/tasks.md).
         $this->assertSame([], array_keys(array_filter($porModulo, fn (int $rutas): bool => $rutas === 0)));
         $this->assertSame([], array_values(array_diff(
-            [...self::COMUNES_DE_LA_APP, ...self::DEL_CATALOGO],
+            [...self::COMUNES_DE_LA_APP, ...self::DEL_CATALOGO, ...self::DE_LAS_SUGERENCIAS],
             array_keys($this->rutasDeLaApiConRol()),
         )));
     }

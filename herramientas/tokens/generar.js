@@ -57,6 +57,14 @@ function hex(valor, ruta) {
   return valor;
 }
 
+/** Un color con su transparencia, como #FFFFFFE0: sin ella, taparía lo que tiene debajo sin avisar. */
+function hexConAlfa(valor, ruta) {
+  if (typeof valor !== 'string' || !/^#[0-9A-Fa-f]{8}$/.test(valor)) {
+    fallar(ruta, `no es un color hexadecimal de ocho cifras, con su transparencia: ${JSON.stringify(valor)}`);
+  }
+  return valor;
+}
+
 function numero(valor, ruta) {
   if (typeof valor !== 'number' || !Number.isFinite(valor)) {
     fallar(ruta, `no es un número: ${JSON.stringify(valor)}`);
@@ -134,6 +142,7 @@ function leerTema(tokens, { familia = primeraFamilia, curva = bezier } = {}) {
       neutro: mapear(color.neutro, ['color', 'neutro'], hex),
       estado: mapear(color.estado, ['color', 'estado'], campo(MODO, hex)),
       semantico: mapear(objeto(color.semantico, ['color', 'semantico'])[MODO], ['color', 'semantico', MODO], hex),
+      translucido: mapear(color.translucido, ['color', 'translucido'], campo(MODO, hexConAlfa)),
       pedido: mapear(color.pedido, ['color', 'pedido'], campo(MODO, hex)),
       marca_extendida: mapear(color.marca_extendida, ['color', 'marca_extendida'], campo('hex', hex)),
     },
@@ -149,6 +158,7 @@ function leerTema(tokens, { familia = primeraFamilia, curva = bezier } = {}) {
     grosor: mapear(raiz.grosor, ['grosor'], numero),
     alto: mapear(raiz.alto, ['alto'], numero),
     elevacion: mapear(raiz.elevacion, ['elevacion'], texto),
+    degradado: mapear(raiz.degradado, ['degradado'], texto),
     duracion: mapear(raiz.duracion, ['duracion'], numero),
     curva: mapear(raiz.curva, ['curva'], curva),
     accesibilidad: mapear(raiz.accesibilidad, ['accesibilidad'], numero, ['fuente']),
@@ -173,6 +183,7 @@ const NOTAS = {
   grosor: 'Grosores de borde: control, el de campos y botones; foco, el contorno de foco visible.',
   alto: 'Altos fijos de controles. Los demás miden al menos accesibilidad.area_tactil_minima_dp.',
   elevacion: 'Sombras con la sintaxis de CSS, que React Native acepta en la propiedad boxShadow.',
+  degradado: 'Con la sintaxis de CSS, que React Native acepta en la propiedad backgroundImage.',
   duracion: 'Milisegundos.',
   curva: 'Los cuatro números de Easing.bezier.',
 };
@@ -245,7 +256,7 @@ function generarTema(tokens) {
 const px = (n) => (n === 0 ? '0' : `${n}px`);
 
 // La unidad de cada grupo en CSS. Lo que no está aquí pasa tal cual: colores, pilas de familias, pesos, interlineados,
-// sombras y curvas.
+// sombras, degradados y curvas.
 const UNIDADES_CSS = {
   // Los tamaños de letra, en rem sobre 16 px, para que sigan el tamaño de letra que elija quien lee.
   'tipografia.escala': (n) => (n === 0 ? '0' : `${n / 16}rem`),

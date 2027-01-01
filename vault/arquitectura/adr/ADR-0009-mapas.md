@@ -1,7 +1,7 @@
 ---
 estado: vigente
 grado: D
-fuente: acta-2026-11-13-cierre-de-la-fase-6.md C-152; restricciones-no-negociables.md RN-29 (A); brecha-ejecutivo-tecnico.md BR-42 (B); presupuesto-de-mapas.md (D); verificaciones-fase-6.md, filas 6, 6b, 8a, 8b y sección del 2026-11-12 (E); ADR-0002, ADR-0003 y ADR-0004 (D); adenda del 2026-11-24: acta-2026-11-20-modelo-y-pasarela.md, decisión 40, del concilio del 2026-11-24, por delegación de C-236 y C-245 (C); DD-139 (B); developers.google.com/maps/documentation/geocoding/policies, consultada el 2026-11-23 (E, SIN VERIFICAR contra los términos firmados); developers.google.com/maps/documentation/places/web-service/place-id, consultada el 2026-11-24 (E, SIN VERIFICAR); NSV-2026-001-v8.pdf:29:ANEXO B, Sección B.5 (A); nota del 2026-11-24 a la decisión 3, que remite a ADR-0022: acta-2026-11-20-modelo-y-pasarela.md, C-247 y decisión 69 (C); adenda del 2026-12-14: acta-2026-12-13-cuentas-de-google-y-stripe.md:57, C-290, en la rama reporte-cliente/lavandi (C); operations.osmfoundation.org/policies/tiles/, consultada el 2026-12-14 (E, SIN VERIFICAR); prueba de la página del mapa alterno en Chrome, 2026-12-14 (E); adenda del 2026-12-14 sobre la dirección del pin: acta-2026-12-13-cuentas-de-google-y-stripe.md, C-291, en la rama reporte-cliente/lavandi (C); operations.osmfoundation.org/policies/nominatim/ y developers.google.com/maps/billing-and-pricing/pricing, consultadas el 2026-12-14 (E, SIN VERIFICAR); vault/evidencias/direcciones/consultas-a-nominatim-y-photon.md (B); adenda del 2026-12-14 sobre las sugerencias al escribir: C-292, en la misma acta (C); la regla del pin y de las sugerencias: C-295, en la misma acta (C); photon.komoot.io, github.com/komoot/photon y developers.google.com/maps/documentation/places/web-service (place-autocomplete, session-pricing y data-fields), consultadas el 2026-12-14 (E, SIN VERIFICAR)
+fuente: acta-2026-11-13-cierre-de-la-fase-6.md C-152; restricciones-no-negociables.md RN-29 (A); brecha-ejecutivo-tecnico.md BR-42 (B); presupuesto-de-mapas.md (D); verificaciones-fase-6.md, filas 6, 6b, 8a, 8b y sección del 2026-11-12 (E); ADR-0002, ADR-0003 y ADR-0004 (D); adenda del 2026-11-24: acta-2026-11-20-modelo-y-pasarela.md, decisión 40, del concilio del 2026-11-24, por delegación de C-236 y C-245 (C); DD-139 (B); developers.google.com/maps/documentation/geocoding/policies, consultada el 2026-11-23 (E, SIN VERIFICAR contra los términos firmados); developers.google.com/maps/documentation/places/web-service/place-id, consultada el 2026-11-24 (E, SIN VERIFICAR); NSV-2026-001-v8.pdf:29:ANEXO B, Sección B.5 (A); nota del 2026-11-24 a la decisión 3, que remite a ADR-0022: acta-2026-11-20-modelo-y-pasarela.md, C-247 y decisión 69 (C); adenda del 2026-12-14: acta-2026-12-13-cuentas-de-google-y-stripe.md:57, C-290, en la rama reporte-cliente/lavandi (C); operations.osmfoundation.org/policies/tiles/, consultada el 2026-12-14 (E, SIN VERIFICAR); prueba de la página del mapa alterno en Chrome, 2026-12-14 (E); adenda del 2026-12-14 sobre la dirección del pin: acta-2026-12-13-cuentas-de-google-y-stripe.md, C-291, en la rama reporte-cliente/lavandi (C); operations.osmfoundation.org/policies/nominatim/ y developers.google.com/maps/billing-and-pricing/pricing, consultadas el 2026-12-14 (E, SIN VERIFICAR); vault/evidencias/direcciones/consultas-a-nominatim-y-photon.md (B); adenda del 2026-12-14 sobre las sugerencias al escribir: C-292, en la misma acta (C); la regla del pin y de las sugerencias: C-295, en la misma acta (C); photon.komoot.io, github.com/komoot/photon y developers.google.com/maps/documentation/places/web-service (place-autocomplete, session-pricing y data-fields), consultadas el 2026-12-14 (E, SIN VERIFICAR); adenda del 2026-12-28: acta-2026-12-28-unir-mi-lavanderia.md, C-358 y C-359 (C)
 fecha: 2026-11-13
 dueño: Arthur Naranjo
 adr: ADR-0009
@@ -592,3 +592,36 @@ Encender Places en producción lo aceptan Nadir y EL CLIENTE (DD-137). Arthur la
 - **Notas:** [[presupuesto-de-mapas]], pendiente del autocompletado resuelto.
 - **Deuda:** DD-072 y DD-137.
 - **Acta:** C-292 y C-295.
+
+## Adenda del 2026-12-28 — Las sugerencias de la calle, también para la dirección del negocio
+
+**Contexto.** Al registrar su lavandería, el socio solo tenía ayuda en el municipio, y Arthur pidió la misma que tiene
+quien pide (C-358). El contrato pide la dirección del negocio y no dice cómo se captura
+(`NSV-2026-001-v8.pdf:17:ANEXO A, Sección A.3`, Módulo B #1): es decisión técnica, no una función nueva.
+
+**Decisión.**
+
+- `GET /api/direcciones/sugerencias` y `/sugerencias/elegida` admiten al usuario y al socio lavandería, con el mismo límite
+  por cuenta. El repartidor y la administración siguen sin ellas.
+- El punto de la sugerencia no se guarda en la lavandería: su dirección se sigue ubicando una vez, al guardarla
+  (alta-lavanderias-E09), ya con el número.
+- **Sin un punto cercano, primero La Laguna y Durango (C-359).** A Photon se le piden 50 en vez de 10, en la misma
+  consulta, y el servidor pone primero la mejor calle de cada ciudad de `territorio.primero`; los otros municipios del
+  territorio salen al final. Con la lavandería del pedido sigue mandando lo cercano. Con Google no cambia el orden: su
+  lista no trae el municipio.
+
+**Alternativas descartadas.** Pedirle a Photon lo cercano a un punto fijo de La Laguna: dejaría atrás a Durango, que está a
+más de 200 km. Guardar el punto de la sugerencia, como en el pedido (direcciones-E22): sin número, sería el de
+la calle y no el del local, y de ese punto sale la distancia que ve quien pide.
+
+**Costo.** Con Google Places encendido, cada dirección de lavandería escrita así suma al menos una sesión, con sus
+sugerencias y su detalle, **además** de su geocodificación; si la persona vuelve a buscar, otra. Es por registro o cambio de
+domicilio, no por pedido. Encenderlo sigue en DD-137.
+
+**Reversión.** Quitar el rol de la ruta: la app deja la calle como texto libre.
+
+**Quién la decidió.** El pedido es de Arthur Naranjo (C-358 y C-359). El diseño lo propuso y lo asentó Claude, grado D.
+
+**Trazabilidad.** alta-lavanderias-E42 y E43, y direcciones-E15, E19, E23 y E32; tareas 10.1 y 10.2 de
+`openspec/changes/alta-de-lavanderias/tasks.md`, y 5.3 a 5.5 de `openspec/changes/direcciones/tasks.md`; mediciones en
+[[consultas-a-nominatim-y-photon]]; [[acta-2026-12-28-unir-mi-lavanderia]].

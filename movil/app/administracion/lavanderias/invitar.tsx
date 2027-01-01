@@ -25,6 +25,7 @@ import { RUTAS_DE_LAS_SECCIONES } from '../../../src/administracion/rutas';
 import { useRegresar } from '../../../src/navegacion/regresar';
 import { Boton } from '../../../src/piezas/Boton';
 import { CampoDeTexto } from '../../../src/piezas/CampoDeTexto';
+import { Grupo } from '../../../src/piezas/Grupo';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { Parrafo } from '../../../src/piezas/Parrafo';
@@ -59,21 +60,23 @@ export default function InvitarSocio() {
       }
     >
       <Parrafo alineacion="inicio">{TEXTOS.queHaceLaInvitacion}</Parrafo>
-      <CampoDeTexto
-        nombre={CONTRATO_DE_LA_INVITACION.correo}
-        etiqueta={TEXTOS.correoDelSocio}
-        tipo="correo"
-        valor={correo}
-        alCambiar={setCorreo}
-        error={envio.errorDe(CONTRATO_DE_LA_INVITACION.correo)}
-      />
-      <CampoDeTexto
-        nombre={CONTRATO_DE_LA_INVITACION.nombre}
-        etiqueta={TEXTOS.nombreDelSocio}
-        valor={nombre}
-        alCambiar={setNombre}
-        error={envio.errorDe(CONTRATO_DE_LA_INVITACION.nombre)}
-      />
+      <Grupo>
+        <CampoDeTexto
+          nombre={CONTRATO_DE_LA_INVITACION.correo}
+          etiqueta={TEXTOS.correoDelSocio}
+          tipo="correo"
+          valor={correo}
+          alCambiar={setCorreo}
+          error={envio.errorDe(CONTRATO_DE_LA_INVITACION.correo)}
+        />
+        <CampoDeTexto
+          nombre={CONTRATO_DE_LA_INVITACION.nombre}
+          etiqueta={TEXTOS.nombreDelSocio}
+          valor={nombre}
+          alCambiar={setNombre}
+          error={envio.errorDe(CONTRATO_DE_LA_INVITACION.nombre)}
+        />
+      </Grupo>
       {envio.mandada ? (
         <Text accessibilityRole="alert" style={[estilos.mandada, letra('cuerpo', 'semifuerte')]}>
           {invitacionMandada(envio.mandada)}

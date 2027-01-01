@@ -28,7 +28,8 @@ final class AutocompletadoDePhoton implements Autocompletado
 {
     public const FUENTE = 'openstreetmap';
 
-    private const CUANTAS = 10;
+    /** De sobra: las que caen fuera del territorio se quitan, y sin un punto cercano se eligen por ciudad (E32). */
+    private const CUANTAS = 50;
 
     private const HORAS_EN_CACHE = 24;
 
@@ -42,6 +43,8 @@ final class AutocompletadoDePhoton implements Autocompletado
     public function sugerencias(string $texto, string $sesion, ?Punto $cerca): array
     {
         $buscado = Str::lower(trim((string) preg_replace('/\s+/u', ' ', $texto)));
+        // "45-A": con la letra, Photon busca otra cosa.
+        $buscado = (string) preg_replace('/(\s#?\d+)[\s-]*[a-z]$/', '$1', $buscado);
         $parametros = [
             'q' => $buscado,
             'limit' => self::CUANTAS,
@@ -59,11 +62,13 @@ final class AutocompletadoDePhoton implements Autocompletado
         $guardadas = Cache::get($clave);
 
         if (! is_array($guardadas)) {
-            $respuesta = $this->cliente->consultar(ClienteDeOpenStreetMap::PHOTON, '/api', $parametros);
-            $guardadas = array_values(array_filter(array_map(
-                fn (mixed $lugar): ?array => self::leer($lugar),
-                (array) $respuesta->json('features', []),
-            )));
+            $guardadas = $this->buscar($parametros);
+
+            // "Hidalgo 120" no da nada y "Hidalgo" sí: Photon casi no tiene números de casa en el territorio.
+            if ($guardadas === [] && preg_match('/^(.+\S)\s+#?\d+$/u', $buscado, $sinNumero)) {
+                $guardadas = $this->buscar(['q' => $sinNumero[1]] + $parametros);
+            }
+
             Cache::put($clave, $guardadas, now()->addHours(self::HORAS_EN_CACHE));
         }
 
@@ -72,6 +77,20 @@ final class AutocompletadoDePhoton implements Autocompletado
             principal: $lugar['principal'],
             direccion: DireccionDelServicio::desdeArreglo($lugar['direccion']),
         ), $guardadas);
+    }
+
+    /**
+     * @param  array<string, mixed>  $parametros
+     * @return list<array{id: string, principal: string, direccion: array<string, mixed>}>
+     */
+    private function buscar(array $parametros): array
+    {
+        $respuesta = $this->cliente->consultar(ClienteDeOpenStreetMap::PHOTON, '/api', $parametros);
+
+        return array_values(array_filter(array_map(
+            fn (mixed $lugar): ?array => self::leer($lugar),
+            (array) $respuesta->json('features', []),
+        )));
     }
 
     /**

@@ -156,6 +156,6 @@ describe('registro-E09: el enlace entre pantallas', () => {
 
     expect(alTocar).toHaveBeenCalledTimes(1);
     expect(estiloPlano(enlace).minHeight).toBeGreaterThanOrEqual(AREA_TACTIL);
-    expect(screen.getByText('¿Olvidaste tu contraseña?')).toHaveStyle({ color: tema.color.semantico.accion });
+    expect(screen.getByText('¿Olvidaste tu contraseña?')).toHaveStyle({ color: tema.color.semantico.accion_hover });
   });
 });

@@ -16,12 +16,13 @@ import Constants from 'expo-constants';
 import * as Location from 'expo-location';
 import { fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import * as SecureStore from 'expo-secure-store';
-import { Platform } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 
 import { MENSAJES } from '../../src/acceso/mensajes';
 import { marcarBienvenidaVista } from '../../src/bienvenida/vista';
 import { comprobarInstalacion } from '../../src/instalacion/marca';
 import { guardarToken } from '../../src/sesion/almacen';
+import { color, tipografia } from '../../src/tema/theme';
 
 // La primera pantalla tarda más mientras Jest prepara el entorno.
 jest.setTimeout(60_000);
@@ -201,7 +202,7 @@ describe('perfil-lavanderia-E09: la pantalla muestra el perfil', () => {
       expect(within(planchado).getByText('$60.50 por kilo')).toBeOnTheScreen();
       expect(within(servicios).queryByTestId('servicio-seco')).not.toBeOnTheScreen();
 
-      expect(screen.getByText('Calificación 4.5 · 4 calificaciones')).toBeOnTheScreen();
+      expect(screen.getByLabelText('Calificación 4.5 · 4 calificaciones')).toBeOnTheScreen();
 
       const resenas = screen.getByTestId('resenas');
       expect(within(resenas).getByRole('header', { name: 'Reseñas' })).toBeOnTheScreen();
@@ -239,6 +240,31 @@ describe('perfil-lavanderia-E09: la pantalla muestra el perfil', () => {
       expect(screen.getByTestId('contenido').children[0]).toBe(fotos);
     },
   );
+
+  // La muestra que aprobó Arthur el 2026-12-29 (C-362).
+  test('perfil-lavanderia-E20 — con fotos, la foto empieza en la orilla de arriba, el regreso flota sobre ella y el panel se encima', async () => {
+    await abrirElPerfil('android');
+
+    expect(StyleSheet.flatten(screen.getByTestId('contenido').props.style).paddingHorizontal).toBeUndefined();
+    expect(screen.getByTestId('velo', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Atrás' })).toHaveStyle({ backgroundColor: color.semantico.superficie });
+    // El nombre de la lavandería es el título: no hay otro encima de la foto.
+    expect(screen.queryByRole('header', { name: 'Lavandería' })).not.toBeOnTheScreen();
+    expect(StyleSheet.flatten(screen.getByTestId('bajo-las-fotos').props.style).marginTop).toBeLessThan(0);
+    const panel = within(screen.getByTestId('panel-de-la-lavanderia'));
+    expect(panel.getByRole('header', { name: PERFIL.nombre })).toHaveStyle({ fontSize: tipografia.escala.titulo_mayor });
+    expect(panel.getByTestId('servicios')).toBeOnTheScreen();
+  });
+
+  test('perfil-lavanderia-E20 — sin fotos, el encabezado va en su lugar con su título y nada se encima', async () => {
+    servidor({ ...PERFIL, fotos: [] });
+
+    await abrirElPerfil('android');
+
+    expect(screen.getByRole('header', { name: 'Lavandería' })).toBeOnTheScreen();
+    expect(screen.queryByTestId('velo', { includeHiddenElements: true })).toBeNull();
+    expect(StyleSheet.flatten(screen.getByTestId('bajo-las-fotos').props.style).marginTop).toBeUndefined();
+  });
 
   test.each(PLATAFORMAS)('perfil-lavanderia-E09 — (%s) al deslizar las fotos, el contador dice cuál se ve', async (plataforma) => {
     await abrirElPerfil(plataforma);
@@ -316,7 +342,7 @@ describe('perfil-lavanderia-E09: la pantalla muestra el perfil', () => {
 
     await abrirElPerfil('ios');
 
-    expect(screen.getByText('Calificación 5.0 · 1 calificación')).toBeOnTheScreen();
+    expect(screen.getByLabelText('Calificación 5.0 · 1 calificación')).toBeOnTheScreen();
   });
 
   test.each(PLATAFORMAS)(

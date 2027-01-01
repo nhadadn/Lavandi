@@ -163,6 +163,22 @@ describe('registro-E04: la pantalla de registro crea la cuenta y muestra los err
     await expect(leerToken()).resolves.toBeNull();
   });
 
+  test('registro-E39 — con el tope de cuentas nuevas, muestra el mensaje del servidor y no entra', async () => {
+    fetchFalso.mockResolvedValue(
+      respuesta(429, { message: 'Se crearon muchas cuentas desde esta conexión. Intenta más tarde.' }),
+    );
+    await abrir('/registro');
+
+    const usuario = await llenarElRegistro('Rosa Prueba', 'persona@ejemplo.com', 'secreta123');
+    await usuario.press(screen.getByRole('button', { name: 'Crear cuenta' }));
+
+    expect(
+      await screen.findByText('Se crearon muchas cuentas desde esta conexión. Intenta más tarde.'),
+    ).toBeOnTheScreen();
+    expect(screen).toHavePathname('/registro');
+    await expect(leerToken()).resolves.toBeNull();
+  });
+
   test('registro-E04 — sin conexión con el servidor, lo dice y no entra', async () => {
     fetchFalso.mockRejectedValue(new TypeError('Network request failed'));
     await abrir('/registro');
@@ -221,13 +237,13 @@ describe('registro-E09: la pantalla de inicio de sesión', () => {
   });
 
   test('registro-E09 — con demasiados intentos (registro-E30), lo dice y no entra', async () => {
-    fetchFalso.mockResolvedValue(respuesta(429, { message: 'Too Many Attempts.' }));
+    fetchFalso.mockResolvedValue(respuesta(429, { message: 'Demasiados intentos. Espera un minuto y vuelve a intentarlo.' }));
     await abrir('/inicio-de-sesion');
 
     const usuario = await llenar('persona@ejemplo.com', 'otra');
     await usuario.press(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
-    expect(await screen.findByText('Demasiados intentos. Espera un minuto e intenta de nuevo.')).toBeOnTheScreen();
+    expect(await screen.findByText('Demasiados intentos. Espera un minuto y vuelve a intentarlo.')).toBeOnTheScreen();
     expect(screen).toHavePathname('/inicio-de-sesion');
   });
 

@@ -108,6 +108,30 @@ local `lavandi_stripe` (solo lectura; la caché en memoria, para no escribir en 
 - **La primera, elegida:** "Avenida Allende", 27289, Torreón, con su punto (25.5409487, -103.4053929), sin otra
   consulta.
 
+## Las sugerencias sin un punto cercano (2026-12-28)
+
+Al registrar una lavandería la app no conoce un punto cercano para ordenar (C-358 y C-359). Consultas a Photon con la caja
+del territorio y `layer=street` y `layer=house`, desde el servidor de prueba (B):
+
+- **Con `limit=10`,** un nombre común traía primero pueblos lejanos, porque cerca de la mitad de los diez caía fuera del
+  territorio: "Hidalgo" daba solo Pueblo Nuevo, y "Allende" empezaba con Poanas.
+- **Con `limit=50`** en la misma consulta salen Torreón, Gómez Palacio, Lerdo y Durango. Tardó de 1.2 a 1.8 segundos.
+- **Con el orden de direcciones-E32,** ya en el servidor de prueba, 12 búsquedas: "Hidalgo" da Durango, Gómez Palacio,
+  Torreón y Lerdo; "Allende" y "Madero", una de cada ciudad; "Francisco I. Madero Lerdo", solo Lerdo; y "Boulevard
+  Independencia", que es de Torreón, solo Torreón.
+- **El número no vino** en la primera sugerencia de ninguna de estas 12 búsquedas, ni en las cinco que se hicieron antes,
+  ese mismo día: la persona lo escribe.
+
+**Los códigos postales y su municipio.** En el catálogo cargado ese día en la base del servidor de prueba
+(`nsv_lavanderia_internet`, 7,919 colonias, con `direcciones:cargar-catalogo`), los 1,199 códigos postales tienen un solo
+municipio cada uno (B). El dato de origen es de Correos de México, grado E. La consulta:
+
+```sql
+select count(*), max(n) from (
+  select codigo_postal, count(distinct id_municipios) n from colonias group by 1
+) t; -- 1199, 1
+```
+
 ## Lo que falta
 
 - **Google** no se consultó: no hay llave (DD-072). Lo que se lee de sus respuestas es de su documentación, grado E.

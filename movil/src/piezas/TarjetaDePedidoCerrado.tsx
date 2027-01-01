@@ -7,7 +7,8 @@ import { pedidoConFolio } from '../estados/textos';
 import type { PedidoCerradoDelRepartidor } from '../repartidor/api';
 import { recoleccionEnTexto, TEXTOS_DEL_REPARTIDOR as TEXTOS } from '../repartidor/textos';
 import { letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { color, espaciado, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 import { DatoConIcono } from './DatoConIcono';
 import { InsigniaDeEstado } from './InsigniaDeEstado';
 
@@ -35,10 +36,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   cabecera: {
     alignItems: 'flex-start',

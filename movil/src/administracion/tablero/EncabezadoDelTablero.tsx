@@ -52,7 +52,7 @@ export function EncabezadoDelTablero({ consultando, alDiaA, alActualizar }: Prop
     <View style={estilos.encabezado} testID="encabezado-del-tablero">
       <View style={estilos.renglon}>
         <View style={estilos.titulo}>
-          <Titulo alineacion="inicio">{TEXTOS.titulo}</Titulo>
+          <Titulo alineacion="inicio" tamano="mayor">{TEXTOS.titulo}</Titulo>
         </View>
         <View>
           <Boton variante="secundario" deshabilitado={consultando} onPress={alActualizar}>

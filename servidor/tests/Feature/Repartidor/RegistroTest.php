@@ -68,7 +68,7 @@ class RegistroTest extends TestCase
             'telefono' => '618 123 4567',
             'correo' => 'Ruben.Repartidor@Ejemplo.com',
             'foto' => $foto,
-            'tipo_vehiculo' => 'Bicicleta',
+            'tipo_vehiculo' => 'Camioneta',
         ]))->assertCreated();
 
         $cuenta = Usuario::query()->sole();
@@ -92,7 +92,7 @@ class RegistroTest extends TestCase
         $this->assertSame(Repartidor::PENDIENTE, $repartidor->estado);
         $this->assertNull($repartidor->id_plazas);
         $this->assertNull($repartidor->aprobado_en);
-        $this->assertSame('Bicicleta', $repartidor->tipo_vehiculo);
+        $this->assertSame('Camioneta', $repartidor->tipo_vehiculo);
 
         // La respuesta: la sesión, la cuenta y el repartidor, que dice que espera la autorización.
         $respuesta->assertJsonStructure(['token', 'usuario' => ['id_publico', 'correo', 'rol'], 'repartidor']);
@@ -101,7 +101,7 @@ class RegistroTest extends TestCase
         $respuesta->assertJsonPath('repartidor.nombre', 'Rubén Repartidor');
         $respuesta->assertJsonPath('repartidor.telefono', '618 123 4567');
         $respuesta->assertJsonPath('repartidor.correo', 'ruben.repartidor@ejemplo.com');
-        $respuesta->assertJsonPath('repartidor.tipo_vehiculo', 'Bicicleta');
+        $respuesta->assertJsonPath('repartidor.tipo_vehiculo', 'Camioneta');
         $respuesta->assertJsonPath('repartidor.estado', Repartidor::PENDIENTE);
         $respuesta->assertJsonPath('repartidor.puede_operar', false);
         $respuesta->assertJsonPath('repartidor.plaza', null);
@@ -171,7 +171,7 @@ class RegistroTest extends TestCase
             'sin teléfono' => ['telefono', 'Escribe tu teléfono.'],
             'sin correo' => ['correo', 'Escribe tu correo.'],
             'sin foto de perfil' => ['foto', 'Toma o elige tu foto de perfil.'],
-            'sin tipo de vehículo' => ['tipo_vehiculo', 'Escribe tu tipo de vehículo.'],
+            'sin tipo de vehículo' => ['tipo_vehiculo', 'Elige tu tipo de vehículo.'],
             'sin contraseña' => ['password', 'Escribe una contraseña.'],
         ];
     }
@@ -186,6 +186,25 @@ class RegistroTest extends TestCase
             ->assertJsonMissingPath('token');
 
         $this->assertNingunaCuenta();
+    }
+
+    #[TestDox('repartidor-E58: el tipo de vehículo sale de la lista: cada uno de ella se acepta, y lo escrito a mano se rechaza sin crear nada')]
+    public function test_repartidor_e58_el_tipo_de_vehiculo_sale_de_la_lista(): void
+    {
+        foreach (['auto', 'motocicleta', 'Bicicleta', ['Motocicleta']] as $fuera) {
+            $this->registrarRepartidor($this->datosDelRegistro(['tipo_vehiculo' => $fuera]))
+                ->assertUnprocessable()
+                ->assertOnlyJsonValidationErrors(['tipo_vehiculo'])
+                ->assertJsonPath('errors.tipo_vehiculo', ['Elige un tipo de vehículo de la lista.']);
+        }
+        $this->assertNingunaCuenta();
+
+        $this->assertSame(['Motocicleta', 'Automóvil', 'Camioneta'], Repartidor::TIPOS_DE_VEHICULO);
+        foreach (Repartidor::TIPOS_DE_VEHICULO as $numero => $tipo) {
+            $this->registrarRepartidor($this->datosDelRegistro(['tipo_vehiculo' => $tipo, 'correo' => "tipo{$numero}@ejemplo.com"]))
+                ->assertCreated()
+                ->assertJsonPath('repartidor.tipo_vehiculo', $tipo);
+        }
     }
 
     #[TestDox('repartidor-E02: un dato vacío o de puros espacios cuenta como faltante: el registro se rechaza y no se crea nada')]

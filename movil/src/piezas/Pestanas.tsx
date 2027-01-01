@@ -271,7 +271,7 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     borderWidth: grosor.control,
     borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     overflow: 'hidden',
     backgroundColor: color.semantico.superficie,
   },

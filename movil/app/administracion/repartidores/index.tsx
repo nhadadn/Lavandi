@@ -50,7 +50,8 @@ import { ResumenPorEstado } from '../../../src/piezas/ResumenPorEstado';
 import { TarjetaDePendiente } from '../../../src/piezas/TarjetaDePendiente';
 import { TituloDeGrupo } from '../../../src/piezas/TituloDeGrupo';
 import { letra } from '../../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
+import { TARJETA } from '../../../src/piezas/tarjeta';
+import { color, espaciado, grosor, tipografia } from '../../../src/tema/theme';
 
 export default function Repartidores() {
   const router = useRouter();
@@ -225,10 +226,7 @@ const estilos = StyleSheet.create({
   },
   lista: {
     overflow: 'hidden',
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   fila: {
     // Los 64 de la maqueta, más que el área táctil mínima (accesibilidad.area_tactil_minima_dp).

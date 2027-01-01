@@ -60,7 +60,7 @@ function enOrden(marcas: readonly string[]): string[] {
 }
 
 describe('registro-E04 y registro-E09 (tarea 2.3): el encabezado con regreso y título', () => {
-  test('registro-E04 — muestra el título de la pantalla como encabezado, en la superficie', async () => {
+  test('registro-E04 — muestra el título de la pantalla como encabezado, sobre la luz de fondo', async () => {
     await render(<Encabezado titulo="Crear cuenta" alRegresar={() => {}} />);
 
     expect(screen.getByRole('header', { name: 'Crear cuenta' })).toHaveStyle({
@@ -68,7 +68,7 @@ describe('registro-E04 y registro-E09 (tarea 2.3): el encabezado con regreso y t
       fontSize: tipografia.escala.cuerpo_grande,
       fontWeight: tipografia.peso.fuerte,
     });
-    expect(screen.getByTestId('encabezado')).toHaveStyle({ backgroundColor: color.semantico.superficie });
+    expect(estiloPlano(screen.getByTestId('encabezado')).backgroundColor).toBeUndefined();
   });
 
   test('registro-E04 — "Regresar" es un botón con el área táctil mínima y avisa al tocarlo', async () => {
@@ -95,13 +95,13 @@ describe('registro-E04 y registro-E09 (tarea 2.3): el encabezado con regreso y t
   });
 
   // El inicio de sesión abierto como primera pantalla es la raíz sin sesión (bienvenida-E04, C-237): no regresa a ningún
-  // lado. El título queda donde está en las demás pantallas.
-  test('registro-E09 — sin a dónde regresar, no hay "Regresar" y el lado izquierdo queda vacío, del mismo ancho', async () => {
+  // lado. El título empieza en el margen, sin el hueco del botón (base-E16).
+  test('registro-E09 — sin a dónde regresar, no hay "Regresar" y el título empieza en el margen', async () => {
     await render(<Encabezado titulo="Iniciar sesión" />);
 
     expect(screen.queryByRole('button', { name: 'Atrás' })).not.toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Iniciar sesión' })).toBeOnTheScreen();
-    expect(screen.getByTestId('sin-regreso')).toHaveStyle({ minWidth: accesibilidad.area_tactil_minima_dp });
+    expect(screen.getByTestId('encabezado').children).toHaveLength(1);
   });
 
   test('registro-E09 — la pantalla con encabezado sin regreso lo pone arriba del contenido', async () => {
@@ -159,11 +159,11 @@ describe('registro-E09 (C-237): el logotipo', () => {
     expect(logotipo.props.source).toEqual(require('../../assets/marca/logotipo.png'));
   });
 
-  test('registro-E09 — va al centro, del tamaño del mock, sin deformarse', async () => {
+  test('registro-E41 — va al centro, más grande que en el mock (C-362), sin deformarse', async () => {
     await render(<Logotipo />);
 
     const logotipo = screen.getByTestId('logotipo');
-    expect(logotipo).toHaveStyle({ alignSelf: 'center', width: espaciado[8], height: espaciado[8] });
+    expect(logotipo).toHaveStyle({ alignSelf: 'center', width: 1.5 * espaciado[8], height: 1.5 * espaciado[8] });
     expect(logotipo.props.resizeMode).toBe('contain');
   });
 });
@@ -185,13 +185,13 @@ describe('registro-E04 (tarea 2.3): el separador "o con tu correo"', () => {
 });
 
 describe('registro-E09 y registro-E26 (tarea 2.3): los enlaces', () => {
-  test('registro-E26 — "¿Olvidaste tu contraseña?" puede ir a la derecha sin perder el área táctil ni el color de acción', async () => {
+  test('registro-E26 — "¿Olvidaste tu contraseña?" puede ir a la derecha sin perder el área táctil ni el color del enlace', async () => {
     await render(<Enlace texto="¿Olvidaste tu contraseña?" alinear="fin" alTocar={() => {}} />);
 
     const enlace = screen.getByRole('link', { name: '¿Olvidaste tu contraseña?' });
     expect(estiloPlano(enlace).alignSelf).toBe('flex-end');
     expect(estiloPlano(enlace).minHeight).toBeGreaterThanOrEqual(accesibilidad.area_tactil_minima_dp);
-    expect(screen.getByText('¿Olvidaste tu contraseña?')).toHaveStyle({ color: color.semantico.accion });
+    expect(screen.getByText('¿Olvidaste tu contraseña?')).toHaveStyle({ color: color.semantico.accion_hover });
   });
 
   test('registro-E09 — con pregunta, es un solo enlace con las dos partes en su nombre, y avisa al tocarlo', async () => {
@@ -203,7 +203,7 @@ describe('registro-E09 y registro-E26 (tarea 2.3): los enlaces', () => {
 
     expect(alTocar).toHaveBeenCalledTimes(1);
     expect(screen.getAllByRole('link')).toHaveLength(1);
-    expect(screen.getByText('Regístrate')).toHaveStyle({ color: color.semantico.accion, fontSize: tipografia.escala.menor });
+    expect(screen.getByText('Regístrate')).toHaveStyle({ color: color.semantico.accion_hover, fontSize: tipografia.escala.menor });
   });
 });
 

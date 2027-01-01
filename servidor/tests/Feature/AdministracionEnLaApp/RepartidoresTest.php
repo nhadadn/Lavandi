@@ -377,7 +377,7 @@ class RepartidoresTest extends TestCase
             ->assertJsonPath('errors.nombre.0', 'Escribe tu nombre.')
             ->assertJsonPath('errors.telefono.0', 'El teléfono no es válido.')
             ->assertJsonPath('errors.correo.0', CorreoSinCuenta::MENSAJE)
-            ->assertJsonPath('errors.tipo_vehiculo.0', 'Escribe tu tipo de vehículo.');
+            ->assertJsonPath('errors.tipo_vehiculo.0', 'Elige tu tipo de vehículo.');
 
         // Con una foto que no es imagen, ni lo demás que sí vale se guarda.
         $this->editarEnMultipart($url, ['nombre' => 'Nombre que no se guarda', 'foto' => UploadedFile::fake()->create('documento.pdf', 10, 'application/pdf')])
@@ -400,7 +400,7 @@ class RepartidoresTest extends TestCase
     {
         Usuario::factory()->create(['correo' => 'ocupado@ejemplo.com']);
         $repartidor = Repartidor::factory()->en($this->plazaUno)->create();
-        $datos = ['nombre' => '', 'telefono' => '123', 'correo' => 'Ocupado@Ejemplo.com', 'tipo_vehiculo' => str_repeat('x', 101)];
+        $datos = ['nombre' => '', 'telefono' => '123', 'correo' => 'Ocupado@Ejemplo.com', 'tipo_vehiculo' => ''];
 
         try {
             app(EdicionDeRepartidor::class)->editar($repartidor, $datos);

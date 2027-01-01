@@ -320,7 +320,7 @@ const estilos = StyleSheet.create({
   // El mapa ocupa el ancho de su tarjeta, con la orilla redonda de las tarjetas (imágenes 49 y 69).
   marco: {
     height: ALTO_DEL_MAPA,
-    borderRadius: radio.grande,
+    borderRadius: radio.mayor,
     borderWidth: grosor.control,
     borderColor: color.semantico.borde,
     overflow: 'hidden',

@@ -108,38 +108,51 @@ afterEach(() => {
   }
 });
 
-describe('bienvenida-E01 (tarea 1.3): la bienvenida con el aspecto de la Propuesta 04', () => {
-  test('bienvenida-E01 — el nombre, el lema y la ilustración, en ese orden, y "Comenzar" fijo abajo', async () => {
+// El aspecto que aprobó Arthur el 2026-12-29 (C-362): la foto a pantalla completa y, encima, un panel con el logotipo
+// horizontal, el lema y "Comenzar".
+describe('bienvenida-E09: la bienvenida con la foto a pantalla completa', () => {
+  test('bienvenida-E09 — la foto va detrás de todo y el panel de abajo lleva el logotipo, el lema y "Comenzar", en ese orden', async () => {
     await abrir('/bienvenida');
 
     const marcas = [
       '#pantalla-inicial',
-      '#contenido',
-      NOMBRE,
-      'Lema de prueba aspecto',
       '#ilustracion',
       '#acciones',
+      '#panel-de-bienvenida',
+      '#logotipo-horizontal',
+      'Lema de prueba aspecto',
       'Comenzar de prueba',
     ];
     expect(enOrden(marcas)).toEqual(marcas);
   });
 
-  test('bienvenida-E01 — el nombre va al centro con la escala mayor y el lema en el tono suave', async () => {
+  test('bienvenida-E09 — la foto cubre la pantalla de orilla a orilla y el lector de pantalla la salta', async () => {
     await abrir('/bienvenida');
 
-    expect(screen.getByRole('header', { name: NOMBRE })).toHaveStyle({
-      color: color.semantico.texto,
-      fontSize: tipografia.escala.titulo_mayor,
-      textAlign: 'center',
-    });
+    expect(screen.queryByTestId('ilustracion')).not.toBeOnTheScreen();
+    const foto = screen.getByTestId('ilustracion', { includeHiddenElements: true });
+    expect(foto.props.resizeMode).toBe('cover');
+    expect(foto).toHaveStyle({ width: '100%', height: '100%' });
+  });
+
+  // C-361: los logotipos oficiales, sin redibujar. El archivo del repositorio es un marcador neutro (CLAUDE.md §5).
+  test('bienvenida-E09 — el logotipo horizontal es el título de la pantalla, con el nombre de la configuración, y no se deforma', async () => {
+    await abrir('/bienvenida');
+
+    const logotipo = screen.getByRole('header', { name: NOMBRE });
+    expect(logotipo.props.source).toEqual(require('../../assets/marca/logotipo-horizontal.png'));
+    expect(logotipo.props.resizeMode).toBe('contain');
+    // Con su alto escrito: sin él, la imagen reserva el alto del archivo y deja un hueco en el panel.
+    const { width, height } = estiloPlano(logotipo) as { width: number; height: number };
+    expect(width / height).toBeCloseTo(3.2948, 3);
     expect(screen.getByText('Lema de prueba aspecto')).toHaveStyle({
-      color: color.semantico.texto_suave,
-      fontSize: tipografia.escala.cuerpo,
-      textAlign: 'center',
+      color: color.semantico.texto,
+      fontSize: tipografia.escala.cuerpo_grande,
+      textAlign: 'left',
     });
   });
 
-  test('bienvenida-E01 — "Comenzar" es el botón principal, a todo lo ancho', async () => {
+  test('bienvenida-E09 — "Comenzar" es el botón principal, a todo lo ancho', async () => {
     await abrir('/bienvenida');
 
     const comenzar = within(screen.getByTestId('acciones')).getByRole('button', { name: 'Comenzar de prueba' });

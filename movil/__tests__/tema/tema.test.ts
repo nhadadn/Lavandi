@@ -5,6 +5,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } 
 import os from 'node:os';
 import path from 'node:path';
 
+import { luzDeFondo } from '../../src/piezas/Ambiente';
 import { tema } from '../../src/tema/theme';
 
 const RAIZ = path.resolve(__dirname, '..', '..');
@@ -74,6 +75,76 @@ describe('ADR-0013: los pares de contraste del design system cumplen con el tema
     const sobre = semantico[fondo as keyof typeof semantico];
 
     expect(contraste(color, sobre)).toBeGreaterThanOrEqual(tema.accesibilidad[umbral]);
+  });
+});
+
+// La adenda del 2026-12-29 (C-362): el texto sobre el panel translúcido y sobre el botón con relieve. El panel deja ver
+// lo que tiene debajo, así que se mide en su peor caso: encima de negro.
+describe('ADR-0013: el texto se lee sobre el panel translúcido y sobre el botón principal', () => {
+  const NEGRO = '#000000';
+
+  // El color que se ve al poner uno con transparencia (#RRGGBBAA) encima de otro.
+  function encima(conAlfa: string, fondo: string): string {
+    const alfa = parseInt(conAlfa.slice(7, 9), 16) / 255;
+    const canales = [1, 3, 5].map((i) =>
+      Math.round(parseInt(conAlfa.slice(i, i + 2), 16) * alfa + parseInt(fondo.slice(i, i + 2), 16) * (1 - alfa)),
+    );
+    return `#${canales.map((canal) => canal.toString(16).padStart(2, '0')).join('')}`;
+  }
+
+  test.each([
+    ['texto', semantico.texto],
+    ['texto_suave', semantico.texto_suave],
+  ])('ADR-0013 — %s sobre el panel cumple aun con negro debajo', (_nombre, tono) => {
+    const panel = encima(tema.color.translucido.panel, NEGRO);
+
+    expect(contraste(tono, panel)).toBeGreaterThanOrEqual(tema.accesibilidad.contraste_minimo_texto_normal);
+  });
+
+  // Los enlaces y el nombre del módulo usan accion_hover: accion es para rellenos y para texto sobre una tarjeta.
+  test.each([
+    ['texto', semantico.texto],
+    ['texto_suave', semantico.texto_suave],
+    ['accion_hover', semantico.accion_hover],
+    ['error', tema.color.estado.error],
+    ['exito', tema.color.estado.exito],
+    ['atencion', tema.color.estado.atencion],
+  ])('base-E16 — %s cumple sobre el centro de cada mancha de la luz de fondo', (_nombre, tono) => {
+    // En la luz con tono, solo se lee encima el texto común; el estado va en letra muy grande.
+    const comunes: string[] = [semantico.texto, semantico.texto_suave, semantico.accion_hover];
+    const luces = [luzDeFondo(), ...(comunes.includes(tono) ? Object.values(tema.color.pedido).map((estado) => luzDeFondo(estado)) : [])];
+    const manchas = luces.flatMap((luz) => luz.match(/#[0-9A-Fa-f]{8} 0%/g) ?? []).map((mancha) => mancha.slice(0, 9));
+
+    expect(manchas.length).toBeGreaterThanOrEqual(2);
+    for (const mancha of manchas) {
+      expect(contraste(tono, encima(mancha, semantico.fondo))).toBeGreaterThanOrEqual(
+        tema.accesibilidad.contraste_minimo_texto_normal,
+      );
+    }
+  });
+
+  // "Tu pedido" (estados-E36): el nombre del estado, de 44, va sobre la luz de su propio color. Es texto grande: 3:1.
+  test.each(Object.entries(tema.color.pedido))(
+    'base-E16 — el nombre del estado %s, en grande, cumple sobre la luz de su color',
+    (_estado, tono) => {
+      const [centro] = luzDeFondo(tono).match(/#[0-9A-Fa-f]{8}/) ?? [];
+
+      expect(tema.tipografia.escala.despliegue_mayor).toBeGreaterThanOrEqual(24);
+      expect(contraste(tono, encima(centro as string, semantico.fondo))).toBeGreaterThanOrEqual(
+        tema.accesibilidad.contraste_minimo_texto_grande,
+      );
+    },
+  );
+
+  test('ADR-0013 — el texto del botón principal cumple en los dos extremos de su degradado', () => {
+    const extremos = tema.degradado.accion.match(/#[0-9A-Fa-f]{6}/g) ?? [];
+
+    expect(extremos).toHaveLength(2);
+    for (const extremo of extremos) {
+      expect(contraste(semantico.accion_texto, extremo)).toBeGreaterThanOrEqual(
+        tema.accesibilidad.contraste_minimo_texto_normal,
+      );
+    }
   });
 });
 

@@ -37,6 +37,7 @@ const LAVANDERIAS: LavanderiaCercana[] = [
     distancia_metros: 800,
     calificacion_promedio: 4.5,
     numero_de_calificaciones: 3,
+    foto: null,
   },
   {
     id_publico: '01JD00000000000000000000A2',
@@ -46,6 +47,7 @@ const LAVANDERIAS: LavanderiaCercana[] = [
     distancia_metros: 1500,
     calificacion_promedio: null,
     numero_de_calificaciones: 0,
+    foto: null,
   },
 ];
 

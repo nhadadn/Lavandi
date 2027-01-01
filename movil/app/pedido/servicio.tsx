@@ -52,6 +52,7 @@ import {
 import { usePrendas } from '../../src/pedido/usePrendas';
 import type { CodigoDeServicio } from '../../src/perfil/api';
 import { Boton } from '../../src/piezas/Boton';
+import { Grupo } from '../../src/piezas/Grupo';
 import { Pantalla } from '../../src/piezas/Pantalla';
 import { Presentacion } from '../../src/piezas/Presentacion';
 import { TituloDeSeccion } from '../../src/piezas/TituloDeSeccion';
@@ -174,7 +175,11 @@ export default function SeleccionDeServicio() {
           ) : null}
           <ListaDePrendas prendas={delServicio} piezas={piezas} alCambiar={cambiarPiezas} />
           {porKilo ? <SelectorDeKilos kilos={kilos} limites={limites} alCambiar={setKilos} /> : null}
-          {servicio && estimado ? <DesgloseDelPrecio estimado={estimado} precioPorKilo={servicio.precio} /> : null}
+          {servicio && estimado ? (
+            <Grupo>
+              <DesgloseDelPrecio estimado={estimado} precioPorKilo={servicio.precio} />
+            </Grupo>
+          ) : null}
         </>
       )}
     </Pantalla>

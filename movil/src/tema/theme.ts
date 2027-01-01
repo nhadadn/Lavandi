@@ -1,5 +1,5 @@
 // ARCHIVO GENERADO: no se edita a mano.
-// Sale de vault/design-system/tokens.json (versión 0.3.0, 2026-12-15) con
+// Sale de vault/design-system/tokens.json (versión 0.4.0, 2026-12-29) con
 // herramientas/tokens/generar.js (ADR-0013). Para cambiar un valor se cambia tokens.json y se corre
 // `npm run tokens` en movil/. Una prueba falla si este archivo no corresponde a tokens.json.
 // Solo modo claro (C-141). Los componentes usan color.semantico, nunca color.marca directo (design-system.md,
@@ -51,6 +51,11 @@ export const color = {
     ilustracion_trazo: '#2E86AB',
     ilustracion_acento: '#E8C547',
   },
+  translucido: {
+    panel: '#FFFFFFE0',
+    borde: '#FFFFFFE6',
+    velo: '#FFFFFFB3',
+  },
   pedido: {
     confirmado: '#1F5C8C',
     recolectado: '#5A4B8A',
@@ -83,6 +88,7 @@ export const tipografia = {
     titulo: 24,
     titulo_mayor: 30,
     despliegue: 36,
+    despliegue_mayor: 44,
   },
   peso: {
     regular: 400,
@@ -122,6 +128,8 @@ export const radio = {
   medio: 8,
   grande: 12,
   mayor: 16,
+  tarjeta: 24,
+  panel: 32,
   pildora: 999,
 } as const;
 
@@ -134,6 +142,7 @@ export const grosor = {
 // Altos fijos de controles. Los demás miden al menos accesibilidad.area_tactil_minima_dp.
 export const alto = {
   boton_principal: 52,
+  barra_inferior: 64,
 } as const;
 
 // Sombras con la sintaxis de CSS, que React Native acepta en la propiedad boxShadow.
@@ -142,6 +151,13 @@ export const elevacion = {
   1: '0 1px 2px rgba(14,18,22,.08)',
   2: '0 2px 8px rgba(14,18,22,.10)',
   3: '0 8px 24px rgba(14,18,22,.14)',
+  panel: '0 2px 6px rgba(31,90,115,.08), 0 16px 40px rgba(31,90,115,.18)',
+  accion: '0 8px 24px rgba(41,120,153,.36)',
+} as const;
+
+// Con la sintaxis de CSS, que React Native acepta en la propiedad backgroundImage.
+export const degradado = {
+  accion: 'linear-gradient(180deg, #2C7F9F 0%, #22698A 100%)',
 } as const;
 
 // Milisegundos.
@@ -178,6 +194,7 @@ export const tema = {
   grosor,
   alto,
   elevacion,
+  degradado,
   duracion,
   curva,
   accesibilidad,

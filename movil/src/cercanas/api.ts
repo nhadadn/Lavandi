@@ -2,7 +2,7 @@
 // consulta, con el token de la sesión (sin sesión el servidor no contesta lavanderías, cercanas-E10), y la app no lo
 // guarda (design.md, decisión 6). Como las demás consultas, nunca lanza: devuelve un Resultado.
 import { pedir, type Resultado } from '../configuracion/api';
-import { esObjeto, numero, numeroOVacio } from '../configuracion/lectura';
+import { esObjeto, fotoFirmada, numero, numeroOVacio, type FotoFirmada } from '../configuracion/lectura';
 
 /**
  * El contrato de la consulta con el servidor (tareas 1.1, 1.3 y 1.4 de lavanderias-cercanas), en un solo lugar para
@@ -43,6 +43,8 @@ export interface LavanderiaCercana {
   calificacion_promedio: number | null;
   /** Cuántas calificaciones tiene. */
   numero_de_calificaciones: number;
+  /** Su foto principal, firmada y con vencimiento (cercanas-E29); null si no tiene o el servidor no la manda. */
+  foto: FotoFirmada | null;
 }
 
 /**
@@ -136,5 +138,7 @@ function leerLavanderia(fila: unknown): LavanderiaCercana | null {
     distancia_metros: distancia,
     calificacion_promedio: promedio,
     numero_de_calificaciones: calificaciones,
+    // Sin ella, o si no es del contrato, la tarjeta lleva el dibujo: por una foto no se pierde la lista.
+    foto: fotoFirmada(fila.foto),
   };
 }

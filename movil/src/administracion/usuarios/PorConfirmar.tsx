@@ -9,6 +9,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../../tema/letra';
+import { TARJETA } from '../../piezas/tarjeta';
 import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
 import { porConfirmar } from './textos';
 
@@ -42,10 +43,7 @@ const estilos = StyleSheet.create({
   },
   tarjeta: {
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   etiqueta: {
     flex: 1,

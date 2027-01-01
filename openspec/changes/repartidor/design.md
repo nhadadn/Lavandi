@@ -50,7 +50,10 @@ delegación de Arthur (C-245; `acta-2026-11-20-modelo-y-pasarela.md`, decisión 
    `vault/arquitectura/modelo-multi-plaza.md`). La administración elige la plaza al autorizar. Alternativa: que el
    repartidor la elija al registrarse. **Choca con el modelo:** `repartidores.id_plazas` es no nula (plazas-E09), y un
    registro `pendiente` todavía no tiene plaza. Ver Open Questions.
-3. **El tipo de vehículo es texto libre.** Una lista de opciones obligaría a inventar sus valores.
+3. **El tipo de vehículo se elige de una lista** (C-364, que cambia la lectura anterior, texto libre, de C-245):
+   Motocicleta, Automóvil y Camioneta. Vive en `App\Models\Repartidor::TIPOS_DE_VEHICULO` y en
+   `movil/src/piezas/CampoDelVehiculo.tsx`, y una prueba compara las dos (repartidor-E58). Agregar un tipo cambia los dos
+   archivos y pide una versión nueva de la app. Se guarda el nombre, en la misma columna: sin migración.
 4. **Los cinco datos del registro son obligatorios.** El contrato lista lo que el registro lleva y EL CLIENTE lo
    necesita completo para validar fuera de la plataforma.
 5. **"Del día" y "de la semana"** se cuentan en la zona horaria de la plaza (`modelo-multi-plaza.md`). La semana va de
@@ -578,7 +581,7 @@ Como sale en el registro y en el perfil:
 Sin sesión, en multipart. Campos, todos obligatorios: `nombre` (texto, hasta 255), `telefono` (de 10 a 15 dígitos, con
 espacios, guiones, paréntesis y `+`), `correo` (sin cuenta; se guarda en minúsculas), `password` (con el mínimo de
 `config/acceso.php`, 8 por omisión), `foto` (imagen de los tipos y del peso de `config/fotos.php`, ya comprimida por la
-app) y `tipo_vehiculo` (texto libre, hasta 100). Cualquier otro campo, como un estado, una plaza o un rol, se ignora.
+app) y `tipo_vehiculo` (uno de la lista, lectura 3). Cualquier otro campo, como un estado, una plaza o un rol, se ignora.
 
 - **201** `{ "token": "…", "usuario": { "id_publico": "…", "correo": "…", "rol": "repartidor" }, "repartidor": { … } }`,
   con `repartidor.estado` en `pendiente` y `puede_operar` en `false`: la app muestra que espera la autorización de EL
@@ -587,7 +590,8 @@ app) y `tipo_vehiculo` (texto libre, hasta 100). Cualquier otro campo, como un e
   mensajes: "Escribe tu nombre.", "Escribe tu teléfono.", "El teléfono no es válido.", "Escribe tu correo.", "El correo
   no es válido.", "Ese correo ya tiene una cuenta.", "Escribe una contraseña.", "La contraseña debe tener al menos 8
   caracteres.", "Toma o elige tu foto de perfil.", "La foto debe ser una imagen: jpg, jpeg, png, webp.", "La foto es
-  muy pesada. Toma otra." (B6 de la auditoría del 2026-12-07, C-263) y "Escribe tu tipo de vehículo.".
+  muy pesada. Toma otra." (B6 de la auditoría del 2026-12-07, C-263) "Elige tu tipo de vehículo." y "Elige un tipo
+  de vehículo de la lista." (repartidor-E58).
 
 ### `GET /api/repartidor/perfil` (E01 y E08)
 
@@ -798,7 +802,7 @@ Android, con la app real y el servidor simulado con este contrato (`movil/__test
   abierta lleva al módulo de la cuenta. **No tiene enlace** desde la bienvenida ni desde el inicio de sesión: es DD-053,
   de Nadir (E04). "Regresar" lleva al inicio de sesión.
 - **Los datos:** nombre, teléfono (teclado de teléfono; el formato lo revisa el servidor), correo, contraseña (ADR-0005),
-  foto de perfil y tipo de vehículo (texto libre, lectura 3), con los títulos de la imagen c01-registro. La contraseña no
+  foto de perfil y tipo de vehículo (de su lista, lectura 3), con los títulos de la imagen c01-registro. La contraseña no
   está en el mock: la pide ADR-0005.
 - **La foto** se toma con la cámara o se elige de la galería y se comprime con `COMPRESION_DE_FOTOS`, como la de la
   lavandería, con la pieza nueva `src/piezas/CampoDeFoto.tsx`. Viaja con el registro, en multipart.

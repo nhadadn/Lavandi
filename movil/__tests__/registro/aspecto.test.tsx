@@ -201,7 +201,7 @@ describe('registro-E04 (tarea 2.3): el registro con el aspecto de la Propuesta 0
     expect(screen.queryByText(/Google/)).not.toBeOnTheScreen();
   });
 
-  test('registro-E04 — el enlace de abajo, centrado: la pregunta en el color del texto e "Inicia sesión" en el de acción', async () => {
+  test('registro-E04 — el enlace de abajo, centrado: la pregunta en el color del texto e "Inicia sesión" en el de los enlaces', async () => {
     await abrir('/registro');
 
     const enlace = await screen.findByRole('link', { name: '¿Ya tienes cuenta? Inicia sesión' });
@@ -210,7 +210,7 @@ describe('registro-E04 (tarea 2.3): el registro con el aspecto de la Propuesta 0
       color: color.semantico.texto,
       fontSize: tipografia.escala.menor,
     });
-    expect(screen.getByText('Inicia sesión')).toHaveStyle({ color: color.semantico.accion });
+    expect(screen.getByText('Inicia sesión')).toHaveStyle({ color: color.semantico.accion_hover });
   });
 
   test('registro-E04 y registro-E29 — no trae lo que el mock dibuja sin cita: ni "Nombre", ni la casilla de aceptación, ni Apple', async () => {
@@ -259,11 +259,25 @@ describe('registro-E09 (tarea 2.3): el inicio de sesión con el aspecto de la Pr
     expect(estiloPlano(logotipo).alignSelf).toBe('center');
   });
 
-  test('registro-E09 — el saludo va centrado, con la escala de título, y el nombre sale de la configuración', async () => {
+  // El aspecto que aprobó Arthur el 2026-12-29 (C-362): la luz de la marca detrás y el formulario en un panel.
+  test('registro-E41 — el formulario va en un panel sobre la luz; Google y "Regístrate" quedan fuera de él', async () => {
+    await abrir('/inicio-de-sesion');
+
+    const panel = within(await screen.findByTestId('panel-de-la-entrada'));
+    expect(panel.getByLabelText('Correo electrónico')).toBeOnTheScreen();
+    expect(panel.getByLabelText('Contraseña')).toBeOnTheScreen();
+    expect(panel.getByRole('link', { name: '¿Olvidaste tu contraseña?' })).toBeOnTheScreen();
+    expect(panel.getByRole('button', { name: 'Iniciar sesión' })).toBeOnTheScreen();
+    expect(panel.queryByRole('button', { name: 'Continuar con Google' })).not.toBeOnTheScreen();
+    expect(screen.getByTestId('luz', { includeHiddenElements: true })).toBeTruthy();
+    expect(estiloPlano(screen.getByTestId('encabezado')).backgroundColor).toBeUndefined();
+  });
+
+  test('registro-E41 — el saludo es lo más grande de la pantalla, centrado, y el nombre sale de la configuración', async () => {
     await abrir('/inicio-de-sesion');
 
     expect(await screen.findByRole('header', { name: 'Hola de nuevo' })).toHaveStyle({
-      fontSize: tipografia.escala.titulo,
+      fontSize: tipografia.escala.despliegue,
       textAlign: 'center',
     });
     expect(screen.getByText('Entra a Nombre de prueba aspecto.')).toHaveStyle({

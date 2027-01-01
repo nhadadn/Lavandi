@@ -8,7 +8,8 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
-import { accesibilidad, color, espaciado, radio, tipografia } from '../tema/theme';
+import { accesibilidad, color, espaciado, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 import { Medallon } from './Icono';
 
 interface Propiedades {
@@ -54,10 +55,7 @@ const estilos = StyleSheet.create({
     gap: espaciado[1],
     paddingHorizontal: espaciado[4],
     paddingVertical: espaciado[3],
-    borderWidth: 1,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   presionada: {
     backgroundColor: color.semantico.superficie_hundida,

@@ -21,7 +21,8 @@ import { Boton } from '../../piezas/Boton';
 import { InsigniaDeEstado } from '../../piezas/InsigniaDeEstado';
 import { MensajeDeError } from '../../piezas/MensajeDeError';
 import { letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../tema/theme';
 import { useApiDeLaAdministracion } from '../api';
 import {
   GRANULARIDAD_POR_OMISION,
@@ -142,10 +143,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[2],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   cabecera: {
     flexDirection: 'row',

@@ -36,7 +36,8 @@ import { InsigniaDeEstado } from '../../../src/piezas/InsigniaDeEstado';
 import { MensajeDeError } from '../../../src/piezas/MensajeDeError';
 import { Pantalla } from '../../../src/piezas/Pantalla';
 import { letra } from '../../../src/tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../../src/tema/theme';
+import { TARJETA } from '../../../src/piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../../src/tema/theme';
 
 export default function AvisosMasivos() {
   const router = useRouter();
@@ -113,10 +114,7 @@ const estilos = StyleSheet.create({
   // La tarjeta de las imágenes 36 y 40.
   tarjeta: {
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   aviso: {
     gap: espaciado[2],

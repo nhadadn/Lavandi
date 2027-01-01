@@ -33,7 +33,8 @@ import { Enlace } from './Enlace';
 import { Esqueleto, type BloqueDelEsqueleto } from './Esqueleto';
 import { MensajeDeError } from './MensajeDeError';
 import { escalaDeTitular, letra } from '../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { color, espaciado, tipografia } from '../tema/theme';
+import { TARJETA } from './tarjeta';
 
 /** media: la mitad de un renglón de dos; ancha: todo el renglón. */
 export type AnchoDeLaTarjeta = 'media' | 'ancha';
@@ -288,10 +289,7 @@ const estilos = StyleSheet.create({
     paddingBottom: espaciado[3],
     paddingLeft: espaciado[4],
     paddingRight: espaciado[2],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   media: {
     flexGrow: 1,

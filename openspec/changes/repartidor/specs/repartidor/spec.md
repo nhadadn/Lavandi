@@ -19,6 +19,18 @@ Criterio: A43-6
 - **ENTONCES** la API rechaza el registro
 - **Y** no se crea ninguna cuenta
 
+#### Scenario: repartidor-E58 — El tipo de vehículo se elige de una lista
+- **DADO** el registro del repartidor, el que hace su lavandería (repartidor-E50) o la edición de la administración
+  (repartidor-E08; administracion-app-E23)
+- **CUANDO** se toca "Tipo de vehículo"
+- **ENTONCES** se abre la lista: Motocicleta, Automóvil y Camioneta, y se elige una
+- **Y** el servidor rechaza cualquier otro valor con "Elige un tipo de vehículo de la lista."
+- **Y** un repartidor registrado antes de la lista conserva lo que escribió hasta que se le elige otro
+
+Cita: A → `NSV-2026-001-v8.pdf:18:ANEXO A, Sección A.3` (Módulo C #1, "tipo de vehículo"); C → C-364
+(`vault/meta/actas/acta-2026-12-29-tipo-de-vehiculo.md`): que sea una lista, con moto y automóvil. "Camioneta" es
+propuesta de Claude para el "etc." de C-364.
+
 #### Scenario: repartidor-E03 — Un repartidor pendiente no opera
 - **DADO** un repartidor en estado pendiente
 - **CUANDO** pide su lista de pedidos o intenta mover un pedido
@@ -26,7 +38,7 @@ Criterio: A43-6
 
 #### Scenario: repartidor-E04 — Cómo llega el repartidor a su registro
 - **DADO** la app instalada en el teléfono de una persona, sin sesión
-- **CUANDO** abre el registro y, en "¿Quieres pedir o repartir?", elige "Repartir"
+- **CUANDO** abre el registro y, en "¿Qué quieres hacer?", elige "Repartir"
 - **ENTONCES** llega al registro del repartidor (repartidor-E01), y "Pedir" la regresa al registro del usuario, sin
   apilar pantallas (registro-E35)
 - **Y** su cuenta tiene solo el rol de repartidor: una cuenta, un rol en la v1

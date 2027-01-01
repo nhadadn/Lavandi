@@ -4,11 +4,14 @@ namespace App\Lavanderias;
 
 /**
  * Una lavandería de la consulta de cercanas, con lo que lleva su pin y su tarjeta en el mapa (cercanas-E06 y E12): su
- * identificador público, su nombre, su ubicación, su distancia en línea recta al punto de la consulta, y el promedio y
- * el número de sus calificaciones.
+ * identificador público, su nombre, su ubicación, su distancia en línea recta al punto de la consulta, el promedio y el
+ * número de sus calificaciones, y su foto principal con URL firmada (cercanas-E29).
  */
 final readonly class LavanderiaCercana
 {
+    /**
+     * @param  array{url: string, vence_en: string}|null  $foto  La principal; null si no tiene fotos.
+     */
     public function __construct(
         public string $idPublico,
         public string $nombre,
@@ -17,6 +20,7 @@ final readonly class LavanderiaCercana
         public int $distanciaMetros,
         public ?float $calificacionPromedio,
         public int $numeroDeCalificaciones,
+        public ?array $foto,
     ) {}
 
     /**
@@ -27,7 +31,8 @@ final readonly class LavanderiaCercana
      *     longitud: float,
      *     distancia_metros: int,
      *     calificacion_promedio: float|null,
-     *     numero_de_calificaciones: int
+     *     numero_de_calificaciones: int,
+     *     foto: array{url: string, vence_en: string}|null
      * }
      */
     public function toArray(): array
@@ -40,6 +45,7 @@ final readonly class LavanderiaCercana
             'distancia_metros' => $this->distanciaMetros,
             'calificacion_promedio' => $this->calificacionPromedio,
             'numero_de_calificaciones' => $this->numeroDeCalificaciones,
+            'foto' => $this->foto,
         ];
     }
 }

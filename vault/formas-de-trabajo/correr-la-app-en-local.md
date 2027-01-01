@@ -247,7 +247,8 @@ base del teléfono.
   aparecer en un pedido nuevo es como lo resolvieron la app y el servidor. Mostrarla otra vez sería un cambio de la spec.
 - **La sesión se pierde si el servidor cambia de base.** Al abrirse, la app pregunta al servidor por su token. Si el
   servidor responde que no lo conoce, la app lo borra del teléfono (`movil/src/sesion/ProveedorDeSesion.tsx:61`,
-  registro-E11). Los tokens de las cuentas de la app no vencen (`servidor/config/sanctum.php:53`). Si el servidor se
+  registro-E11). Desde el 2026-12-29 también se cierra sola si nadie la usa: a los 30 días la del usuario y a las 24 horas las
+  demás (`servidor/config/acceso.php`, `minutos_sin_uso`; registro-E42). Si el servidor se
   levanta con otra base (otro `.env`, otra copia del repositorio o sin la variable `DB_DATABASE`), el teléfono pierde la
   sesión y la cuenta parece no existir, aunque sigue en la otra base. Por eso el servidor del teléfono se levanta siempre
   con la misma base.

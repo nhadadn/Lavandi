@@ -60,6 +60,13 @@
         "texto": "#EFEFEF"
       }
     },
+    "translucido": {
+      "$comentario": "Comentario de prueba",
+      "panel": {
+        "claro": "#0A0A04E0",
+        "oscuro": "#0B0B04E0"
+      }
+    },
     "pedido": {
       "$comentario": "Comentario de prueba",
       "confirmado": {
@@ -121,6 +128,10 @@
     "$comentario": "Comentario de prueba",
     "0": "none",
     "1": "0 1px 2px rgba(0,0,0,.08)"
+  },
+  "degradado": {
+    "$comentario": "Comentario de prueba",
+    "accion": "linear-gradient(180deg, #0A0A05 0%, #0A0A06 100%)"
   },
   "duracion": {
     "$comentario": "Comentario de prueba",

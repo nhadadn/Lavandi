@@ -25,7 +25,8 @@ import { Parrafo } from '../piezas/Parrafo';
 import { colorDelEstadoOperativo } from '../piezas/TarjetaDePedidoDeLavanderia';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { letra } from '../tema/letra';
-import { color, elevacion, espaciado, grosor, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import { tieneRepartidor, type PedidoQueSeAsigna, type RepartidorQueSeAsigna } from './api';
 import { detalleDelRepartidor, repartidorEnTexto, TEXTOS_DE_LA_ASIGNACION as TEXTOS } from './textos';
 import { mensajeDeLaAsignacion, useAsignacion, type FuentesDeLaAsignacion } from './useAsignacion';
@@ -183,11 +184,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[3],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
-    boxShadow: elevacion[1],
+    ...TARJETA,
   },
   // El que ya lo tiene, con el borde del color de la acción; el botón lo dice con palabras.
   elegida: {

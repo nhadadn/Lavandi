@@ -1,7 +1,7 @@
 ---
 estado: vigente
 grado: D
-fuente: acta-2026-11-20-modelo-y-pasarela.md C-223 (C); ADR-0005 (D); openspec/changes/registro-e-inicio-de-sesion/design.md, preguntas abiertas 1, 2, 4, 5 y 6 (B)
+fuente: acta-2026-11-20-modelo-y-pasarela.md C-223 (C); ADR-0005 (D); openspec/changes/registro-e-inicio-de-sesion/design.md, preguntas abiertas 1, 2, 4, 5 y 6 (B); adenda del 2026-12-28: acta-2026-12-28-unir-mi-lavanderia.md, C-355 (C); adenda del 2026-12-29: acta-2026-12-29-sesion-sin-uso.md, C-368 (C)
 fecha: 2026-11-20
 dueño: Arthur Naranjo
 adr: ADR-0018
@@ -82,6 +82,56 @@ Lo decidió Arthur el 2026-11-20 (C-223):
 
 - **Pasar la recuperación a un enlace profundo:** de 6 a 10 horas, más el dominio y la configuración de las tiendas.
 - **Cambiar el almacenamiento del token:** de 1 a 2 horas; las personas tendrían que volver a iniciar sesión una vez.
+
+## Adenda del 2026-12-28: el límite por dirección y las contraseñas fáciles
+
+Arthur la pidió después de una revisión de los tres registros en el servidor de prueba (C-355). Las cifras son técnicas, las
+propuso Claude y viven en configuración; ninguna viene del contrato, que en su ANEXO A tampoco nombra estas medidas.
+
+- **Lo que faltaba.** El límite de la decisión 3 cuenta por correo **y** dirección: cambiar de correo en cada intento lo
+  esquiva. Y la regla de la decisión 2 solo pide 8 caracteres: aceptaba `12345678`.
+- **Límite por dirección** (registro-E39): **30 intentos por minuto** en el inicio de sesión, en la recuperación y en los
+  registros, y **20 cuentas nuevas por hora** entre todos los registros, también los repartidores que registra una lavandería.
+  En IPv6 cuenta la red /64, porque una sola conexión suele recibirla entera. Son holgados por criterio técnico (SIN
+  VERIFICAR): muchas personas pueden salir por una misma dirección, como en un Wi-Fi compartido.
+- **Las llaves de los contadores empiezan con `|` y su nombre.** Laravel las junta con el nombre del límite sin separarlos: la
+  revisión del código encontró que un correo escrito a propósito reiniciaba el tope por hora.
+- **Contraseñas fáciles** (registro-E40): se rechazan las 10 mil más usadas de la lista de SecLists (licencia MIT, incluida en
+  `servidor/resources/contrasenas/comunes.txt`; `github.com/danielmiessler/SecLists`, consultada el 2026-12-28), las repetidas o
+  seguidas, y las que solo son una palabra común, la marca, el nombre o el correo. No se eligió el servicio que consulta
+  contraseñas filtradas por internet: mandaría a un tercero un dato derivado de la contraseña y el registro dependería de él.
+- **Lo que no cubre.** No detiene a quien use muchas redes a la vez. Las cuentas creadas con Google no cuentan en el tope por
+  hora: ya tienen su límite de 5 intentos por minuto y piden una cuenta real de Google. Y no comprueba que el correo sea de la
+  persona: la verificación del correo está fuera del contrato
+  (`openspec/changes/registro-e-inicio-de-sesion/proposal.md`).
+- **Condición al desplegar:** si el servidor queda detrás de un proxy, se declara de confianza (`trustProxies`). Si no,
+  todas las personas cuentan como una sola dirección y el límite las frena juntas.
+
+## Adenda del 2026-12-29: la sesión que nadie usa se cierra sola
+
+Arthur notó que la app sigue con la sesión iniciada al cerrarla y abrirla, sin un punto en que se cierre por seguridad
+(C-368). Tenía razón en lo segundo: los tokens de usuario, lavandería y repartidor no vencían nunca.
+
+- **Lo que no cambia.** Cerrar la app no cierra la sesión: el contrato pide mantenerla abierta "de forma segura, sin necesidad
+  de que escriba su contraseña cada vez" (`NSV-2026-001-v8.pdf:20:ANEXO A, Sección A.3`, Control de acceso).
+- **Lo que se agrega** (registro-E42). El servidor deja de reconocer la sesión que pasa su tope sin uso, y la app pide entrar
+  otra vez y dice por qué:
+
+  | Papel | Tope sin uso | Por qué |
+  |---|---|---|
+  | Usuario | 30 días | Solo ve lo suyo, y no todos lavan cada semana |
+  | Lavandería y repartidor | 24 horas | Ven el nombre, el teléfono y la dirección de sus clientes |
+  | Administración | 24 horas, y a los 30 días aunque la use a diario (ADR-0022, decisión 2) | Ve a todas las personas y el dinero |
+
+- **Las cifras son técnicas,** las propuso Claude y viven en configuración (`acceso.minutos_sin_uso`); ninguna viene del
+  contrato. Quien usa la app a diario casi nunca vuelve a escribir su contraseña.
+- **Lo que se descartó.** Cerrar la sesión cada vez que se cierra la app: contradice el contrato. Pocos minutos u horas: pide la
+  contraseña casi cada vez, y a quien reparte, en la calle. Una fecha fija para todos: saca también a quien sí la usa.
+- **Los avisos de pedidos siguen llegando** al teléfono con la sesión cerrada por falta de uso: solo dicen el folio, y sin ellos
+  el repartidor no se enteraría de un pedido nuevo.
+- **Lo que no cubre.** Un teléfono robado y desbloqueado sirve mientras se use dentro del tope. Para eso están la recuperación de
+  la contraseña, que cierra todas las sesiones (decisión 6), y el bloqueo de la cuenta por la administración.
+- **Revertir:** subir los minutos en la configuración, sin código ni versión nueva de la app.
 
 ## Trazabilidad
 

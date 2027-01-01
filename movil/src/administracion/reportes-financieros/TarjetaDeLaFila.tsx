@@ -8,7 +8,8 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { InsigniaDeEstado } from '../../piezas/InsigniaDeEstado';
 import { letra } from '../../tema/letra';
-import { color, espaciado, grosor, radio, tipografia } from '../../tema/theme';
+import { TARJETA } from '../../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../../tema/theme';
 import type { FilaDeLaConciliacion, ResultadoDeLaConciliacion } from './api';
 import { ordenYFecha, pedidoDeLaFila, TEXTOS_DE_LA_CONCILIACION as TEXTOS } from './textos';
 
@@ -55,10 +56,7 @@ const estilos = StyleSheet.create({
   tarjeta: {
     gap: espaciado[2],
     padding: espaciado[4],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   insignia: {
     alignSelf: 'flex-start',

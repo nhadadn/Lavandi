@@ -92,6 +92,12 @@ try {
     } else {
         Write-Host '   Sin logotipo o sin assets\marca en esta rama: se queda el marcador neutro.'
     }
+    # El horizontal, símbolo y palabra, de la bienvenida: está junto al otro.
+    $horizontalOrigen = Join-Path (Split-Path -Parent $logoOrigen) 'lavandi-horizontal.png'
+    $horizontalDestino = Join-Path $movil 'assets\marca\logotipo-horizontal.png'
+    if ((Test-Path $horizontalOrigen) -and (Test-Path $horizontalDestino)) {
+        Copy-Item $horizontalOrigen $horizontalDestino -Force
+    }
     # Las capas del ícono (vault/marca/visual/icono-app/README.md) reemplazan a los marcadores de movil\assets con el
     # mismo nombre; el prebuild genera con ellas los íconos de Android.
     if (Test-Path $iconoOrigen) {

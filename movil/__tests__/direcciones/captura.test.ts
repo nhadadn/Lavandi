@@ -5,11 +5,13 @@
 import type { SugerenciaDeDireccion } from '../../src/direcciones/api';
 import {
   CAPTURA_INICIAL,
+  conElCodigoPostal,
   elegirElLugar,
   empezarAElegir,
   escribir,
   llenarConLaSugerencia,
   marcarEscrito,
+  municipioDelCodigoPostal,
   olvidarLoEscrito,
   type Captura,
 } from '../../src/direcciones/captura';
@@ -77,6 +79,49 @@ describe('direcciones-E27: una sugerencia vacía no cambia nada', () => {
   });
 });
 
+describe('direcciones-E19: otro código postal quita lo que la app puso con el anterior', () => {
+  const llena = llenarConLaSugerencia(CAPTURA_INICIAL, SUGERENCIA);
+
+  test('direcciones-E19 — al cambiar un código postal completo se quitan la colonia y el municipio que puso la app', () => {
+    for (const codigo of ['34000', '2700', '']) {
+      const cambiada = conElCodigoPostal(llena, codigo);
+
+      expect(cambiada.senas).toMatchObject({ calle: 'Avenida de prueba', codigo_postal: codigo, colonia: '' });
+      expect(cambiada.municipio).toBeNull();
+    }
+  });
+
+  test('direcciones-E19 — lo que escribió o eligió la persona se queda, y escribir el mismo código postal no quita nada', () => {
+    const escrita = marcarEscrito(
+      { ...escribir(llena, 'colonia', 'Mi colonia'), municipio: { codigo: '10005', texto: 'Durango, Durango', porLaApp: false } },
+      'municipio',
+    );
+
+    const cambiada = conElCodigoPostal(escrita, '34000');
+
+    expect(cambiada.senas.colonia).toBe('Mi colonia');
+    expect(cambiada.municipio?.codigo).toBe('10005');
+    expect(conElCodigoPostal(llena, '27000')).toMatchObject({ senas: llena.senas, municipio: llena.municipio });
+  });
+
+  test('direcciones-E19 — completar un código postal no quita el municipio que ya trajo la sugerencia', () => {
+    const sinCodigo = llenarConLaSugerencia(CAPTURA_INICIAL, { ...SUGERENCIA, codigo_postal: null });
+
+    expect(conElCodigoPostal(conElCodigoPostal(sinCodigo, '2'), '27000').municipio?.codigo).toBe('05035');
+  });
+
+  test('direcciones-E19 — el municipio sale de las colonias si es uno solo, la persona escribió el código y no eligió otro', () => {
+    const colonia = (codigo: string) => ({ nombre: 'Una', tipo: 'Colonia', municipio: { codigo, nombre: codigo } });
+    const escrita = conElCodigoPostal(CAPTURA_INICIAL, '27000');
+
+    expect(municipioDelCodigoPostal(escrita, [colonia('05035'), colonia('05035')])?.codigo).toBe('05035');
+    expect(municipioDelCodigoPostal(escrita, [colonia('05035'), colonia('05017')])).toBeNull();
+    expect(municipioDelCodigoPostal(escrita, [])).toBeNull();
+    // El código postal que llenó la sugerencia ya trajo su municipio.
+    expect(municipioDelCodigoPostal(llena, [colonia('10005')])).toBeNull();
+  });
+});
+
 describe('direcciones-E28: el pin manda, y lo corregido después se respeta hasta moverlo', () => {
   test('direcciones-E28 — lo que la persona escribió o eligió después de mover el pin se queda; lo demás se llena', () => {
     let captura = escribir(CAPTURA_INICIAL, 'calle', 'Mi calle');
@@ -118,6 +163,29 @@ describe('direcciones-E28: el pin manda, y lo corregido después se respeta hast
     expect(elegida.senas.numero_exterior).toBe('123');
     expect(elegida.senas.colonia).toBe('Mi colonia');
     expect(elegida.lugar).toEqual({ ...LUGAR, calle: 'Avenida de prueba' });
+  });
+
+  test('direcciones-E23 — al tocar una sugerencia se quita lo de otra dirección que no escribió la persona, por si sus señas no llegan', () => {
+    const deOtra = llenarConLaSugerencia(CAPTURA_INICIAL, SUGERENCIA);
+
+    const tocada = empezarAElegir(escribir(deOtra, 'numero_exterior', '99'), 'Calle nueva');
+
+    expect(tocada.senas).toMatchObject({ calle: 'Calle nueva', numero_exterior: '99', colonia: '', codigo_postal: '' });
+    expect(tocada.municipio).toBeNull();
+    // El municipio que puso el código postal que escribió la persona es suyo.
+    const conSuCodigo = { ...conElCodigoPostal(CAPTURA_INICIAL, '27000'), municipio: deOtra.municipio };
+    expect(empezarAElegir(conSuCodigo, 'Calle nueva').municipio?.codigo).toBe('05035');
+  });
+
+  test('direcciones-E22 — si la persona escribe otro código postal mientras llegan las señas, su municipio no lo pisa la sugerencia', () => {
+    const tocada = conElCodigoPostal(empezarAElegir(CAPTURA_INICIAL, 'Avenida de prueba'), '34000');
+    const conSuMunicipio = { ...tocada, municipio: { codigo: '10005', texto: 'Durango, Durango', porLaApp: true } };
+
+    expect(elegirElLugar(conSuMunicipio, SUGERENCIA, LUGAR)).toMatchObject({
+      senas: { codigo_postal: '34000' },
+      municipio: { codigo: '10005' },
+    });
+    expect(elegirElLugar(tocada, SUGERENCIA, LUGAR).municipio?.codigo).toBe('05035');
   });
 
   test('direcciones-E22 — sin punto, o si la persona cambió la calle mientras llegaban sus señas, no queda el lugar; y cambiar la calle después lo quita', () => {

@@ -18,10 +18,13 @@ use Illuminate\Http\JsonResponse;
  *
  * Contrato para la app. Las rutas llevan sesión y pasan por el componente de autorización, como las demás direcciones:
  *
- *     Authorization: Bearer <token de la sesión>        (auth:sanctum y autorizar:usuario)
+ *     Authorization: Bearer <token de la sesión>        (auth:sanctum y autorizar:<roles>)
  *
  *     401  { "message": "Unauthenticated." }              sin sesión
- *     403  { "message": "Esta cuenta no tiene acceso." }  la cuenta no tiene el rol de usuario
+ *     403  { "message": "Esta cuenta no tiene acceso." }  la cuenta no tiene uno de los roles de la ruta
+ *
+ * Los roles de cada ruta: la del punto, el usuario; las sugerencias y la elegida, también la lavandería, para la
+ * dirección de su negocio (NSV-2026-001-v8.pdf:17:Módulo B #1; alta-lavanderias-E42).
  *
  * La sugerencia, como sale en todas las respuestas. Cada campo puede venir vacío; la app llena solo los campos que la
  * persona no escribió, y la persona la corrige:

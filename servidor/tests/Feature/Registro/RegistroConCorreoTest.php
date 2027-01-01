@@ -227,7 +227,7 @@ class RegistroConCorreoTest extends TestCase
     #[TestDox('registro-E03: una contraseña con el mínimo exacto de caracteres se acepta')]
     public function test_registro_e03_una_contrasena_con_el_minimo_exacto_de_caracteres_se_acepta(): void
     {
-        $this->postJson('/api/registro', ['nombre' => self::NOMBRE, 'correo' => 'persona@ejemplo.com', 'password' => '12345678'])
+        $this->postJson('/api/registro', ['nombre' => self::NOMBRE, 'correo' => 'persona@ejemplo.com', 'password' => 'k7wq29xb'])
             ->assertCreated();
     }
 
@@ -236,11 +236,11 @@ class RegistroConCorreoTest extends TestCase
     {
         config(['acceso.contrasena_minima' => 12]);
 
-        $this->postJson('/api/registro', ['nombre' => self::NOMBRE, 'correo' => 'persona@ejemplo.com', 'password' => '12345678901'])
+        $this->postJson('/api/registro', ['nombre' => self::NOMBRE, 'correo' => 'persona@ejemplo.com', 'password' => 'k7wq29xbm4z'])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['password' => 'La contraseña debe tener al menos 12 caracteres.']);
 
-        $this->postJson('/api/registro', ['nombre' => self::NOMBRE, 'correo' => 'persona@ejemplo.com', 'password' => '123456789012'])
+        $this->postJson('/api/registro', ['nombre' => self::NOMBRE, 'correo' => 'persona@ejemplo.com', 'password' => 'k7wq29xbm4zp'])
             ->assertCreated();
     }
 

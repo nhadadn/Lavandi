@@ -150,7 +150,7 @@ const estilos = StyleSheet.create({
   foto: {
     width: LADO_DE_LA_MINIATURA,
     height: LADO_DE_LA_MINIATURA,
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
     backgroundColor: color.semantico.superficie_hundida,
   },
   aviso: {

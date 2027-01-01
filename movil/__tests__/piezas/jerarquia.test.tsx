@@ -24,6 +24,7 @@ import {
 import { DiasDeLaSemana } from '../../src/piezas/DiasDeLaSemana';
 import { FotoPrincipal } from '../../src/piezas/FotoPrincipal';
 import { ResumenPorEstado, type EstadoDelResumen } from '../../src/piezas/ResumenPorEstado';
+import { TARJETA } from '../../src/piezas/tarjeta';
 import { TarjetaDePendiente } from '../../src/piezas/TarjetaDePendiente';
 import { TituloDeGrupo } from '../../src/piezas/TituloDeGrupo';
 import { letra } from '../../src/tema/letra';
@@ -500,10 +501,7 @@ describe('administracion-app-E75 y administracion-app-E78 (tarea 24.3): el resum
 
       // El relleno, el de TarjetaDePendiente: las dos tarjetas de P7-08 llevan el mismo.
       expect(screen.getByTestId('resumen-por-estado')).toHaveStyle({
-        backgroundColor: color.semantico.superficie,
-        borderWidth: grosor.control,
-        borderColor: color.semantico.borde,
-        borderRadius: radio.grande,
+        ...TARJETA,
         padding: espaciado[4],
         gap: espaciado[3],
       });
@@ -645,7 +643,7 @@ describe('administracion-app-E78 (tarea 24.4): la tarjeta de un pendiente', () =
   const PENDIENTE = { codigo: 'pendiente', nombre: 'Pendiente', tono: color.estado.atencion };
 
   test.each(PLATAFORMAS)(
-    'administracion-app-E78 — (%s) borde ámbar a la izquierda, su nombre, su insignia, su detalle y el botón secundario',
+    'administracion-app-E78 — (%s) contorno ámbar, su nombre, su insignia, su detalle y el botón secundario',
     async (plataforma) => {
       jest.replaceProperty(Platform, 'OS', plataforma);
       await render(
@@ -659,12 +657,9 @@ describe('administracion-app-E78 (tarea 24.4): la tarjeta de un pendiente', () =
       );
 
       expect(screen.getByTestId('tarjeta-de-pendiente')).toHaveStyle({
-        backgroundColor: color.semantico.superficie,
-        borderWidth: grosor.control,
-        borderColor: color.semantico.borde,
-        borderLeftWidth: espaciado[1],
-        borderLeftColor: color.estado.atencion,
-        borderRadius: radio.grande,
+        ...TARJETA,
+        borderWidth: grosor.foco,
+        borderColor: color.estado.atencion,
         padding: espaciado[4],
         gap: espaciado[3],
       });
@@ -748,10 +743,7 @@ describe('administracion-app-E77 (tarea 24.4): la foto principal de la ficha', (
 
       // La tarjeta: la foto arriba y, debajo, lo que recibe.
       expect(screen.getByTestId('foto-principal')).toHaveStyle({
-        backgroundColor: color.semantico.superficie,
-        borderWidth: grosor.control,
-        borderColor: color.semantico.borde,
-        borderRadius: radio.grande,
+        ...TARJETA,
         overflow: 'hidden',
       });
       expect(enOrden(['#foto-principal-area', '1 de 3 fotos', 'Lavandería de prueba'])).toEqual([
@@ -787,7 +779,7 @@ describe('administracion-app-E77 (tarea 24.4): los días de la semana de la fich
         const lleno = screen.getByLabelText(dia);
         expect(lleno).toHaveStyle({
           backgroundColor: color.semantico.accion,
-          borderRadius: radio.medio,
+          borderRadius: radio.mayor,
           height: espaciado[6] + espaciado[2],
           flex: 1,
         });

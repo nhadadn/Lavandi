@@ -80,7 +80,7 @@ const estilos = StyleSheet.create({
     height: ALTO_DEL_DIA,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radio.medio,
+    borderRadius: radio.mayor,
   },
   lleno: {
     backgroundColor: color.semantico.accion,

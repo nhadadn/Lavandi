@@ -21,7 +21,8 @@ import type { EstadoDeLasUsadasAntes } from '../direcciones/useUsadasAntes';
 import { FallaConReintento } from '../piezas/FallaConReintento';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { letra } from '../tema/letra';
-import { color, espaciado, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import { TEXTOS_DEL_PERFIL_DE_USUARIO } from './textos';
 
 interface Propiedades {
@@ -113,10 +114,7 @@ const estilos = StyleSheet.create({
     fontSize: tipografia.escala.cuerpo,
   },
   tarjeta: {
-    borderWidth: 1,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   direccion: {
     gap: espaciado[1],

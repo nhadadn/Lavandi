@@ -64,12 +64,17 @@ nunca en las dos.
 
 ## 3-bis. La entrada de cada papel (A7 y A8 de la auditoría del 2026-12-07; lectura provisional de DD-053)
 
-- [x] 3.10 registro-E35: "¿Quieres pedir o repartir?" arriba de los dos registros, con la nota de la lavandería (C-256; `src/acceso/EleccionDeRegistro.tsx`, textos en `src/acceso/textos.ts`) — test: `movil/__tests__/registro/eleccion.test.tsx` — tamaño S
+- [x] 3.10 registro-E35: "¿Quieres pedir o repartir?" arriba de los dos registros, con la nota de la lavandería (C-256; `src/acceso/EleccionDeRegistro.tsx`, textos en `src/acceso/textos.ts`) — test: `movil/__tests__/registro/eleccion.test.tsx` — tamaño S Desde el 2026-12-28 pregunta "¿Qué quieres hacer?" y suma "Unir mi lavandería" en lugar de la nota (C-354; alta-lavanderias-E40)
 - [x] 3.11 registro-E34: las cuentas de prueba de cada papel entran a su módulo — test: `servidor/tests/Feature/Registro/CuentasDePruebaPorPapelTest.php` — tamaño S
 
 ## 3-ter. Ver la contraseña y reintentar (2026-12-21; C-321)
 
 - [x] registro-E37 y E38: el ojo en todo campo de contraseña y "Intentar de nuevo" en las pantallas que no lo tenían — test: `movil/__tests__/registro/ver-contrasena-y-reintentar.test.tsx` — tamaño S
+
+## 3-quater. Límite por dirección y contraseñas fáciles (2026-12-28; C-355)
+
+- [x] registro-E39: los intentos por minuto y las cuentas nuevas por hora de una dirección, con cualquier correo — test: `servidor/tests/Feature/Registro/LimitePorDireccionTest.php` — tamaño S
+- [x] registro-E40: la contraseña fácil de adivinar se rechaza (`servidor/app/Validacion/ContrasenaFacil.php`) — test: `servidor/tests/Feature/Registro/ContrasenaFacilTest.php` — tamaño S
 
 ## 4. Bloqueadas: no entran a un sprint hasta que se responda su fila
 
@@ -92,6 +97,18 @@ nunca en las dos.
   `useEntrada` solo reemplaza la pantalla (D2 de la prueba como cliente nuevo) — test:
   `servidor/tests/Feature/Registro/RegistroConCorreoTest.php`, `movil/__tests__/registro/pantallas.test.tsx`,
   `api.test.ts` y `sesion.test.ts` — tamaño S
+
+## El aspecto del 2026-12-29 (C-362)
+
+- [x] El inicio de sesión con el formulario en su panel (C-362) — registro-E41:
+  `movil/__tests__/registro/aspecto.test.tsx`
+
+## La sesión que nadie usa (C-368)
+
+- [x] El servidor cierra la sesión sin uso al tope de cada papel, de la configuración — registro-E42:
+  `servidor/tests/Feature/Registro/SesionSinUsoTest.php`
+- [x] La app dice por qué cerró la sesión, al abrirse y con ella abierta — registro-E42:
+  `movil/__tests__/sesion/sesion-vencida.test.tsx`
 
 ## Horas
 

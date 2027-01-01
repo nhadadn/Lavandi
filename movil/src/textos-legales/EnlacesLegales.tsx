@@ -16,6 +16,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { direccionDeLosTerminos, direccionDelAvisoDePrivacidad } from '../configuracion/entorno';
 import { Enlace } from '../piezas/Enlace';
+import { Grupo } from '../piezas/Grupo';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { espaciado } from '../tema/theme';
 import { TEXTOS_LEGALES } from './textos';
@@ -38,28 +39,27 @@ export function EnlacesLegales({ titulo, enLinea = false }: Propiedades) {
   if (!aviso && !terminos) {
     return null;
   }
+  const enlaces = (
+    <View style={enLinea ? estilos.enLinea : undefined}>
+      {aviso ? (
+        <Enlace menor={enLinea} texto={TEXTOS_LEGALES.avisoDePrivacidad} alTocar={() => abrirDocumentoLegal(aviso)} />
+      ) : null}
+      {terminos ? (
+        <Enlace menor={enLinea} texto={TEXTOS_LEGALES.terminos} alTocar={() => abrirDocumentoLegal(terminos)} />
+      ) : null}
+    </View>
+  );
   return (
     <View style={titulo ? estilos.seccion : undefined} testID="enlaces-legales">
       {titulo ? <TituloDeSeccion>{titulo}</TituloDeSeccion> : null}
-      <View style={enLinea ? estilos.enLinea : undefined}>
-        {aviso ? (
-          <Enlace
-            menor={enLinea}
-            texto={TEXTOS_LEGALES.avisoDePrivacidad}
-            alTocar={() => abrirDocumentoLegal(aviso)}
-          />
-        ) : null}
-        {terminos ? (
-          <Enlace menor={enLinea} texto={TEXTOS_LEGALES.terminos} alTocar={() => abrirDocumentoLegal(terminos)} />
-        ) : null}
-      </View>
+      {titulo ? <Grupo>{enlaces}</Grupo> : enlaces}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   seccion: {
-    gap: espaciado[2],
+    gap: espaciado[3],
   },
   // Los dos en una línea; si no caben, bajan a la siguiente.
   enLinea: {

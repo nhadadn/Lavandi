@@ -2,8 +2,9 @@
 // como favorita" (direcciones-E06) en los tableros de la dirección de la Propuesta 5 corregida (C-233). Es el
 // interruptor nativo de cada plataforma, con los colores del tema (ADR-0013); se anuncia como interruptor con su
 // etiqueta y su estado, así el color no es la única señal (design system, reglas transversales). No es uno de los seis
-// componentes del design system. La fila mide al menos el área táctil.
-import { StyleSheet, Switch, Text, View } from 'react-native';
+// componentes del design system. La fila mide al menos el área táctil. En Android la bolita sale de su riel: encendido va
+// en el color de acción, porque en blanco se perdía sobre la tarjeta (base-E16).
+import { Platform, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { letra } from '../tema/letra';
 import { accesibilidad, color, espaciado, tipografia } from '../tema/theme';
@@ -22,6 +23,7 @@ interface Propiedades {
 }
 
 export function Interruptor({ etiqueta, valor, alCambiar, deshabilitado = false, paraLeer }: Propiedades) {
+  const enAndroid = Platform.OS === 'android';
   return (
     <View style={estilos.fila}>
       <Text style={[estilos.etiqueta, letra('cuerpo', 'regular')]}>{etiqueta}</Text>
@@ -33,8 +35,8 @@ export function Interruptor({ etiqueta, valor, alCambiar, deshabilitado = false,
         value={valor}
         disabled={deshabilitado}
         onValueChange={alCambiar}
-        trackColor={{ false: color.semantico.borde_fuerte, true: color.semantico.accion }}
-        thumbColor={color.semantico.superficie}
+        trackColor={{ false: color.semantico.borde_fuerte, true: enAndroid ? color.semantico.ilustracion_fondo : color.semantico.accion }}
+        thumbColor={enAndroid && valor ? color.semantico.accion : color.semantico.superficie}
         ios_backgroundColor={color.semantico.borde_fuerte}
       />
     </View>

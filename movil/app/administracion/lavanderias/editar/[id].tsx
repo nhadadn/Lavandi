@@ -14,8 +14,7 @@
 //
 // La composición es la de las imágenes 12, 60, 13 y 61 de la Propuesta 06, salvo la dirección. La imagen 12 la pone en
 // este orden: Calle; Número y Código postal en un renglón; Colonia. Aquí va en el orden del formulario del socio
-// (FormularioDeLaLavanderia.tsx: PARTES_DE_LA_DIRECCION y, después, el código postal): Calle, Número, Colonia y Código
-// postal, cada uno en su renglón. Manda el formulario: administracion-app-E14 y design.md, sección 4 (F-D01), piden su
+// (FormularioDeLaLavanderia.tsx): Calle, Número, Código postal y Colonia, cada uno en su renglón. Manda el formulario: administracion-app-E14 y design.md, sección 4 (F-D01), piden su
 // orden, y el formulario no cambia. El municipio se elige de GET /api/catalogos/municipios, que también es de la
 // administración (adenda del 2026-11-26 de ADR-0022, decisión 6).
 import { useLocalSearchParams } from 'expo-router';
@@ -82,6 +81,7 @@ export default function EdicionDeLaLavanderia() {
           errores={errores.campos}
           edicion={{ maximoDeFotos: edicion.maximoDeFotos }}
           textos={TEXTOS_DEL_FORMULARIO}
+          conAyuda={false}
         />
       ) : null}
       <MensajeDeError texto={errores.general} />

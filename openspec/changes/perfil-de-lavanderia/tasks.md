@@ -56,6 +56,11 @@ que a su vez lee las tablas de la tarea 1.1 (ver `design.md`, Open Questions).
 
 - [x] 5.1 perfil-lavanderia-E19: el lavado en seco se llama "Lavado en seco (tintorería)", con la migración `servidor/database/migrations/2026_12_18_100000_nombrar_tintoreria_al_lavado_en_seco.php` (solo el nombre; el código `seco` y sus precios no cambian) y el formulario del registro y de la edición de la lavandería (`movil/src/alta-lavanderias/formulario.ts`) — test: `servidor/tests/Feature/PerfilLavanderia/PerfilTest.php`, `servidor/tests/Feature/PerfilLavanderia/MigracionTest.php`, `movil/__tests__/alta-lavanderias/registro.test.tsx` y `movil/__tests__/administracion/edicion-de-lavanderia.test.tsx` — tamaño S
 
+## El aspecto del 2026-12-29 (C-362)
+
+- [x] La foto al frente y lo demás en su panel (C-362) — perfil-lavanderia-E20:
+  `movil/__tests__/perfil-lavanderia/pantalla-de-perfil.test.tsx`
+
 ## Horas
 
 - Listas: 22 h (1.1, 1.2, 2.1, 3.1 y 4.1). Bloqueadas: 4 h (1.3 y 1.4). Total: 26 h.

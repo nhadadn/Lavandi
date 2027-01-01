@@ -9,6 +9,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ServicioDeLavanderia } from '../perfil/api';
 import { precioEnTexto } from '../perfil/textos';
 import { letra } from '../tema/letra';
+import { TARJETA } from '../piezas/tarjeta';
 import { accesibilidad, color, espaciado, radio, tipografia } from '../tema/theme';
 
 interface Propiedades {
@@ -46,11 +47,8 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: espaciado[3],
     paddingHorizontal: espaciado[4],
-    paddingVertical: espaciado[3],
-    borderWidth: 1,
-    borderColor: color.semantico.borde_fuerte,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    paddingVertical: espaciado[4],
+    ...TARJETA,
   },
   elegida: {
     borderColor: color.semantico.foco,

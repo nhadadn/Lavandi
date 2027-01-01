@@ -141,7 +141,8 @@ describe('pago-E32: la pantalla de pago y la confirmación dicen cuánto se paga
     async (plataforma) => {
       await abrir(plataforma, RUTA_DEL_PAGO);
 
-      const total = within(await screen.findByTestId('total-a-pagar'));
+      // El total y cuándo se paga, en su tarjeta (base-E16).
+      const total = within(within(await screen.findByTestId('lo-que-pagas')).getByTestId('total-a-pagar'));
       expect(total.getByText('Total a pagar')).toBeOnTheScreen();
       expect(total.getByText('$180.00')).toBeOnTheScreen();
       expect(total.getByText('Precio estimado por 10 kg de Lavado estándar. No incluye el envío.')).toBeOnTheScreen();

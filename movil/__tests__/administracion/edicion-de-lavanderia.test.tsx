@@ -15,7 +15,7 @@
 // el socio, con el de la lavandería (__tests__/apoyo/lavanderia.ts).
 import * as ImageManipulator from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
-import { fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
+import { act, fireEvent, screen, waitFor, within } from 'expo-router/testing-library';
 
 import { borrarRol, leerRol, leerToken } from '../../src/sesion/almacen';
 import {
@@ -552,6 +552,24 @@ describe('administracion-app-E14: el municipio de su dirección', () => {
       );
     },
   );
+});
+
+// Las sugerencias de la calle y las colonias por código postal son del usuario y de la lavandería (ADR-0022, decisión 6;
+// ADR-0009, adenda del 2026-12-28): la administración escribe la dirección sin ellas, y no se le dice que fallaron.
+test('administracion-app-E14 — la calle y el código postal se escriben sin pedir sugerencias ni colonias', async () => {
+  await abrirLaEdicion('android');
+
+  await escribir('Calle', 'Avenida de prueba');
+  await escribir('Código postal', '27000');
+  await act(() => jest.advanceTimersByTimeAsync(1000));
+
+  expect(
+    servidor()
+      .peticiones()
+      .filter(({ ruta }) => ruta.startsWith('/direcciones') || ruta.startsWith('/codigos-postales')),
+  ).toEqual([]);
+  expect(screen.getByLabelText('Colonia')).toHaveDisplayValue('Zona Centro');
+  expect(screen.queryByText(/colonias/)).not.toBeOnTheScreen();
 });
 
 describe('administracion-app-E05: la sesión vence en la edición', () => {

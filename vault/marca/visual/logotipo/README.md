@@ -49,6 +49,7 @@ Se llegó ahí en tres pasadas: 2.95 % con las formas aproximadas a mano, 1.61 %
 |---|---|
 | `lavandi-logotipo-color.png` | **Original del diseñador, del símbolo.** No se toca. Es la referencia contra la que se verifica todo. *El nombre dice "logotipo" por cómo llegó; es el símbolo, no la palabra* |
 | `lavandi-logotipo-color-fondo-blanco.jpeg` | Original en JPEG. Sin transparencia; sirve de respaldo, no de entregable |
+| `lavandi-horizontal.png` | Símbolo y palabra, 1318×400 con transparencia, para la bienvenida de la app (C-362) y la cabeza de los módulos de la lavandería y del repartidor (C-363). Sale de `lavandi-simbolo.svg` y `lavandi-logotipo.svg` sin redibujar, con las proporciones del manual. Que el horizontal lleve el símbolo sigue en DD-059 |
 | `lavandi-simbolo.svg` | **Maestro vectorial.** De aquí salen todos los demás formatos |
 | `lavandi-simbolo.pdf` | PDF vectorial |
 | `lavandi-simbolo-300dpi.png` | PNG transparente, 1341 px a 300 dpi (11.4 cm de ancho impreso) |

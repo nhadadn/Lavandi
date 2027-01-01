@@ -102,6 +102,7 @@ class DescargasTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->sinTopeSinUso();
 
         $this->prepararPedido();
         Storage::fake((string) config('exportacion.disco'));

@@ -29,8 +29,9 @@ import { Boton } from '../piezas/Boton';
 import { Enlace } from '../piezas/Enlace';
 import { InsigniaDeEstado } from '../piezas/InsigniaDeEstado';
 import { letra } from '../tema/letra';
-import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../tema/theme';
-import { AvanceDelPedido } from './AvanceDelPedido';
+import { TARJETA } from '../piezas/tarjeta';
+import { accesibilidad, color, espaciado, grosor, tipografia } from '../tema/theme';
+import { AvanceDelPedido, fraseDelAvance } from './AvanceDelPedido';
 import { porCalificar, type PedidoDelHistorial } from './api';
 import {
   alRepartidorALaVista,
@@ -75,7 +76,7 @@ export function TarjetaDePedido({ pedido, alTocar, alCalificar, alPagar, alRepet
     <View style={estilos.tarjeta}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={pedidoParaLeer(pedido)}
+        accessibilityLabel={[pedidoParaLeer(pedido), fraseDelAvance(pedido)].filter(Boolean).join('. ')}
         onPress={alTocar}
         testID={`pedido-${idPublico}`}
         style={({ pressed }) => [estilos.contenido, pressed && estilos.presionada]}
@@ -158,10 +159,7 @@ export function TarjetaDePedido({ pedido, alTocar, alCalificar, alPagar, alRepet
 
 const estilos = StyleSheet.create({
   tarjeta: {
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
     overflow: 'hidden',
   },
   contenido: {

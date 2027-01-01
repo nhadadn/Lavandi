@@ -38,6 +38,7 @@ import {
 } from '../apoyo/administracion/repartidores';
 import { laSeccion } from '../apoyo/administracion/tablero';
 import { contenidoDelArchivo } from '../apoyo/formulario';
+import { elegirElVehiculo, vehiculoElegido } from '../apoyo/vehiculo';
 
 // La primera pantalla tarda más mientras Jest prepara el entorno.
 jest.setTimeout(60_000);
@@ -60,11 +61,10 @@ const RUTA_DE_LA_LISTA = '/administracion/repartidores';
 const CORREO_CON_CUENTA = 'Ese correo ya tiene una cuenta.';
 
 /** Las etiquetas de los campos de texto, en su orden, con su nombre en la API. */
-const CAMPOS: [campo: 'nombre' | 'telefono' | 'correo' | 'tipo_vehiculo', etiqueta: string][] = [
+const CAMPOS: [campo: 'nombre' | 'telefono' | 'correo', etiqueta: string][] = [
   ['nombre', 'Nombre'],
   ['telefono', 'Teléfono'],
   ['correo', 'Correo electrónico'],
-  ['tipo_vehiculo', 'Tipo de vehículo'],
 ];
 
 function rutaDeLaFicha(repartidor: Pick<RepartidorGuardado, 'id_publico'>): string {
@@ -135,6 +135,7 @@ describe('administracion-app-E23: editar a un repartidor', () => {
       for (const [campo, etiqueta] of CAMPOS) {
         expect(screen.getByLabelText(etiqueta).props.value).toBe(ACTIVO[campo]);
       }
+      expect(vehiculoElegido()).toBe(ACTIVO.tipo_vehiculo);
       const etiquetas = within(screen.getByTestId('contenido'))
         .getAllByText(/^(Nombre|Teléfono|Correo electrónico|Tipo de vehículo|Foto de perfil)$/)
         .map((texto) => texto.props.children as string);
@@ -152,7 +153,7 @@ describe('administracion-app-E23: editar a un repartidor', () => {
       await abrirLaEdicion(plataforma);
 
       await fireEvent.changeText(screen.getByLabelText('Nombre'), '  Repartidor de prueba 1 editado ');
-      await fireEvent.changeText(screen.getByLabelText('Tipo de vehículo'), 'Bicicleta');
+      await elegirElVehiculo('Camioneta');
       await guardar();
 
       await waitFor(() => expect(screen).toHavePathname(rutaDeLaFicha(ACTIVO)));
@@ -160,19 +161,19 @@ describe('administracion-app-E23: editar a un repartidor', () => {
         {
           metodo: 'PATCH',
           ruta: rutaDeLaFicha(ACTIVO),
-          cuerpo: { nombre: '  Repartidor de prueba 1 editado ', tipo_vehiculo: 'Bicicleta' },
+          cuerpo: { nombre: '  Repartidor de prueba 1 editado ', tipo_vehiculo: 'Camioneta' },
           multipart: false,
         },
       ]);
       // La ficha se pide de nuevo y trae lo que guardó el servidor, sin los espacios de las orillas.
       expect(await screen.findByRole('header', { name: 'Repartidor de prueba 1 editado' })).toBeOnTheScreen();
-      expect(screen.getByLabelText('Tipo de vehículo: Bicicleta')).toBeOnTheScreen();
+      expect(screen.getByLabelText('Tipo de vehículo: Camioneta')).toBeOnTheScreen();
       expect(consultas(servidor(), rutaDeLaFicha(ACTIVO))).toBeGreaterThanOrEqual(2);
       expect(repartidores().de(ACTIVO.id_publico)).toMatchObject({
         nombre: 'Repartidor de prueba 1 editado',
         telefono: ACTIVO.telefono,
         correo: ACTIVO.correo,
-        tipo_vehiculo: 'Bicicleta',
+        tipo_vehiculo: 'Camioneta',
         estado: 'activo',
       });
     },
@@ -274,7 +275,7 @@ describe('administracion-app-E23: editar a un repartidor', () => {
         nombre: ['Escribe tu nombre.'],
         telefono: ['El teléfono no es válido.'],
         correo: ['El correo no es válido.'],
-        tipo_vehiculo: ['Escribe tu tipo de vehículo.'],
+        tipo_vehiculo: ['Elige un tipo de vehículo de la lista.'],
         foto: ['La foto debe ser una imagen: jpg, jpeg, png, webp.'],
       };
       servidor().interceptar = ({ metodo, ruta }) =>
@@ -298,7 +299,7 @@ describe('administracion-app-E23: editar a un repartidor', () => {
       await waitFor(() => expect(errorDe('nombre')).toHaveTextContent('Escribe tu nombre.'));
       expect(errorDe('telefono')).toHaveTextContent('El teléfono no es válido.');
       expect(errorDe('correo')).toHaveTextContent('El correo no es válido.');
-      expect(errorDe('tipo_vehiculo')).toHaveTextContent('Escribe tu tipo de vehículo.');
+      expect(errorDe('tipo_vehiculo')).toHaveTextContent('Elige un tipo de vehículo de la lista.');
       expect(errorDe('foto')).toHaveTextContent('La foto debe ser una imagen: jpg, jpeg, png, webp.');
       expect(within(screen.getByTestId('acciones')).queryByRole('alert')).not.toBeOnTheScreen();
       expect(screen).toHavePathname(rutaDeLaEdicion(ACTIVO));
@@ -308,7 +309,7 @@ describe('administracion-app-E23: editar a un repartidor', () => {
         expect.objectContaining({
           metodo: 'POST',
           multipart: true,
-          cuerpo: expect.objectContaining({ _method: 'PATCH', nombre: ' ', telefono: ' ', correo: ' ', tipo_vehiculo: ' ' }),
+          cuerpo: expect.objectContaining({ _method: 'PATCH', nombre: ' ', telefono: ' ', correo: ' ' }),
         }),
       ]);
     },

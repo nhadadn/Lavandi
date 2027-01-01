@@ -21,6 +21,7 @@ import { Image, StyleSheet, Text, View } from 'react-native';
 import { elegirFoto, tomarFoto, type ResultadoDeLaFoto } from '../alta-lavanderias/foto';
 import type { FotoFirmada } from '../configuracion/lectura';
 import { Boton } from '../piezas/Boton';
+import { Icono } from '../piezas/Icono';
 import { MensajeDeError } from '../piezas/MensajeDeError';
 import { useSesion } from '../sesion/ProveedorDeSesion';
 import { letra } from '../tema/letra';
@@ -94,7 +95,9 @@ export function FotoDePerfil({ foto, alGuardar }: Propiedades) {
             resizeMode="cover"
             style={estilos.foto}
           />
-        ) : null}
+        ) : (
+          <Icono nombre="persona" tamano={espaciado[7]} tono={color.semantico.texto_suave} />
+        )}
       </View>
       <Boton
         variante="secundario"
@@ -130,6 +133,8 @@ const estilos = StyleSheet.create({
     alignSelf: 'center',
     width: LADO_DE_LA_FOTO,
     height: LADO_DE_LA_FOTO,
+    alignItems: 'center',
+    justifyContent: 'center',
     borderRadius: radio.pildora,
     overflow: 'hidden',
     backgroundColor: color.semantico.superficie_hundida,

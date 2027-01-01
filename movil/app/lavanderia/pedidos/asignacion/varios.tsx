@@ -38,7 +38,8 @@ import { Parrafo } from '../../../../src/piezas/Parrafo';
 import { TituloDeSeccion } from '../../../../src/piezas/TituloDeSeccion';
 import { useSesion } from '../../../../src/sesion/ProveedorDeSesion';
 import { letra } from '../../../../src/tema/letra';
-import { accesibilidad, color, espaciado, grosor, radio, tipografia } from '../../../../src/tema/theme';
+import { TARJETA } from '../../../../src/piezas/tarjeta';
+import { accesibilidad, color, espaciado, tipografia } from '../../../../src/tema/theme';
 
 export default function AsignarVarios() {
   const { token } = useSesion();
@@ -283,10 +284,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: espaciado[3],
     padding: espaciado[3],
-    borderWidth: grosor.control,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   elegida: {
     borderColor: color.semantico.accion,

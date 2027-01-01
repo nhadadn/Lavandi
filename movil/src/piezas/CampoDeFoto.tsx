@@ -151,7 +151,7 @@ const estilos = StyleSheet.create({
   ancha: {
     width: '100%',
     aspectRatio: PROPORCION_DE_LA_CAMARA,
-    borderRadius: radio.grande,
+    borderRadius: radio.mayor,
     overflow: 'hidden',
     backgroundColor: color.semantico.superficie_hundida,
   },

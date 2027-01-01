@@ -10,7 +10,8 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Enlace } from '../piezas/Enlace';
 import { TituloDeSeccion } from '../piezas/TituloDeSeccion';
 import { letra } from '../tema/letra';
-import { color, espaciado, radio, tipografia } from '../tema/theme';
+import { TARJETA } from '../piezas/tarjeta';
+import { color, espaciado, tipografia } from '../tema/theme';
 import type { Resena } from './api';
 import { estrellasALaVista, estrellasParaLeer, fechaDeLaResena, TEXTOS_DEL_PERFIL } from './textos';
 
@@ -51,10 +52,7 @@ const estilos = StyleSheet.create({
     gap: espaciado[2],
     paddingHorizontal: espaciado[4],
     paddingVertical: espaciado[3],
-    borderWidth: 1,
-    borderColor: color.semantico.borde,
-    borderRadius: radio.grande,
-    backgroundColor: color.semantico.superficie,
+    ...TARJETA,
   },
   cabeza: {
     flexDirection: 'row',
